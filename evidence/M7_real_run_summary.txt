@@ -1,0 +1,69 @@
+M7 real run summary (video 7c8017c46d0743888e9cd732a6701518, real footage). M7 runs no model. Values are NOT scaled.
+POST /api/build-features -> HTTP 200: {"videoId":"7c8017c46d0743888e9cd732a6701518","status":"features_built","shapes":{"features":[68,3,18,32],"scalars":[68,50],"scalars_mask":[68,50]},"windows":61,"windowSteps":8,"windowStride":1,"message":null,"manifestUrl":"/api/features/7c8017c46d0743888e9cd732a6701518"}
+GET /api/features -> HTTP 200, 15029 bytes
+features.npy (68, 3, 18, 32) float32; all finite: True
+scalars.npy (68, 50) float32; scalars_mask.npy (68, 50) bool
+checked on the saved arrays: channel 0 == density_maps[1:]: True; channels 1-2 == flow_maps: True
+NaN exactly where mask is False: True
+steps 68; first step frame 5 (0.2 s), last 340 (13.6 s); unused first sampled frame 0
+
+per channel over this video (computed from the saved array):
+  density: min 0  max 0.546221  mean 0.0528748  std 0.0724305  (matches manifest: True)
+  flow_x_norm: min -0.0260435  max 0.0320618  mean 9.2254e-05  std 0.00180756  (matches manifest: True)
+  flow_y_norm: min -0.0530542  max 0.100759  mean 0.000226915  std 0.00705421  (matches manifest: True)
+  density sum per step: min 22.0000, max 40.0000
+
+windows: T_in 8, stride 1, duration 1.6 s, count 61 (first steps 0-7, last 60-67)
+
+missing values: 122 of 3400 (50 columns x 68 steps)
+NaN count per column (every column listed):
+  m4_person_count: 0
+  m4_count_change: 0
+  m4_count_smoothed: 0
+  m4_centre_x_norm: 0
+  m4_centre_y_norm: 0
+  m4_r0c0_count: 0
+  m4_r0c1_count: 0
+  m4_r0c2_count: 0
+  m4_r1c0_count: 0
+  m4_r1c1_count: 0
+  m4_r1c2_count: 0
+  m4_r2c0_count: 0
+  m4_r2c1_count: 0
+  m4_r2c2_count: 0
+  m4_r0c0_count_change: 0
+  m4_r0c1_count_change: 0
+  m4_r0c2_count_change: 0
+  m4_r1c0_count_change: 0
+  m4_r1c1_count_change: 0
+  m4_r1c2_count_change: 0
+  m4_r2c0_count_change: 0
+  m4_r2c1_count_change: 0
+  m4_r2c2_count_change: 0
+  m5_crowd_cells: 0
+  m5_crowd_speed_mean: 0
+  m5_crowd_speed_std: 0
+  m5_crowd_coherence: 0
+  m5_crowd_still_fraction: 0
+  m5_crowd_speed_change: 1
+  m5_r0c0_opposing_score: 5
+  m5_r0c1_opposing_score: 0
+  m5_r0c2_opposing_score: 0
+  m5_r1c0_opposing_score: 19
+  m5_r1c1_opposing_score: 0
+  m5_r1c2_opposing_score: 1
+  m5_r2c0_opposing_score: 10
+  m5_r2c1_opposing_score: 7
+  m5_r2c2_opposing_score: 25
+  m6_density_buildup_score: 10
+  m6_opposing_flow_score: 0
+  m6_sudden_acceleration_score: 5
+  m6_stop_and_go_score: 19
+  m6_panic_like_movement_score: 10
+  m6_congestion_bottleneck_like_score: 10
+  m6_density_buildup_evaluable: 0
+  m6_opposing_flow_evaluable: 0
+  m6_sudden_acceleration_evaluable: 0
+  m6_stop_and_go_evaluable: 0
+  m6_panic_like_movement_evaluable: 0
+  m6_congestion_bottleneck_like_evaluable: 0

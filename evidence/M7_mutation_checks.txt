@@ -1,0 +1,29 @@
+Stage E (M7 features) mutation checks
+Break the code on purpose, confirm tests fail, restore, confirm they pass.
+
+=== MUTATION (a) alignment broken: density taken from the EARLIER frame ===
+file: D:\ICBPS\backend-m7-features\m7_features\services\builder.py
+changed: 'np.concatenate([density_maps[1:][:, None], flow_maps], axis=1)'
+     to: 'np.concatenate([density_maps[:-1][:, None], flow_maps], axis=1)'
+pytest exit code: 1 (tests FAILED, as required)
+FAILED tests/test_builder.py::test_alignment_step_k_holds_frame_k_plus_1 - As...
+FAILED tests/test_builder.py::test_values_are_not_scaled_and_statistics_are_right
+FAILED tests/test_real_video.py::test_real_stack_and_manifest_are_consistent
+3 failed, 40 passed, 1 warning in 5.62s
+--- restored (sha256 matches original: True) ---
+pytest exit code: 0
+43 passed, 1 warning in 5.37s
+
+=== MUTATION (b) NaN handling broken: missing values filled with 0 ===
+file: D:\ICBPS\backend-m7-features\m7_features\services\builder.py
+changed: '[[np.nan if v is None else v for v in row] for row in rows]'
+     to: '[[0.0 if v is None else v for v in row] for row in rows]'
+pytest exit code: 1 (tests FAILED, as required)
+FAILED tests/test_builder.py::test_null_becomes_nan_and_mask_false_never_zero
+FAILED tests/test_builder.py::test_m6_score_that_was_not_evaluable_is_missing_not_zero
+FAILED tests/test_real_video.py::test_real_stack_and_manifest_are_consistent
+3 failed, 40 passed, 1 warning in 5.83s
+--- restored (sha256 matches original: True) ---
+pytest exit code: 0
+43 passed, 1 warning in 5.51s
+
