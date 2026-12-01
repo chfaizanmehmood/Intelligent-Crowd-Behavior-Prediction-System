@@ -29,6 +29,12 @@ _M5_DIR = BACKEND_ROOT.parent / "backend-m5-flow"
 if str(_M5_DIR) not in sys.path:
     sys.path.append(str(_M5_DIR))
 from m5_flow.api import create_flow_router  # noqa: E402
+
+# M6 (abnormal behaviour rules) lives in the sibling folder backend-m6-abnormal.
+_M6_DIR = BACKEND_ROOT.parent / "backend-m6-abnormal"
+if str(_M6_DIR) not in sys.path:
+    sys.path.append(str(_M6_DIR))
+from m6_abnormal.api import create_behaviour_router  # noqa: E402
 from app.services.video_storage import store_video
 from app.services.video_validation import (
     EmptyFileError,
@@ -96,6 +102,9 @@ def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
 
     # M5: POST /api/analyze-flow/{video_id}, GET /api/flow/{video_id}
     app.include_router(create_flow_router(settings))
+
+    # M6: POST /api/analyze-behaviour/{video_id}, GET /api/behaviour/{video_id}
+    app.include_router(create_behaviour_router(settings))
 
     return app
 
