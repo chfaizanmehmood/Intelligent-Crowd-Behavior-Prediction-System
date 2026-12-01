@@ -1,0 +1,53 @@
+Stage F (pipeline) mutation checks
+Break the code on purpose, confirm tests fail, restore, confirm they pass.
+
+=== MUTATION (a) skip logic broken: current results are always re-run ===
+file: D:\ICBPS\backend-pipeline\icbps_pipeline\services\orchestrator.py
+changed: 'elif state != CURRENT:'
+     to: 'elif True:'
+pytest exit code: 1 (tests FAILED, as required)
+FAILED tests/test_orchestrator.py::test_current_results_are_skipped - Asserti...
+FAILED tests/test_orchestrator.py::test_a_recomputed_stage_recomputes_everything_after_it[missing]
+FAILED tests/test_orchestrator.py::test_a_recomputed_stage_recomputes_everything_after_it[stale]
+FAILED tests/test_orchestrator.py::test_failure_stops_names_the_stage_and_keeps_earlier_results
+FAILED tests/test_orchestrator.py::test_force_query_parameter_is_passed_on - ...
+FAILED tests/test_pipeline_api.py::test_full_run_then_skip_then_force - Asser...
+FAILED tests/test_pipeline_api.py::test_missing_later_stage_is_recomputed_without_yolo
+FAILED tests/test_pipeline_api.py::test_stale_results_are_detected_and_rebuilt
+FAILED tests/test_pipeline_api.py::test_new_detection_report_makes_everything_after_it_stale
+FAILED tests/test_pipeline_api.py::test_damaged_report_names_the_stage_and_is_not_overwritten
+10 failed, 13 passed, 1 warning in 8.37s
+--- restored (sha256 matches original: True) ---
+pytest exit code: 0
+23 passed, 1 warning in 6.83s
+
+=== MUTATION (b) stage order broken: stages executed in reverse order ===
+file: D:\ICBPS\backend-pipeline\icbps_pipeline\services\orchestrator.py
+changed: 'for position, stage in enumerate(stages):'
+     to: 'for position, stage in enumerate(stages[::-1]):'
+pytest exit code: 1 (tests FAILED, as required)
+E   assert ("Stage 'm4_density' failed (unexpected_error): ValueError: boom" and 'done' == 'failed'
+E     - failed
+E   assert ("Stage 'm4_density' failed (detector_unavailable): no model" and 'done' == 'failed'
+E     - failed
+E   AssertionError: {"detail":{"error":"stage_failed","message":"Stage 'm7_features' failed (density_not_computed): The M4 result does not exist for this video.","failedStage":"m7_features","causeCode":"density_not_computed","stages":[{"stage":"m7_features","status":"failed","seconds":0.0,"error":"density_not_computed","message":"The M4 result does not exist for this video."},{"stage":"m4_density","status":"not_run"},{"stage":"m5_flow","status":"not_run"},{"stage":"m6_behaviour","status":"not_run"},{"stage":"m7_features","status":"not_run"}]}}
+FAILED tests/test_orchestrator.py::test_stage_order - AssertionError: assert ...
+FAILED tests/test_orchestrator.py::test_force_recomputes_everything - Asserti...
+FAILED tests/test_orchestrator.py::test_a_recomputed_stage_recomputes_everything_after_it[missing]
+FAILED tests/test_orchestrator.py::test_a_recomputed_stage_recomputes_everything_after_it[stale]
+FAILED tests/test_orchestrator.py::test_failure_stops_names_the_stage_and_keeps_earlier_results
+FAILED tests/test_orchestrator.py::test_second_parallel_request_gets_409 - As...
+FAILED tests/test_orchestrator.py::test_api_failure_body_names_the_stage[error0-500-unexpected_error]
+FAILED tests/test_orchestrator.py::test_api_failure_body_names_the_stage[error1-503-detector_unavailable]
+FAILED tests/test_pipeline_api.py::test_full_run_then_skip_then_force - KeyEr...
+FAILED tests/test_pipeline_api.py::test_combined_results_shape - assert False
+FAILED tests/test_pipeline_api.py::test_missing_later_stage_is_recomputed_without_yolo
+FAILED tests/test_pipeline_api.py::test_stale_results_are_detected_and_rebuilt
+FAILED tests/test_pipeline_api.py::test_new_detection_report_makes_everything_after_it_stale
+FAILED tests/test_pipeline_api.py::test_detector_failure_names_m3 - assert 42...
+FAILED tests/test_pipeline_api.py::test_damaged_report_names_the_stage_and_is_not_overwritten
+15 failed, 8 passed, 1 warning in 2.93s
+--- restored (sha256 matches original: True) ---
+pytest exit code: 0
+23 passed, 1 warning in 6.66s
+

@@ -1,0 +1,627 @@
+{
+ "upload": {
+  "videoId": "ab600a987e9141d5b37e4935b5bc0089",
+  "status": "uploaded",
+  "filename": "icbps_test_14s.mp4",
+  "sizeBytes": 2549004,
+  "fps": 25.0,
+  "frameCount": 343,
+  "width": 1280,
+  "height": 720,
+  "durationSeconds": 13.72
+ },
+ "analyzeVideo": {
+  "videoId": "ab600a987e9141d5b37e4935b5bc0089",
+  "status": "completed",
+  "force": false,
+  "totalSeconds": 24.707,
+  "stages": [
+   {
+    "stage": "m3_detection",
+    "status": "done",
+    "reason": "result was missing",
+    "seconds": 18.609,
+    "keyNumbers": {
+     "frames": 69,
+     "totalDetections": 2107,
+     "meanPersonCount": 30.536,
+     "maxPersonCount": 40
+    }
+   },
+   {
+    "stage": "m4_density",
+    "status": "done",
+    "reason": "an earlier stage was recomputed",
+    "seconds": 0.188,
+    "keyNumbers": {
+     "frames": 69,
+     "totalDetections": 2107,
+     "meanPersonCount": 30.536,
+     "maxPersonCount": 40,
+     "peakFrameIndex": 75
+    }
+   },
+   {
+    "stage": "m5_flow",
+    "status": "done",
+    "reason": "an earlier stage was recomputed",
+    "seconds": 5.778,
+    "keyNumbers": {
+     "flowSteps": 68,
+     "flowMapsShape": [
+      68,
+      2,
+      18,
+      32
+     ],
+     "meanCrowdSpeedNormStep": 0.010411
+    }
+   },
+   {
+    "stage": "m6_behaviour",
+    "status": "done",
+    "reason": "an earlier stage was recomputed",
+    "seconds": 0.086,
+    "keyNumbers": {
+     "rows": 68,
+     "totalEvents": 0,
+     "eventsPerIndicator": {
+      "density_buildup": 0,
+      "opposing_flow": 0,
+      "sudden_acceleration": 0,
+      "stop_and_go": 0,
+      "panic_like_movement": 0,
+      "congestion_bottleneck_like": 0
+     }
+    }
+   },
+   {
+    "stage": "m7_features",
+    "status": "done",
+    "reason": "an earlier stage was recomputed",
+    "seconds": 0.047,
+    "keyNumbers": {
+     "featuresShape": [
+      68,
+      3,
+      18,
+      32
+     ],
+     "scalarsShape": [
+      68,
+      50
+     ],
+     "windows": 61
+    }
+   }
+  ],
+  "resultsUrl": "/api/results/ab600a987e9141d5b37e4935b5bc0089",
+  "notYetImplemented": {
+   "prediction": "not yet implemented (M8, ConvLSTM)",
+   "risk_classification": "not yet implemented (M9)",
+   "alerts": "not yet implemented (M10)"
+  }
+ },
+ "results": {
+  "videoId": "ab600a987e9141d5b37e4935b5bc0089",
+  "processing": false,
+  "stages": {
+   "upload": {
+    "exists": true,
+    "state": "current"
+   },
+   "m3_detection": {
+    "exists": true,
+    "state": "current"
+   },
+   "m4_density": {
+    "exists": true,
+    "state": "current"
+   },
+   "m5_flow": {
+    "exists": true,
+    "state": "current"
+   },
+   "m6_behaviour": {
+    "exists": true,
+    "state": "current"
+   },
+   "m7_features": {
+    "exists": true,
+    "state": "current"
+   }
+  },
+  "video": {
+   "originalFilename": "icbps_test_14s.mp4",
+   "sizeBytes": 2549004,
+   "uploadedAt": "2026-12-01T14:13:14.772455+00:00",
+   "fps": 25.0,
+   "frameCount": 343,
+   "width": 1280,
+   "height": 720,
+   "durationSeconds": 13.72
+  },
+  "detection": {
+   "detector": {
+    "model": "YOLOv8",
+    "weights": "yolov8n.pt",
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "imgsz": 640,
+    "device": "cpu",
+    "classes": {
+     "0": "person"
+    }
+   },
+   "sampling": {
+    "source_fps": 25.0,
+    "step": 5,
+    "effective_fps": 5.0,
+    "max_side": 640
+   },
+   "frameSize": {
+    "width": 640,
+    "height": 360
+   }
+  },
+  "personCounts": [
+   {
+    "frameIndex": 0,
+    "timestampS": 0.0,
+    "personCount": 36
+   },
+   {
+    "frameIndex": 5,
+    "timestampS": 0.2,
+    "personCount": 36
+   },
+   {
+    "frameIndex": 10,
+    "timestampS": 0.4,
+    "personCount": 34
+   },
+   {
+    "frameIndex": 15,
+    "timestampS": 0.6,
+    "personCount": 31
+   },
+   {
+    "frameIndex": 20,
+    "timestampS": 0.8,
+    "personCount": 34
+   },
+   {
+    "frameIndex": 25,
+    "timestampS": 1.0,
+    "personCount": 32
+   },
+   {
+    "frameIndex": 30,
+    "timestampS": 1.2,
+    "personCount": 34
+   },
+   {
+    "frameIndex": 35,
+    "timestampS": 1.4,
+    "personCount": 30
+   },
+   {
+    "frameIndex": 40,
+    "timestampS": 1.6,
+    "personCount": 33
+   },
+   {
+    "frameIndex": 45,
+    "timestampS": 1.8,
+    "personCount": 35
+   },
+   {
+    "frameIndex": 50,
+    "timestampS": 2.0,
+    "personCount": 38
+   },
+   {
+    "frameIndex": 55,
+    "timestampS": 2.2,
+    "personCount": 37
+   },
+   {
+    "frameIndex": 60,
+    "timestampS": 2.4,
+    "personCount": 36
+   },
+   {
+    "frameIndex": 65,
+    "timestampS": 2.6,
+    "personCount": 37
+   },
+   {
+    "frameIndex": 70,
+    "timestampS": 2.8,
+    "personCount": 38
+   },
+   {
+    "frameIndex": 75,
+    "timestampS": 3.0,
+    "personCount": 40
+   },
+   {
+    "frameIndex": 80,
+    "timestampS": 3.2,
+    "personCount": 38
+   },
+   {
+    "frameIndex": 85,
+    "timestampS": 3.4,
+    "personCount": 38
+   },
+   {
+    "frameIndex": 90,
+    "timestampS": 3.6,
+    "personCount": 37
+   },
+   {
+    "frameIndex": 95,
+    "timestampS": 3.8,
+    "personCount": 33
+   },
+   {
+    "frameIndex": 100,
+    "timestampS": 4.0,
+    "personCount": 36
+   },
+   {
+    "frameIndex": 105,
+    "timestampS": 4.2,
+    "personCount": 35
+   },
+   {
+    "frameIndex": 110,
+    "timestampS": 4.4,
+    "personCount": 33
+   },
+   {
+    "frameIndex": 115,
+    "timestampS": 4.6,
+    "personCount": 31
+   },
+   {
+    "frameIndex": 120,
+    "timestampS": 4.8,
+    "personCount": 31
+   },
+   {
+    "frameIndex": 125,
+    "timestampS": 5.0,
+    "personCount": 35
+   },
+   {
+    "frameIndex": 130,
+    "timestampS": 5.2,
+    "personCount": 31
+   },
+   {
+    "frameIndex": 135,
+    "timestampS": 5.4,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 140,
+    "timestampS": 5.6,
+    "personCount": 28
+   },
+   {
+    "frameIndex": 145,
+    "timestampS": 5.8,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 150,
+    "timestampS": 6.0,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 155,
+    "timestampS": 6.2,
+    "personCount": 28
+   },
+   {
+    "frameIndex": 160,
+    "timestampS": 6.4,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 165,
+    "timestampS": 6.6,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 170,
+    "timestampS": 6.8,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 175,
+    "timestampS": 7.0,
+    "personCount": 28
+   },
+   {
+    "frameIndex": 180,
+    "timestampS": 7.2,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 185,
+    "timestampS": 7.4,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 190,
+    "timestampS": 7.6,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 195,
+    "timestampS": 7.8,
+    "personCount": 31
+   },
+   {
+    "frameIndex": 200,
+    "timestampS": 8.0,
+    "personCount": 32
+   },
+   {
+    "frameIndex": 205,
+    "timestampS": 8.2,
+    "personCount": 31
+   },
+   {
+    "frameIndex": 210,
+    "timestampS": 8.4,
+    "personCount": 27
+   },
+   {
+    "frameIndex": 215,
+    "timestampS": 8.6,
+    "personCount": 28
+   },
+   {
+    "frameIndex": 220,
+    "timestampS": 8.8,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 225,
+    "timestampS": 9.0,
+    "personCount": 26
+   },
+   {
+    "frameIndex": 230,
+    "timestampS": 9.2,
+    "personCount": 27
+   },
+   {
+    "frameIndex": 235,
+    "timestampS": 9.4,
+    "personCount": 22
+   },
+   {
+    "frameIndex": 240,
+    "timestampS": 9.6,
+    "personCount": 26
+   },
+   {
+    "frameIndex": 245,
+    "timestampS": 9.8,
+    "personCount": 25
+   },
+   {
+    "frameIndex": 250,
+    "timestampS": 10.0,
+    "personCount": 24
+   },
+   {
+    "frameIndex": 255,
+    "timestampS": 10.2,
+    "personCount": 28
+   },
+   {
+    "frameIndex": 260,
+    "timestampS": 10.4,
+    "personCount": 25
+   },
+   {
+    "frameIndex": 265,
+    "timestampS": 10.6,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 270,
+    "timestampS": 10.8,
+    "personCount": 27
+   },
+   {
+    "frameIndex": 275,
+    "timestampS": 11.0,
+    "personCount": 25
+   },
+   {
+    "frameIndex": 280,
+    "timestampS": 11.2,
+    "personCount": 30
+   },
+   {
+    "frameIndex": 285,
+    "timestampS": 11.4,
+    "personCount": 28
+   },
+   {
+    "frameIndex": 290,
+    "timestampS": 11.6,
+    "personCount": 25
+   },
+   {
+    "frameIndex": 295,
+    "timestampS": 11.8,
+    "personCount": 28
+   },
+   {
+    "frameIndex": 300,
+    "timestampS": 12.0,
+    "personCount": 27
+   },
+   {
+    "frameIndex": 305,
+    "timestampS": 12.2,
+    "personCount": 24
+   },
+   {
+    "frameIndex": 310,
+    "timestampS": 12.4,
+    "personCount": 27
+   },
+   {
+    "frameIndex": 315,
+    "timestampS": 12.6,
+    "personCount": 28
+   },
+   {
+    "frameIndex": 320,
+    "timestampS": 12.8,
+    "personCount": 28
+   },
+   {
+    "frameIndex": 325,
+    "timestampS": 13.0,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 330,
+    "timestampS": 13.2,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 335,
+    "timestampS": 13.4,
+    "personCount": 29
+   },
+   {
+    "frameIndex": 340,
+    "timestampS": 13.6,
+    "personCount": 29
+   }
+  ],
+  "personCountNote": "YOLOv8 detection counts; accuracy not measured.",
+  "behaviour": {
+   "note": "Rule-based indicators; not ground truth and not a risk level.",
+   "ruleVersions": {
+    "density_buildup": 1,
+    "opposing_flow": 2,
+    "sudden_acceleration": 1,
+    "stop_and_go": 1,
+    "panic_like_movement": 1,
+    "congestion_bottleneck_like": 1
+   },
+   "summary": {
+    "flow_steps": 68,
+    "total_events": 0,
+    "indicators": {
+     "density_buildup": {
+      "events": 0,
+      "active_steps": 0,
+      "evaluable_steps": 58,
+      "max_score": 0.4333
+     },
+     "opposing_flow": {
+      "events": 0,
+      "active_steps": 0,
+      "evaluable_steps": 68,
+      "max_score": 1.0
+     },
+     "sudden_acceleration": {
+      "events": 0,
+      "active_steps": 0,
+      "evaluable_steps": 63,
+      "max_score": 0.3738
+     },
+     "stop_and_go": {
+      "events": 0,
+      "active_steps": 0,
+      "evaluable_steps": 49,
+      "max_score": 0.0
+     },
+     "panic_like_movement": {
+      "events": 0,
+      "active_steps": 0,
+      "evaluable_steps": 58,
+      "max_score": 0.2488
+     },
+     "congestion_bottleneck_like": {
+      "events": 0,
+      "active_steps": 0,
+      "evaluable_steps": 58,
+      "max_score": 0.4805
+     }
+    }
+   },
+   "events": []
+  },
+  "features": {
+   "shapes": {
+    "features": [
+     68,
+     3,
+     18,
+     32
+    ],
+    "scalars": [
+     68,
+     50
+    ],
+    "scalars_mask": [
+     68,
+     50
+    ]
+   },
+   "channels": [
+    "density",
+    "flow_x_norm",
+    "flow_y_norm"
+   ],
+   "scalarColumnCount": 50,
+   "scaled": false,
+   "steps": 68,
+   "windowSteps": 8,
+   "windowStride": 1,
+   "windows": 61,
+   "channelStatistics": [
+    {
+     "channel": "density",
+     "min": 0.0,
+     "max": 0.5462207794189453,
+     "mean": 0.052874795737614576,
+     "std": 0.07243046672352045
+    },
+    {
+     "channel": "flow_x_norm",
+     "min": -0.02604353241622448,
+     "max": 0.032061778008937836,
+     "mean": 9.225404579790025e-05,
+     "std": 0.0018075639332593284
+    },
+    {
+     "channel": "flow_y_norm",
+     "min": -0.05305417627096176,
+     "max": 0.10075873136520386,
+     "mean": 0.00022691520997438093,
+     "std": 0.007054205574646752
+    }
+   ]
+  },
+  "notYetImplemented": {
+   "prediction": "not yet implemented (M8, ConvLSTM)",
+   "risk_classification": "not yet implemented (M9)",
+   "alerts": "not yet implemented (M10)"
+  }
+ }
+}
