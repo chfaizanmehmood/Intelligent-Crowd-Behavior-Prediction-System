@@ -27,7 +27,7 @@ cd D:\ICBPS\backend-m4-density
 ```
 
 Expected last line: `69 passed` (1 deprecation warning from FastAPI's test client). On a machine
-without the stored real report, you see `68 passed, 1 skipped`.
+without the stored real report, the one real-report test is skipped.
 
 Start the API (keep this window open):
 
@@ -50,10 +50,65 @@ The first answers with `"status":"density_analyzed"` and a summary; the second r
 Draw the visual check (run after the analysis, from `D:\ICBPS\backend-m4-density`):
 
 ```powershell
-..\icbps-backend-m1-m2\.venv\Scripts\python.exe -m m4_density.scripts.visualize_density 7c8017c46d0743888e9cd732a6701518 --out ..\evidence
+..\icbps-backend-m1-m2\.venv\Scripts\python.exe -m m4_density.scripts.visualize_density 7c8017c46d0743888e9cd732a6701518 --out ..\evidence\M4_density_samples
 ```
 
 It prints the paths of 3 PNGs (first, peak and last frame). Add `--frames 100 200` to choose others.
+Each PNG has the clean frame with feet points on the left and the heat overlay on the clean
+frame on the right (M3's annotated pictures are not used).
+
+## Test it in Swagger
+
+Start the API with the command above, then open http://127.0.0.1:8000/docs and go to the section
+**M4 density and movement**. Video id: `7c8017c46d0743888e9cd732a6701518`.
+
+1. Open `POST /api/analyze-density/{video_id}`, click **Try it out**, paste the id into `video_id`,
+   leave `run_detection_if_missing` unset (default true), click **Execute**.
+   Expect code **200** with `"status": "density_analyzed"`, `"detectionRanNow": false`,
+   `"mapsShape": [69, 18, 32]`, and in `summary`: `"frames": 69`, `"total_detections": 2107`,
+   `"mean_person_count": 30.536`, `"max_person_count": 40`, `"peak_frame_index": 75`.
+2. Open `GET /api/density/{video_id}`, click **Try it out**, paste the same id, click **Execute**.
+   Expect code **200** with `"module": "M4"`, the `config`, a `limitations` list and 69 entries in
+   `frames`. The response is long, so Swagger may take a few seconds to show it.
+3. Error check: run the `GET` again with `00000000000000000000000000000000`.
+   Expect code **404** with `"error": "video_not_found"`.
+
+These numbers are for this video and its current M3 report. They change if M3 is run again with
+different settings.
+
+## Output format (what M5, M6 and M7 consume)
+
+Both files are in `icbps-backend-m1-m2\storage\videos\<video_id>\density\`.
+
+**`density_maps.npy`**: `float32`, shape `(T, H, W)` = `(69, 18, 32)` for the test video.
+`T` is sampled frames in time order, `H` rows (top to bottom), `W` columns (left to right).
+`maps[t].sum()` is the person count of that frame (apart from tiny rounding). The values are
+people per cell, not normalised to 0-1.
+
+**`density.json`**:
+
+| Key | Content |
+| --- | --- |
+| `video_id`, `module`, `schema_version`, `created_at` | Identity of the result |
+| `input` | `report_created_at`, `detector`, `sampling` (`source_fps`, `step`, `effective_fps`, `max_side`), `source_size`, `frame_size` |
+| `config` | `grid_width`, `grid_height`, `region_columns`, `region_rows`, `sampling_fps`, `max_side`, `gaussian_sigma_cells`, `smoothing_window`, `aspect_tolerance` |
+| `person_position`, `density_units` | Text: which point is used, and the unit |
+| `regions[]` | `region_id`, `row`, `column`, `grid_columns` and `grid_rows` as `[start, end)`, `bbox_px`, `area_px` |
+| `density_maps` | `file`, `dtype`, `shape`, `order` |
+| `summary` | `frames`, `total_detections`, mean/min/max counts, `peak_frame_index`, `peak_timestamp_s`, `largest_count_change`, `first_centre_of_mass`, `last_centre_of_mass`, `region_shift_first_to_last[]`, `mean_region_count` |
+| `limitations[]` | Text list |
+| `frames[]` | `video_id`, `frame_index`, `timestamp_s`, `map_index`, `person_count`, `count_change`, `count_smoothed`, `image_density_per_10k_px`, `physical_density_per_m2` (null), `density_map_sum`, `centre_of_mass` (`x_px`, `y_px`, `x_norm`, `y_norm`, or null), `regions[]` |
+| `frames[].regions[]` | `region_id`, `count`, `share`, `image_density_per_10k_px`, `count_change`, `share_change` |
+
+How the next modules should use it (planned; none of them is built yet):
+
+* **M5 (optical flow):** import `AnalysisConfig` for the same grid and fps, and use the same
+  source frames (`frames[].frame_index`) so flow and density line up. Flow compares two frames,
+  so T frames give T-1 flows; M5/M7 must decide how to align the first time step.
+* **M6 (behaviour rules):** read the per-frame and per-region counts, changes and
+  `count_smoothed`. Speed and direction must come from M5, not from M4.
+* **M7 (features):** `density_maps.npy` is the density channel of `(T, C, H, W)`. Match time steps
+  with `frames[].map_index`, `frame_index` and `timestamp_s`.
 
 ## API
 
