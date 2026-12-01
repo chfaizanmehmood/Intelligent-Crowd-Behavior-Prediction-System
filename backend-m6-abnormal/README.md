@@ -87,11 +87,40 @@ Expected: the path of the PNG.
 | Indicator | Rule at one step | Must last |
 | --- | --- | --- |
 | `density_buildup` | Smoothed count minus baseline of the raw count >= max(25 % of baseline, 5 people) for the frame, or >= max(50 %, 3 people) for a region | 1 s |
-| `opposing_flow` | In a region, M5 opposing score >= 0.5 and >= 6 moving crowd cells | 1 s |
+| `opposing_flow` (**v2**) | In a region, ALL of (a), (b), (c) below | 1 s |
 | `sudden_acceleration` | Speed >= 1.5 x median of the previous 1 s **and** >= 0.02 above it | 0.4 s |
 | `stop_and_go` | In the last 4 s: max - min speed >= 0.02, and >= 3 switches between "moving" (>= 70 % of the window's peak) and "nearly still" (<= 35 % of the peak, or <= 0.01) | window |
 | `panic_like_movement` | **All:** speed >= 1.5 x baseline and +0.02; a `sudden_acceleration` condition within the last 1 s; >= 3 regions each >= 1.5 x their own baseline and +0.02 (with >= 2 moving cells) | 0.4 s |
 | `congestion_bottleneck_like` | In a region **all:** >= 5 people; image density >= 1.5 x the frame's; region speed <= 0.5 x the crowd speed baseline; motion flows in from at least 2 sides (see below) | 2 s |
+
+### `opposing_flow` version 2: the conditions and why
+
+| Part | Condition | Reason (one line) |
+| --- | --- | --- |
+| (a) | M5 opposing score >= 0.5 and >= 6 moving crowd cells | Two opposite groups must carry a large part of the motion |
+| (b) | **Each** group holds >= 25 % of the region's crowd cells **and** its mean speed is >= 0.02 of the frame per second | A few cells or a slow drift on one side is not a second stream |
+| (c) | The region's smoothed count >= 1.5 x the median of its own previous 3 s, **and** >= 5 people | Counter-flow matters when it is crowded; comparing a region with itself avoids perspective bias |
+| (d) | (a)-(c) hold for >= 1 s | Short blips are noise |
+
+The `opposing_flow_score` and `_evaluable` columns are calculated **as in v1** (they describe how
+clear the two-way motion is, and stay a continuous feature for M7). Only `_active` and the events
+changed. So for this indicator a score of 0.5 or more does **not** mean an event. (With the new
+M5 crowd mask the score *values* differ from the first real run, because M5's inputs to the
+score changed; the formula did not.)
+
+**Known weakness of (c):** a region that stays crowded becomes its own baseline after about 2 s,
+so a long dense counter-flow stops meeting (c). v2 mainly catches counter-flow while crowding is
+rising. A very crowded scene from the first second would not fire at all.
+
+### Version history of this rule
+
+* **v1:** (a) and 1 s only.
+* **What was wrong:** on the one real video (ordinary two-way walking) v1 gave 3 events active in
+  53 of 68 steps (`evidence\M6_real_run_summary_v1.txt`). It could not separate normal two-way
+  traffic from dangerous counter-flow.
+* **v2:** adds (b) and (c). The values were committed with their synthetic tests **before** v2
+  was run on the real video, and were not changed afterwards. v2 was still *designed after
+  seeing v1's result on that video*, so the same clip is not an independent test of v2.
 
 **Flow into a region:** in a strip 2 cells wide on each side of the region, take the moving crowd
 cells (at least 2 per side). A side's value is the speed-weighted inward part of their direction

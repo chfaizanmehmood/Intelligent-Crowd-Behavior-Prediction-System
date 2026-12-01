@@ -136,16 +136,43 @@ def stop_and_go(speeds: list, window: int, min_amplitude: float, still_ratio: fl
     return trace
 
 
-def opposing_flow(scores: list, moving_cells: list, threshold: float, min_cells: int) -> Trace:
-    """One region: M5's opposing score is high while enough crowd cells move."""
+def opposing_flow(scores: list, moving_cells: list, crowd_cells: list, group_cells: list,
+                  group_speeds: list, counts: list, smoothed: list, baseline_window: int,
+                  min_history: int, threshold: float, min_cells: int, min_group_share: float,
+                  min_group_speed: float, density_ratio: float, min_people: float) -> Trace:
+    """One region, rule version 2.
+
+    score / evaluable: unchanged from v1 (how clear the two-way motion is). It stays a
+    continuous feature for M7, so a score of 0.5 or more does NOT by itself mean "met".
+    met (what makes events) needs ALL of:
+      (a) opposing score >= threshold with enough moving cells,
+      (b) BOTH groups hold >= min_group_share of the region's crowd cells AND move at
+          >= min_group_speed,
+      (c) the region is dense: smoothed count >= density_ratio x its rolling baseline and
+          >= min_people. Without enough history this is unknown, so no event.
+    """
     trace = Trace()
-    for score, cells in zip(scores, moving_cells):
+    baseline = rolling_baseline(counts, baseline_window, min_history)
+    for score, moving, crowd, sizes, speeds, now, base in zip(
+            scores, moving_cells, crowd_cells, group_cells, group_speeds, smoothed, baseline):
         if score is None:
             trace.unknown()
             continue
-        trace.add(min(score_at_least(score, threshold), score_at_least(cells, min_cells)),
-                  score >= threshold and cells >= min_cells,
-                  evidence={"opposing_score": round(score, 4), "moving_crowd_cells": cells})
+        strong_score = score >= threshold and moving >= min_cells
+        shares = [size / crowd if crowd else 0.0 for size in sizes]
+        both_groups = (min(shares) >= min_group_share
+                       and all(v is not None and v >= min_group_speed for v in speeds))
+        dense = base is not None and now >= density_ratio * base and now >= min_people
+        trace.add(min(score_at_least(score, threshold), score_at_least(moving, min_cells)),
+                  strong_score and both_groups and dense,
+                  evidence={
+                      "opposing_score": round(score, 4), "moving_crowd_cells": moving,
+                      "group_shares_of_crowd_cells": [round(v, 3) for v in shares],
+                      "group_speeds_per_s": [None if v is None else round(v, 6) for v in speeds],
+                      "smoothed_count": round(now, 3),
+                      "baseline_count": None if base is None else round(base, 3),
+                      "passes_score": strong_score, "passes_both_groups": both_groups,
+                      "passes_density": dense})
     return trace
 
 
