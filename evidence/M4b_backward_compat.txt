@@ -1,0 +1,18 @@
+M4 backward compatibility: output of the OLD (16:9 only) code vs the new any-shape code
+video 7c8017c46d0743888e9cd732a6701518 (real footage); new result produced by POST http://127.0.0.1:8765/api/analyze-density/7c8017c46d0743888e9cd732a6701518
+POST status: density_analyzed, detectionRanNow False
+old maps: shape (69, 18, 32) float32 sha256 1c81501ac1187cd1c62f0a967fe4699e587c38a625707a785ea0908b12c702b5
+new maps: shape (69, 18, 32) float32 sha256 1c81501ac1187cd1c62f0a967fe4699e587c38a625707a785ea0908b12c702b5
+np.allclose(old, new): True
+np.array_equal(old, new): True
+largest absolute difference: 0.0
+frames old/new: 69 / 69
+total detections old/new: 2107 / 2107
+all per-frame entries identical: True
+summary identical: True
+regions identical: True
+top-level keys that differ: ['cell_size_px', 'config', 'created_at', 'frame_size', 'grid', 'limitations', 'schema_version']
+config keys removed: ['aspect_tolerance']
+new fields: frame_size {'width': 640, 'height': 360}, grid {'width': 32, 'height': 18}, cell_size_px {'width': 20.0, 'height': 20.0, 'area_px': 400.0}
+Expected differences: created_at (new run), schema_version 1 -> 2, config (aspect_tolerance removed),
+limitations (one sentence about non-square cells added), and the three new fields.
