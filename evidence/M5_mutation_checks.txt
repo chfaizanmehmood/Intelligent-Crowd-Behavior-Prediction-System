@@ -1,0 +1,58 @@
+Stage B (M5 optical flow) mutation checks
+Break the code on purpose, confirm tests fail, restore, confirm they pass.
+
+=== MUTATION (a) flow sign broken: previous and current frame swapped ===
+file: D:\ICBPS\backend-m5-flow\m5_flow\services\flow_maths.py
+changed: 'cv2.calcOpticalFlowFarneback(previous_gray, current_gray, None,'
+     to: 'cv2.calcOpticalFlowFarneback(current_gray, previous_gray, None,'
+pytest exit code: 1 (tests FAILED, as required)
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+FAILED tests/test_flow.py::test_known_shift_gives_right_sign_size_and_direction[3-0-0-320-180]
+FAILED tests/test_flow.py::test_known_shift_gives_right_sign_size_and_direction[3-0-0-320-240]
+FAILED tests/test_flow.py::test_known_shift_gives_right_sign_size_and_direction[3-0-0-180-320]
+FAILED tests/test_flow.py::test_known_shift_gives_right_sign_size_and_direction[0-3-90-320-180]
+FAILED tests/test_flow.py::test_known_shift_gives_right_sign_size_and_direction[0-3-90-320-240]
+FAILED tests/test_flow.py::test_known_shift_gives_right_sign_size_and_direction[0-3-90-180-320]
+FAILED tests/test_flow.py::test_known_shift_gives_right_sign_size_and_direction[-3-0-180-320-180]
+FAILED tests/test_flow.py::test_known_shift_gives_right_sign_size_and_direction[-3-0-180-320-240]
+FAILED tests/test_flow.py::test_known_shift_gives_right_sign_size_and_direction[-3-0-180-180-320]
+FAILED tests/test_flow.py::test_known_shift_gives_right_sign_size_and_direction[0--3-270-320-180]
+FAILED tests/test_flow.py::test_known_shift_gives_right_sign_size_and_direction[0--3-270-320-240]
+FAILED tests/test_flow.py::test_known_shift_gives_right_sign_size_and_direction[0--3-270-180-320]
+FAILED tests/test_flow_api.py::test_full_path_for_each_shape[size0] - assert ...
+FAILED tests/test_flow_api.py::test_full_path_for_each_shape[size1] - assert ...
+FAILED tests/test_flow_api.py::test_full_path_for_each_shape[size2] - assert ...
+15 failed, 43 passed, 1 warning in 10.17s
+--- restored (sha256 matches original: True) ---
+pytest exit code: 0
+58 passed, 1 warning in 11.47s
+
+=== MUTATION (b) grid aggregation broken: cells numbered column-first ===
+file: D:\ICBPS\backend-m5-flow\m5_flow\services\flow_maths.py
+changed: '    return rows * grid_w + cols\n'
+     to: '    return cols * grid_h + rows\n'
+pytest exit code: 1 (tests FAILED, as required)
+FAILED tests/test_flow.py::test_crowd_only_ignores_motion_outside_the_density_mask
+FAILED tests/test_flow.py::test_grid_average_uses_normalised_cells[640-360]
+FAILED tests/test_flow.py::test_grid_average_uses_normalised_cells[640-480]
+FAILED tests/test_flow.py::test_grid_average_uses_normalised_cells[360-640]
+FAILED tests/test_flow.py::test_grid_average_uses_normalised_cells[333-187]
+5 failed, 53 passed, 1 warning in 10.23s
+--- restored (sha256 matches original: True) ---
+pytest exit code: 0
+58 passed, 1 warning in 11.70s
+
