@@ -25,15 +25,18 @@ import numpy as np
 from app.services.frame_extraction import iter_frames
 from m4_density.services.analysis import MAPS_NAME as DENSITY_MAPS_NAME
 from m4_density.services.analysis import RESULT_NAME as DENSITY_RESULT_NAME
+from m3_yolo.pipeline import REPORT_NAME
 from m4_density.services.density import build_regions
+from m4_density.services.report_input import DensityError, load_report, validate_report
 from m4_density.shared_config import AnalysisConfig, FlowConfig
 from m5_flow.services.flow_maths import (
+    box_mask,
     coherence,
     dense_flow,
     direction_deg,
     grid_flow,
     normalised_speed,
-    opposing_score,
+    opposing_groups,
     pixel_cell_index,
 )
 
@@ -62,9 +65,9 @@ LIMITATIONS = [
     "movements, occlusion and flat untextured areas can be underestimated or wrong.",
     "A cell holds the AVERAGE vector of its pixels. Background pixels in the cell lower the "
     "speed, and two opposite movements inside one cell cancel out.",
-    "Crowd-only numbers use cells where M4 density is above the threshold. M4 places density at "
-    "the FEET of detected people, so the mask can miss upper bodies, include floor, and miss "
-    "everyone YOLO did not detect.",
+    "Crowd-only numbers use crowd cells. With crowd_mask_source = boxes these are cells covered "
+    "by a detected person's box, so they include some floor and background inside the box and "
+    "miss everyone YOLO did not detect.",
     "Normalised speed divides dx by frame width and dy by frame height, so on non-square frames "
     "the same pixel speed has a different value horizontally and vertically.",
     "A scene cut or camera movement would appear as large flow everywhere.",
@@ -96,6 +99,14 @@ class FrameMismatchError(FlowError):
 
 class NotEnoughFramesError(FlowError):
     code = "not_enough_frames"
+
+
+class ReportNeededError(FlowError):
+    code = "detection_report_missing"
+
+
+class InvalidDetectionReportError(FlowError):
+    code = "invalid_detection_report"
 
 
 def load_density(density_dir: Path) -> tuple[dict, np.ndarray]:
@@ -134,6 +145,25 @@ def check_density(density: dict, maps: np.ndarray, config: AnalysisConfig,
     if wrong:
         raise FlowConfigMismatchError("M4's output does not fit the shared config (re-run M4): "
                                       + "; ".join(wrong))
+
+
+def check_report(report: dict | None, density: dict, video_id: str | None) -> None:
+    """The M3 boxes must be the very ones M4 counted: same frames, counts, size and report."""
+    if report is None:
+        raise ReportNeededError("The M3 detection report is needed for the box crowd mask.")
+    try:
+        validate_report(report, video_id)
+    except DensityError as err:
+        raise InvalidDetectionReportError(str(err)) from err
+    ours = [(f["frame_index"], f["person_count"]) for f in density["frames"]]
+    theirs = [(f["frame_index"], f["person_count"]) for f in report["frames"]]
+    if ours != theirs:
+        raise FrameMismatchError("The M3 report's frames or counts differ from M4's. Re-run M4.")
+    if report["frame_size"] != density["input"]["frame_size"]:
+        raise FrameMismatchError("The M3 report's frame_size differs from M4's. Re-run M4.")
+    used = density["input"].get("report_created_at")
+    if used is not None and report.get("created_at") != used:
+        raise FrameMismatchError("The M3 report changed after M4 was run. Re-run M4.")
 
 
 def density_fingerprint(density: dict, maps: np.ndarray) -> str:
@@ -183,12 +213,17 @@ def _crowd_stats(dx, dy, speed_px, speed_norm, mask, still_norm_step, fps, width
 
 def analyze_flow(samples: Iterable, density: dict, density_maps: np.ndarray,
                  config: AnalysisConfig | None = None, flow_config: FlowConfig | None = None,
-                 video_id: str | None = None) -> tuple[dict, np.ndarray, dict]:
-    """`samples` are M2 FrameSample objects. Returns (result, flow_maps, per-cell arrays)."""
+                 video_id: str | None = None,
+                 report: dict | None = None) -> tuple[dict, np.ndarray, dict]:
+    """`samples` are M2 FrameSample objects and `report` is M3's saved report (for the box
+    crowd mask). Returns (result, flow_maps, per-cell arrays)."""
     config, flow_config = config or AnalysisConfig(), flow_config or FlowConfig()
     check_density(density, density_maps, config, video_id)
     video_id = video_id or density.get("video_id")
     expected = density["frames"]
+    use_boxes = flow_config.crowd_mask_source == "boxes"
+    if use_boxes:
+        check_report(report, density, video_id)
     if len(expected) < 2:
         raise NotEnoughFramesError("Optical flow needs at least 2 sampled frames.")
     width = density["input"]["frame_size"]["width"]
@@ -228,7 +263,11 @@ def analyze_flow(samples: Iterable, density: dict, density_maps: np.ndarray,
             dx, dy = averaged[0], averaged[1]
             speed_px = np.hypot(dx, dy)
             speed_norm = normalised_speed(dx, dy, width, height)
-            crowd = density_maps[seen] > flow_config.crowd_density_threshold
+            if use_boxes:  # boxes of the LATER frame, the same frame this flow is keyed by
+                crowd = box_mask(report["frames"][seen]["detections"], width, height, grid_w,
+                                 grid_h, flow_config.crowd_box_min_cell_fraction)
+            else:
+                crowd = density_maps[seen] > flow_config.crowd_density_threshold
 
             maps[k, 0], maps[k, 1] = dx / width, dy / height
             for name, value in (("dx_px_step", dx), ("dy_px_step", dy), ("dx_px_s", dx * fps),
@@ -244,7 +283,8 @@ def analyze_flow(samples: Iterable, density: dict, density_maps: np.ndarray,
                 (c0, c1), (r0, r1) = region["grid_columns"], region["grid_rows"]
                 area = (slice(r0, r1), slice(c0, c1))
                 moving = crowd[area] & (speed_norm[area] >= still_norm_step)
-                score, groups = opposing_score(dx[area][moving], dy[area][moving], flow_config)
+                score, groups, group_speeds = opposing_groups(
+                    dx[area][moving], dy[area][moving], flow_config, speed_norm[area][moving])
                 region_rows.append({
                     "region_id": region["region_id"],
                     "whole_region": {
@@ -254,6 +294,7 @@ def analyze_flow(samples: Iterable, density: dict, density_maps: np.ndarray,
                                                crowd[area], still_norm_step, fps, width, height),
                     "opposing_score": _r(score),
                     "opposing_group_cells": groups,
+                    "opposing_group_speed_norm_step": [_r(v) for v in group_speeds],
                 })
 
             crowd_stats = _crowd_stats(dx, dy, speed_px, speed_norm, crowd, still_norm_step,
@@ -284,9 +325,11 @@ def analyze_flow(samples: Iterable, density: dict, density_maps: np.ndarray,
     result = {
         "video_id": video_id,
         "module": "M5",
-        "schema_version": 1,
+        "schema_version": 2,  # 2: box crowd mask, opposing group speeds
         "created_at": datetime.now(timezone.utc).isoformat(),
         "input": {"frames": "clean sampled frames from M2 iter_frames",
+                  "crowd_mask": flow_config.crowd_mask_source,
+                  "detection_report_created_at": report.get("created_at") if use_boxes else None,
                   "density_created_at": density.get("created_at"),
                   "density_fingerprint": density_fingerprint(density, density_maps),
                   "sampling": density["input"]["sampling"],
@@ -365,11 +408,21 @@ def save_result(result: dict, maps: np.ndarray, cells: dict, out_dir: Path) -> N
 
 def run_flow(video_path: Path, density_dir: Path, out_dir: Path,
              config: AnalysisConfig | None = None, flow_config: FlowConfig | None = None,
-             video_id: str | None = None) -> dict:
-    """Load M4's result, read the clean frames, compute flow, save and return the result."""
-    config = config or AnalysisConfig()
+             video_id: str | None = None, report_path: Path | None = None) -> dict:
+    """Load M4's result (and M3's boxes), read the clean frames, compute flow, save, return."""
+    config, flow_config = config or AnalysisConfig(), flow_config or FlowConfig()
     density, density_maps = load_density(density_dir)
+    report = None
+    if flow_config.crowd_mask_source == "boxes":
+        # M3 saves its report next to the upload, in detection/.
+        report_path = report_path or video_path.parent / "detection" / REPORT_NAME
+        try:
+            report = load_report(report_path)
+        except DensityError as err:
+            error = ReportNeededError if not report_path.is_file() else InvalidDetectionReportError
+            raise error(str(err)) from err
     samples = iter_frames(video_path, target_fps=config.sampling_fps, max_side=config.max_side)
-    result, maps, cells = analyze_flow(samples, density, density_maps, config, flow_config, video_id)
+    result, maps, cells = analyze_flow(samples, density, density_maps, config, flow_config,
+                                       video_id, report)
     save_result(result, maps, cells, out_dir)
     return result

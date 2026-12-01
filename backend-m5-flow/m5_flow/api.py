@@ -16,6 +16,7 @@ from m5_flow.services.analysis import (
     RESULT_NAME,
     DensityMissingError,
     FlowError,
+    ReportNeededError,
     run_flow,
 )
 
@@ -28,7 +29,8 @@ height per step). There are **no metres per second**: the camera is not calibrat
 Direction: 0 right, 90 down, 180 left, 270 up.
 
 **Whole-frame vs crowd-only:** `whole_frame` / `whole_region` use every cell. `crowd_only` and
-`opposing_score` use only cells where M4 density is above the threshold.
+`opposing_score` use only crowd cells: by default, cells covered by a detected person's box
+(from M3's saved report).
 
 M5 measures motion only and labels nothing as abnormal. Optical flow also picks up shadows,
 reflections and noise; its accuracy has not been measured.
@@ -59,7 +61,8 @@ def create_flow_router(settings: Settings, config: AnalysisConfig | None = None,
     @router.post("/analyze-flow/{video_id}", summary="Run M5 optical flow and save it",
                  description="Computes Farneback flow on the clean sampled frames. **Run M4 first**; "
                              "M5 does not run it for you.\n\nErrors: `404 video_not_found`, "
-                             "`404 density_not_computed`, `422 invalid_density_result`, "
+                             "`404 density_not_computed`, `404 detection_report_missing`, "
+                             "`422 invalid_detection_report`, `422 invalid_density_result`, "
                              "`422 config_mismatch`, `422 frame_mismatch`, `422 not_enough_frames`, "
                              "`422 video_unreadable`.\n" + _NOTES)
     def analyze_flow_endpoint(video_id: str) -> dict:
@@ -69,6 +72,9 @@ def create_flow_router(settings: Settings, config: AnalysisConfig | None = None,
                               config, flow_config, video_id)
         except DensityMissingError as err:
             raise _error(404, err.code, f"{err} Run POST /api/analyze-density/{video_id} first.")
+        except ReportNeededError as err:
+            raise _error(404, err.code, f"{err} Run POST /api/videos/{video_id}/detect, then "
+                                        f"POST /api/analyze-density/{video_id}.")
         except FlowError as err:
             raise _error(422, err.code, str(err))
         except VideoUnreadableError as err:
