@@ -1,0 +1,10 @@
+# frontend has its own Git repository
+frontend/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+storage/
+models/
+output/
+*.pt
