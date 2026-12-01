@@ -18,16 +18,17 @@ from m5_flow.services.flow_maths import (
     pixel_cell_index,
 )
 
-from conftest import fake_density, moving_frames, samples, two_band_frames
+from conftest import fake_density, fake_report, moving_frames, samples, two_band_frames
 
 SHAPES = [(320, 180), (320, 240), (180, 320)]  # 16:9, 4:3, portrait
 INNER = (slice(2, 16), slice(2, 30))           # ignore edge cells, where content enters/leaves
 
 
-def run(images, mask=None, **kwargs):
+def run(images, boxes=None, **kwargs):
     height, width = images[0].shape
-    density, maps = fake_density(width, height, len(images), mask)
-    return analyze_flow(samples(images), density, maps, **kwargs)
+    density, maps = fake_density(width, height, len(images))
+    report = fake_report(density, boxes)
+    return analyze_flow(samples(images), density, maps, report=report, **kwargs)
 
 
 @pytest.mark.parametrize("width, height", SHAPES)
@@ -75,21 +76,21 @@ def test_opposite_halves_score_high_same_direction_low(width, height):
 def test_crowd_only_ignores_motion_outside_the_density_mask():
     # Lower half moves, upper half is still. The "crowd" is only in the upper half.
     images = two_band_frames(320, 180, 3, 0, 4)
-    upper = np.zeros((18, 32), dtype=bool)
-    upper[:7] = True
-    frame = run(images, mask=upper)[0]["frames"][0]
+    frame = run(images, boxes=[[0, 0, 320, 70]])[0]["frames"][0]  # rows 0-6 (10 px cells)
     assert frame["crowd_only"]["cells"] == 7 * 32
     assert frame["crowd_only"]["speed_px_step"] < 0.3
     assert frame["whole_frame"]["speed_px_step"] > 1.5
-    lower = np.zeros((18, 32), dtype=bool)
-    lower[11:] = True
-    assert run(images, mask=lower)[0]["frames"][0]["crowd_only"]["speed_px_step"] > 3.0
+    lower = run(images, boxes=[[0, 110, 320, 180]])[0]["frames"][0]  # rows 11-17
+    assert lower["crowd_only"]["speed_px_step"] > 3.0
 
 
-def test_crowd_threshold_is_strictly_above():
+def test_old_density_mask_is_still_available_and_strictly_above():
     density, maps = fake_density(320, 180, 2)
     maps[:] = FlowConfig().crowd_density_threshold
-    result = analyze_flow(samples(moving_frames(320, 180, 2, 3, 0)), density, maps)[0]
+    old = FlowConfig(crowd_mask_source="density")
+    result = analyze_flow(samples(moving_frames(320, 180, 2, 3, 0)), density, maps,
+                          flow_config=old)[0]  # needs no M3 report
+    assert result["input"]["crowd_mask"] == "density"
     crowd = result["frames"][0]["crowd_only"]
     assert crowd["cells"] == 0 and crowd["speed_px_step"] is None and crowd["still_fraction"] is None
     assert result["summary"]["steps_without_crowd_cells"] == 1
@@ -162,8 +163,9 @@ def test_no_abnormal_labels_and_no_physical_units():
 def _bad(change):
     density, maps = fake_density(320, 180, 3)
     maps = change(density, maps)
+    report = fake_report(fake_density(320, 180, 3)[0])
     return analyze_flow(samples(moving_frames(320, 180, 3, 1, 0)), density,
-                        maps if maps is not None else fake_density(320, 180, 3)[1])
+                        maps if maps is not None else fake_density(320, 180, 3)[1], report=report)
 
 
 @pytest.mark.parametrize("change, error", [
@@ -186,11 +188,13 @@ def test_mismatched_density_is_refused(change, error):
 @pytest.mark.parametrize("count", [2, 4])
 def test_video_with_wrong_number_of_frames_is_refused(count):
     density, maps = fake_density(320, 180, 3)
+    report = fake_report(density)
     with pytest.raises(FrameMismatchError):
-        analyze_flow(samples(moving_frames(320, 180, count, 1, 0)), density, maps)
+        analyze_flow(samples(moving_frames(320, 180, count, 1, 0)), density, maps, report=report)
 
 
 def test_one_frame_is_not_enough():
     density, maps = fake_density(320, 180, 1)
+    report = fake_report(density)
     with pytest.raises(NotEnoughFramesError):
-        analyze_flow(samples(moving_frames(320, 180, 1, 0, 0)), density, maps)
+        analyze_flow(samples(moving_frames(320, 180, 1, 0, 0)), density, maps, report=report)

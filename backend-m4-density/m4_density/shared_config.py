@@ -57,7 +57,13 @@ class FlowConfig:
     poly_n: int = 5          # pixel neighbourhood used to fit each local polynomial
     poly_sigma: float = 1.2  # Gaussian smoothing for that fit (1.2 suits poly_n 5)
     flags: int = 0           # no optional OpenCV flags
-    # A grid cell counts as "crowd" when M4's density there is above this (people per cell).
+    # Which cells count as "crowd":
+    #   "boxes"   (default) cells covered by a detected person's WHOLE box (M3 report)
+    #   "density" the old way: M4 density (placed at the feet) above the threshold below
+    crowd_mask_source: str = "boxes"
+    # "boxes": a cell counts when one box covers MORE than this fraction of the cell.
+    crowd_box_min_cell_fraction: float = 0.2
+    # "density" only: crowd cell when M4's density is above this (people per cell).
     crowd_density_threshold: float = 0.05
     # Slower than this (fraction of the frame per SECOND) counts as "almost still".
     still_speed_norm_per_s: float = 0.01
@@ -69,6 +75,10 @@ class FlowConfig:
     opposing_min_moving_cells: int = 4
 
     def __post_init__(self) -> None:
+        if self.crowd_mask_source not in ("boxes", "density"):
+            raise ValueError('crowd_mask_source must be "boxes" or "density"')
+        if not 0 <= self.crowd_box_min_cell_fraction < 1:
+            raise ValueError("crowd_box_min_cell_fraction must be in [0, 1)")
         if not 0 < self.pyr_scale < 1 or self.levels < 1 or self.winsize < 3 or self.iterations < 1:
             raise ValueError("invalid Farneback pyramid or window settings")
         if self.crowd_density_threshold < 0 or self.still_speed_norm_per_s <= 0:
