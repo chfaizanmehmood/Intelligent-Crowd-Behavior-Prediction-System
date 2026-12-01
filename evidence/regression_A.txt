@@ -1,0 +1,187 @@
+Regression run for stage A
+
+===== icbps-backend-m1-m2 =====
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\icbps-backend-m1-m2
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+tests/test_frame_extraction.py::test_sampling_5fps_from_10fps_keeps_every_second_frame PASSED [  4%]
+tests/test_frame_extraction.py::test_target_fps_above_source_keeps_all_frames PASSED [  8%]
+tests/test_frame_extraction.py::test_kept_frames_are_the_right_source_frames PASSED [ 12%]
+tests/test_frame_extraction.py::test_resize_keeps_aspect_ratio PASSED    [ 16%]
+tests/test_frame_extraction.py::test_resize_never_enlarges PASSED        [ 20%]
+tests/test_frame_extraction.py::test_invalid_arguments_raise[0-640] PASSED [ 24%]
+tests/test_frame_extraction.py::test_invalid_arguments_raise[-1-640] PASSED [ 28%]
+tests/test_frame_extraction.py::test_invalid_arguments_raise[5-0] PASSED [ 32%]
+tests/test_frame_extraction.py::test_save_frames_writes_jpegs_and_matching_manifest PASSED [ 36%]
+tests/test_frame_extraction.py::test_unreadable_video_raises PASSED      [ 40%]
+tests/test_upload_api.py::test_health PASSED                             [ 44%]
+tests/test_upload_api.py::test_valid_video_is_accepted_and_stored PASSED [ 48%]
+tests/test_upload_api.py::test_unsupported_format_is_rejected_and_nothing_is_stored PASSED [ 52%]
+tests/test_upload_api.py::test_corrupted_video_is_rejected_and_cleaned_up PASSED [ 56%]
+tests/test_upload_api.py::test_empty_file_is_rejected PASSED             [ 60%]
+tests/test_upload_api.py::test_oversized_file_is_rejected PASSED         [ 64%]
+tests/test_upload_api.py::test_path_traversal_filename_cannot_escape_storage PASSED [ 68%]
+tests/test_video_validation.py::test_extension_check_is_case_insensitive PASSED [ 72%]
+tests/test_video_validation.py::test_unsupported_extension_is_rejected[notes.txt] PASSED [ 76%]
+tests/test_video_validation.py::test_unsupported_extension_is_rejected[photo.jpg] PASSED [ 80%]
+tests/test_video_validation.py::test_unsupported_extension_is_rejected[noextension] PASSED [ 84%]
+tests/test_video_validation.py::test_unsupported_extension_is_rejected[] PASSED [ 88%]
+tests/test_video_validation.py::test_read_video_info_reports_correct_properties PASSED [ 92%]
+tests/test_video_validation.py::test_corrupted_file_is_unreadable PASSED [ 96%]
+tests/test_video_validation.py::test_missing_file_is_unreadable PASSED   [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 25 passed, 1 warning in 3.13s ========================
+exit code: 0
+
+===== backend-m3-yolo =====
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-m3-yolo
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_detection_api.py::test_upload_then_detect_then_fetch_report PASSED [  5%]
+tests/test_detection_api.py::test_report_before_detection_is_404 PASSED  [ 10%]
+tests/test_detection_api.py::test_unknown_or_malformed_id_is_404[00000000000000000000000000000000] PASSED [ 15%]
+tests/test_detection_api.py::test_unknown_or_malformed_id_is_404[not-a-valid-id] PASSED [ 20%]
+tests/test_detection_api.py::test_model_unavailable_is_503 PASSED        [ 25%]
+tests/test_yolo_detector.py::test_defaults_are_yolov8n_on_cpu_at_025 PASSED [ 30%]
+tests/test_yolo_detector.py::test_boxes_to_detections_keeps_only_confident_people PASSED [ 35%]
+tests/test_yolo_detector.py::test_boxes_are_clipped_and_empty_boxes_dropped PASSED [ 40%]
+tests/test_yolo_detector.py::test_yolo_wrapper_with_mocked_inference PASSED [ 45%]
+tests/test_yolo_detector.py::test_model_is_not_loaded_until_first_detect PASSED [ 50%]
+tests/test_yolo_detector.py::test_missing_ultralytics_raises_clear_error PASSED [ 55%]
+tests/test_yolo_detector.py::test_invalid_thresholds_rejected[kwargs0] PASSED [ 60%]
+tests/test_yolo_detector.py::test_invalid_thresholds_rejected[kwargs1] PASSED [ 65%]
+tests/test_yolo_pipeline.py::test_report_has_counts_boxes_confidences_timestamps PASSED [ 70%]
+tests/test_yolo_pipeline.py::test_detector_gets_m1m2_sampled_resized_frames PASSED [ 75%]
+tests/test_yolo_pipeline.py::test_annotated_frames_are_saved_with_boxes PASSED [ 80%]
+tests/test_yolo_pipeline.py::test_rerun_replaces_old_annotated_frames PASSED [ 85%]
+tests/test_yolo_pipeline.py::test_annotation_can_be_disabled PASSED      [ 90%]
+tests/test_yolo_pipeline.py::test_end_to_end_with_mocked_yolo PASSED     [ 95%]
+tests/test_yolo_pipeline.py::test_unreadable_video_raises_and_writes_no_report PASSED [100%]
+
+============================== warnings summary ===============================
+..\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 20 passed, 1 warning in 1.95s ========================
+exit code: 0
+
+===== backend-m4-density =====
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-m4-density
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 84 items
+
+tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[640-480-640-feet0-cell0-r2c2] PASSED [  1%]
+tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[640-480-640-feet1-cell1-r1c1] PASSED [  2%]
+tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[640-480-640-feet2-cell2-r0c0] PASSED [  3%]
+tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[360-640-640-feet3-cell3-r2c0] PASSED [  4%]
+tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[360-640-640-feet4-cell4-r0c2] PASSED [  5%]
+tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[360-640-640-feet5-cell5-r1c1] PASSED [  7%]
+tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[1280-720-None-feet6-cell6-r2c2] PASSED [  8%]
+tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[1280-720-None-feet7-cell7-r0c1] PASSED [  9%]
+tests/test_any_shape.py::test_sums_density_and_cell_size_for_every_shape[640-480-640] PASSED [ 10%]
+tests/test_any_shape.py::test_sums_density_and_cell_size_for_every_shape[360-640-640] PASSED [ 11%]
+tests/test_any_shape.py::test_sums_density_and_cell_size_for_every_shape[1280-720-None] PASSED [ 13%]
+tests/test_any_shape.py::test_same_relative_position_gives_same_map_on_every_shape PASSED [ 14%]
+tests/test_any_shape.py::test_box_outside_a_portrait_frame_is_still_rejected[bbox0] PASSED [ 15%]
+tests/test_any_shape.py::test_box_outside_a_portrait_frame_is_still_rejected[bbox1] PASSED [ 16%]
+tests/test_any_shape.py::test_api_accepts_4_by_3_and_portrait_videos[size0] PASSED [ 17%]
+tests/test_any_shape.py::test_api_accepts_4_by_3_and_portrait_videos[size1] PASSED [ 19%]
+tests/test_density_api.py::test_unknown_or_invalid_video_id[post-/api/analyze-density/-00000000000000000000000000000000] PASSED [ 20%]
+tests/test_density_api.py::test_unknown_or_invalid_video_id[post-/api/analyze-density/-not-an-id] PASSED [ 21%]
+tests/test_density_api.py::test_unknown_or_invalid_video_id[post-/api/analyze-density/-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA] PASSED [ 22%]
+tests/test_density_api.py::test_unknown_or_invalid_video_id[get-/api/density/-00000000000000000000000000000000] PASSED [ 23%]
+tests/test_density_api.py::test_unknown_or_invalid_video_id[get-/api/density/-not-an-id] PASSED [ 25%]
+tests/test_density_api.py::test_unknown_or_invalid_video_id[get-/api/density/-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA] PASSED [ 26%]
+tests/test_density_api.py::test_get_before_analysis_is_not_computed PASSED [ 27%]
+tests/test_density_api.py::test_missing_report_without_running_m3 PASSED [ 28%]
+tests/test_density_api.py::test_missing_report_runs_m3_once_then_reuses_it PASSED [ 29%]
+tests/test_density_api.py::test_detector_unavailable_is_a_clear_503 PASSED [ 30%]
+tests/test_density_api.py::test_bad_report_is_a_clear_422[{broken-invalid_detection_report] PASSED [ 32%]
+tests/test_density_api.py::test_bad_report_is_a_clear_422[{"frames": []}-invalid_detection_report] PASSED [ 33%]
+tests/test_density_api.py::test_config_mismatch_is_a_clear_422 PASSED    [ 34%]
+tests/test_density_api.py::test_swagger_documents_both_endpoints_and_their_limits PASSED [ 35%]
+tests/test_density_maths.py::test_shared_config_defaults_and_m3_sampling PASSED [ 36%]
+tests/test_density_maths.py::test_feet_point_is_bottom_centre PASSED     [ 38%]
+tests/test_density_maths.py::test_regions_cover_the_frame_exactly PASSED [ 39%]
+tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet0-r0c0] PASSED [ 40%]
+tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet1-r1c1] PASSED [ 41%]
+tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet2-r2c2] PASSED [ 42%]
+tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet3-r0c2] PASSED [ 44%]
+tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet4-r2c0] PASSED [ 45%]
+tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet5-r0c0] PASSED [ 46%]
+tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet6-r1c1] PASSED [ 47%]
+tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet7-r2c2] PASSED [ 48%]
+tests/test_density_maths.py::test_region_uses_feet_not_box_centre PASSED [ 50%]
+tests/test_density_maths.py::test_region_counts_shares_and_density_add_up PASSED [ 51%]
+tests/test_density_maths.py::test_map_sum_is_one_per_person_even_at_borders[feet0] PASSED [ 52%]
+tests/test_density_maths.py::test_map_sum_is_one_per_person_even_at_borders[feet1] PASSED [ 53%]
+tests/test_density_maths.py::test_map_sum_is_one_per_person_even_at_borders[feet2] PASSED [ 54%]
+tests/test_density_maths.py::test_map_sum_is_one_per_person_even_at_borders[feet3] PASSED [ 55%]
+tests/test_density_maths.py::test_map_sum_is_one_per_person_even_at_borders[feet4] PASSED [ 57%]
+tests/test_density_maths.py::test_map_sum_is_one_per_person_even_at_borders[feet5] PASSED [ 58%]
+tests/test_density_maths.py::test_map_sum_equals_count_and_peak_is_at_the_feet PASSED [ 59%]
+tests/test_density_maths.py::test_empty_frame_gives_zeros PASSED         [ 60%]
+tests/test_density_maths.py::test_single_frame_has_no_changes PASSED     [ 61%]
+tests/test_density_maths.py::test_count_and_region_changes_peak_and_moving_average PASSED [ 63%]
+tests/test_density_maths.py::test_centre_of_mass_for_known_layout PASSED [ 64%]
+tests/test_density_maths.py::test_no_speed_or_direction_and_no_per_m2_values PASSED [ 65%]
+tests/test_density_maths.py::test_saved_files_match_each_other PASSED    [ 66%]
+tests/test_real_report.py::test_real_report_matches_m3_summary PASSED    [ 67%]
+tests/test_report_validation.py::test_good_report_is_accepted PASSED     [ 69%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-does not equal] PASSED [ 70%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-outside0] PASSED [ 71%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-outside1] PASSED [ 72%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-outside2] PASSED [ 73%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-degenerate0] PASSED [ 75%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-degenerate1] PASSED [ 76%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-4 numbers0] PASSED [ 77%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-4 numbers1] PASSED [ 78%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-order0] PASSED [ 79%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-order1] PASSED [ 80%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-expected frame_index 5] PASSED [ 82%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-non-empty] PASSED [ 83%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-frame_size] PASSED [ 84%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[change-sampling] PASSED [ 85%]
+tests/test_report_validation.py::test_invalid_report_is_rejected[<lambda>-detector] PASSED [ 86%]
+tests/test_report_validation.py::test_report_for_another_video_is_rejected PASSED [ 88%]
+tests/test_report_validation.py::test_config_that_disagrees_with_report_raises[config0-sampling step] PASSED [ 89%]
+tests/test_report_validation.py::test_config_that_disagrees_with_report_raises[config1-max_side] PASSED [ 90%]
+tests/test_report_validation.py::test_report_that_disagrees_with_config_raises[change-effective_fps] PASSED [ 91%]
+tests/test_report_validation.py::test_report_that_disagrees_with_config_raises[change-larger than] PASSED [ 92%]
+tests/test_report_validation.py::test_impossible_config_is_refused[bad0] PASSED [ 94%]
+tests/test_report_validation.py::test_impossible_config_is_refused[bad1] PASSED [ 95%]
+tests/test_report_validation.py::test_impossible_config_is_refused[bad2] PASSED [ 96%]
+tests/test_report_validation.py::test_impossible_config_is_refused[bad3] PASSED [ 97%]
+tests/test_report_validation.py::test_impossible_config_is_refused[bad4] PASSED [ 98%]
+tests/test_report_validation.py::test_missing_and_corrupt_report_files PASSED [100%]
+
+============================== warnings summary ===============================
+..\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 84 passed, 1 warning in 2.52s ========================
+exit code: 0

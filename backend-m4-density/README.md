@@ -26,7 +26,7 @@ cd D:\ICBPS\backend-m4-density
 ..\icbps-backend-m1-m2\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Expected last line: `69 passed` (1 deprecation warning from FastAPI's test client). On a machine
+Expected last line: `84 passed` (1 deprecation warning from FastAPI's test client). On a machine
 without the stored real report, the one real-report test is skipped.
 
 Start the API (keep this window open):
@@ -91,7 +91,8 @@ people per cell, not normalised to 0-1.
 | --- | --- |
 | `video_id`, `module`, `schema_version`, `created_at` | Identity of the result |
 | `input` | `report_created_at`, `detector`, `sampling` (`source_fps`, `step`, `effective_fps`, `max_side`), `source_size`, `frame_size` |
-| `config` | `grid_width`, `grid_height`, `region_columns`, `region_rows`, `sampling_fps`, `max_side`, `gaussian_sigma_cells`, `smoothing_window`, `aspect_tolerance` |
+| `config` | `grid_width`, `grid_height`, `region_columns`, `region_rows`, `sampling_fps`, `max_side`, `gaussian_sigma_cells`, `smoothing_window` |
+| `frame_size`, `grid`, `cell_size_px` | Analysed frame size; grid `width` x `height`; one cell's `width`, `height`, `area_px` in this video (added in `schema_version` 2) |
 | `person_position`, `density_units` | Text: which point is used, and the unit |
 | `regions[]` | `region_id`, `row`, `column`, `grid_columns` and `grid_rows` as `[start, end)`, `bbox_px`, `area_px` |
 | `density_maps` | `file`, `dtype`, `shape`, `order` |
@@ -125,7 +126,7 @@ Errors use `{"detail":{"error":code,"message":...}}`:
 | `404 detection_report_missing` | No M3 report, and running M3 was switched off |
 | `404 not_computed` | `GET` before any successful analysis |
 | `422 invalid_detection_report` | For example `person_count` differs from the number of boxes, a box is outside the frame, or frames are out of order or missing |
-| `422 config_mismatch` | The shared config disagrees with how M3 sampled, or the grid shape does not match the frame |
+| `422 config_mismatch` | The shared config disagrees with how M3 sampled, or the frame is larger than `max_side` |
 | `422 video_unreadable` | M3 had to run and could not read the video |
 | `503 detector_unavailable` | M3 had to run and YOLO could not load |
 
@@ -134,6 +135,36 @@ Errors use `{"detail":{"error":code,"message":...}}`:
 `m4_density/shared_config.py`, class `AnalysisConfig`: grid 32x18, regions 3x3, Gaussian width
 1 cell, smoothing window 5 frames. `sampling_fps` (5) and `max_side` (640) are **read from M3's
 `DetectionSettings`**, so each number is written in one place only.
+
+## Any video shape (4:3, portrait, 16:9)
+
+M2 resizes the longest side to 640 and keeps the shape, so the analysed frame can be 640x360,
+640x480, 360x640 and so on. The grid is **always 32x18** (from the config), because the model
+needs one input shape. Points are placed by their position **relative to the frame**:
+
+`grid_x = x / frame_width * 32`, `grid_y = y / frame_height * 18` (`frame_size` from M3's report).
+
+| Analysed frame | One cell (px) |
+| --- | --- |
+| 640x360 (16:9) | 20 x 20 |
+| 640x480 (4:3) | 20 x 26.67 |
+| 360x640 (portrait) | 11.25 x 35.56 |
+
+What this means:
+
+* Cells are square only when the frame has the grid's shape. Image density uses the real cell
+  area of that video, so it stays correct "people per 10,000 pixels".
+* The Gaussian width is 1 **cell** in both directions, so in pixels it is stretched like the cell
+  (on portrait video about 3 times taller than wide). Totals are not affected; only how mass is
+  spread between neighbouring cells.
+* The same grid cell means the same *relative* place in the picture, not the same shape or real
+  area on the ground. A model trained mostly on 16:9 video may behave differently on portrait
+  video. This has not been tested.
+* A frame larger than `max_side` is still refused (M2 cannot have produced it with this config).
+
+On the test video, the new code gives byte-identical `density_maps.npy` to the old 16:9-only code
+(`evidence\M4b_backward_compat.txt`). 4:3 and portrait support was tested with **synthetic** data
+only.
 
 ## How the numbers are calculated
 
@@ -145,7 +176,8 @@ Errors use `{"detail":{"error":code,"message":...}}`:
   sum, so each person adds exactly 1 and `map.sum()` equals the count.
 * **Image density:** `count * 10000 / area in pixels` (frame or region).
 * **Regions:** `r0c0` is top-left, `r2c2` bottom-right. 32 columns do not divide by 3, so the
-  columns are 11, 11 and 10 cells wide (220, 220, 200 px). Rows are 6 cells (120 px) each.
+  columns are 11, 11 and 10 cells wide; rows are 6 cells each (on a 640x360 frame: 220, 220,
+  200 px wide and 120 px high). Region area = number of cells x real cell area.
   A person is counted in the one region that holds their feet, so region counts add up to the total.
 * **Share:** region count / frame count (0 when the frame is empty).
 * **Changes:** current minus previous sampled frame (`null` for the first frame).
@@ -166,9 +198,7 @@ Errors use `{"detail":{"error":code,"message":...}}`:
   at the top of the frame are farther away and look smaller.
 * **No speed and no direction.** Nobody is tracked. Centre of mass and region shifts only describe
   where detections are. Motion belongs to M5 optical flow.
-* Only landscape frames close to the grid's 16:9 shape are accepted. Other shapes (4:3 or
-  portrait) give `config_mismatch`. Supporting them means choosing the grid per video, which M7
-  would also have to handle.
+* Cells are not square on non-16:9 video (see "Any video shape").
 * If M3 is run again, run M4 again: the saved density does not update by itself.
   `input.report_created_at` shows which report it came from.
 * **PostgreSQL is planned, not implemented.** Results are files. Each frame row has `video_id`
@@ -187,7 +217,7 @@ derived from the new maps.
 | --- | --- |
 | `m4_density/shared_config.py` | `AnalysisConfig`: the one settings place |
 | `m4_density/services/report_input.py` | `load_report` reads M3's file; `validate_report` checks its contents; `check_config_matches` compares it with the config; the error classes |
-| `m4_density/services/density.py` | Pure maths: `feet_points`, `grid_cells`, `density_map`, `split_edges`, `build_regions`, `region_counts`, `image_density`, `centre_of_mass`, `trailing_average` |
+| `m4_density/services/density.py` | Pure maths: `feet_points`, `to_grid_coords` (pixels to grid position, any shape; M5 reuses it), `cell_size_px`, `grid_cells`, `density_map`, `split_edges`, `build_regions`, `region_counts`, `image_density`, `centre_of_mass`, `trailing_average` |
 | `m4_density/services/analysis.py` | `analyze_report` builds the result and maps; `_summary` the totals; `save_result` writes both files safely; `run_density` does load, analyse, save |
 | `m4_density/api.py` | `create_density_router`: the two endpoints; `density_dir`: the output folder |
 | `m4_density/scripts/visualize_density.py` | `render` draws one picture; `visualize` writes the PNGs |
@@ -195,6 +225,7 @@ derived from the new maps.
 | `pytest.ini` | Tells pytest where the M1/M2 and M3 code is |
 | `tests/conftest.py` | Builds **synthetic** boxes and reports |
 | `tests/test_density_maths.py` | Maps, regions, changes, centre of mass, saved files |
+| `tests/test_any_shape.py` | 4:3, portrait and 1280x720 (**synthetic**) |
 | `tests/test_report_validation.py` | Bad reports and config mismatches are refused |
 | `tests/test_density_api.py` | Endpoints and errors (synthetic video, fake detector) |
 | `tests/test_real_report.py` | The real stored report: 69 frames, 2107 detections (skipped if absent) |

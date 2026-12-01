@@ -1,0 +1,24 @@
+Stage A (M4 any shape) mutation checks
+Break the code on purpose, confirm tests fail, restore, confirm they pass.
+
+=== MUTATION normalised mapping replaced by fixed pixels/20 (only right for 640x360) ===
+file: D:\ICBPS\backend-m4-density\m4_density\services\density.py
+changed: 'return np.asarray(points, dtype=float).reshape(-1, 2) * (grid_w, grid_h) / (frame_w, frame_h)'
+     to: 'return np.asarray(points, dtype=float).reshape(-1, 2) / 20'
+pytest exit code: 1 (tests FAILED, as required)
+FAILED tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[640-480-640-feet0-cell0-r2c2]
+FAILED tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[640-480-640-feet1-cell1-r1c1]
+FAILED tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[640-480-640-feet2-cell2-r0c0]
+FAILED tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[360-640-640-feet3-cell3-r2c0]
+FAILED tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[360-640-640-feet4-cell4-r0c2]
+FAILED tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[360-640-640-feet5-cell5-r1c1]
+FAILED tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[1280-720-None-feet6-cell6-r2c2]
+FAILED tests/test_any_shape.py::test_box_lands_in_expected_cell_and_region[1280-720-None-feet7-cell7-r0c1]
+FAILED tests/test_any_shape.py::test_same_relative_position_gives_same_map_on_every_shape
+FAILED tests/test_any_shape.py::test_api_accepts_4_by_3_and_portrait_videos[size0]
+FAILED tests/test_any_shape.py::test_api_accepts_4_by_3_and_portrait_videos[size1]
+11 failed, 73 passed, 1 warning in 3.00s
+--- restored (sha256 matches original: True) ---
+pytest exit code: 0
+84 passed, 1 warning in 2.46s
+
