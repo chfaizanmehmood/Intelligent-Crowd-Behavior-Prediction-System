@@ -41,6 +41,12 @@ _M7_DIR = BACKEND_ROOT.parent / "backend-m7-features"
 if str(_M7_DIR) not in sys.path:
     sys.path.append(str(_M7_DIR))
 from m7_features.api import create_features_router  # noqa: E402
+
+# The integrated pipeline lives in the sibling folder backend-pipeline.
+_PIPELINE_DIR = BACKEND_ROOT.parent / "backend-pipeline"
+if str(_PIPELINE_DIR) not in sys.path:
+    sys.path.append(str(_PIPELINE_DIR))
+from icbps_pipeline.api import create_pipeline_router  # noqa: E402
 from app.services.video_storage import store_video
 from app.services.video_validation import (
     EmptyFileError,
@@ -114,6 +120,9 @@ def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
 
     # M7: POST /api/build-features/{video_id}, GET /api/features/{video_id}
     app.include_router(create_features_router(settings))
+
+    # Pipeline: POST /api/analyze-video/{video_id}, GET /api/results/{video_id}
+    app.include_router(create_pipeline_router(settings, detector))
 
     return app
 
