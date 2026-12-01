@@ -1,0 +1,15 @@
+M5 real run summary (video 7c8017c46d0743888e9cd732a6701518, real stock footage). Flow accuracy NOT measured (no ground truth).
+POST /api/analyze-flow -> HTTP 200 in 5.9 s; GET /api/flow -> HTTP 200, 441743 bytes
+flow steps: 68   flow_maps shape (68, 2, 18, 32) float32, all finite: True
+frame_index list equals M4 frames without the first: True
+effective fps 5.0; steps without crowd cells: 0; mean crowd cells per step: 200.220588 of 576
+CROWD-ONLY (cells with M4 density above threshold):
+  mean crowd speed: 0.006466 norm/step = 2.508859 px/step = 12.544288 px/s
+  highest crowd speed: {'frame_index': 115, 'timestamp_s': 4.6, 'speed_norm_step': 0.009354, 'speed_px_step': 3.536, 'speed_px_s': 17.6802}
+  min crowd speed over steps (norm/step): 0.004486 at frame 280
+  mean direction coherence: 0.212728
+  mean almost-still fraction of crowd cells: 0.379838
+  largest speed change between steps: {'from_frame_index': 115, 'to_frame_index': 120, 'change_norm_step': -0.002502, 'change_px_step': -0.9423}
+  crowd mean recomputed from flow_maps.npy matches flow.json: True
+WHOLE-FRAME mean speed: 0.00368 norm/step = 1.435956 px/step
+region opposing scores that could be computed: 544 of 612; maximum (0.994523, 75, 'r1c2') (score, frame_index, region); count >= 0.5: 153
