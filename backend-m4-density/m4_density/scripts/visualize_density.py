@@ -4,7 +4,7 @@ Left: the original frame (no M3 boxes) with a dot at each feet point and the reg
 Right: the density map laid over the same frame.
 
 From backend-m4-density:
-    ..\\icbps-backend-m1-m2\\.venv\\Scripts\\python.exe -m m4_density.scripts.visualize_density <video_id> --out ..\\evidence
+    ..\\icbps-backend-m1-m2\\.venv\\Scripts\\python.exe -m m4_density.scripts.visualize_density <video_id> --out ..\\evidence\\M4_density_samples
 By default it draws the first, peak and last sampled frames.
 """
 from __future__ import annotations
