@@ -1,0 +1,38 @@
+End-to-end run from scratch. New video id ab600a987e9141d5b37e4935b5bc0089; earlier id 7c8017c46d0743888e9cd732a6701518.
+Same input bytes: True
+POST /api/upload-video -> 201: fps 25.0, frames 343, 1280x720
+POST /api/analyze-video/ab600a987e9141d5b37e4935b5bc0089 -> 200, status completed, server total 24.707 s (client wall time 24.7 s)
+GET /api/results/ab600a987e9141d5b37e4935b5bc0089 -> 200
+
+time per stage (new id, this machine, CPU, one run):
+  m3_detection   done     18.609 s   (result was missing)
+  m4_density     done      0.188 s   (an earlier stage was recomputed)
+  m5_flow        done      5.778 s   (an earlier stage was recomputed)
+  m6_behaviour   done      0.086 s   (an earlier stage was recomputed)
+  m7_features    done      0.047 s   (an earlier stage was recomputed)
+
+earlier id through the same endpoint just now: m3_detection=skipped_existing, m4_density=skipped_existing, m5_flow=skipped_existing, m6_behaviour=skipped_existing, m7_features=skipped_existing
+
+key number                                     earlier id                 new id   same
+sampled frames                                         69                     69   True
+total detections                                     2107                   2107   True
+mean person count                                  30.536                 30.536   True
+max person count                                       40                     40   True
+peak frame                                             75                     75   True
+flow steps                                             68                     68   True
+mean crowd speed (norm/step)                     0.010411               0.010411   True
+M6 events                                               0                      0   True
+stack shape                               [68, 3, 18, 32]        [68, 3, 18, 32]   True
+scalars shape                                    [68, 50]               [68, 50]   True
+windows                                                61                     61   True
+
+exact comparisons:
+  M3 every box and confidence identical: True
+  M3 detection time stored in the reports: earlier 23.643 s, new 18.468 s
+  density/density_maps.npy: identical: True
+  flow/flow_maps.npy: identical: True
+  features/features.npy: identical: True
+  features/scalars.npy: identical: True
+  features/scalars_mask.npy: identical: True
+  M6 per-step rows identical: True
+  expected differences only in ids, file names and creation times.

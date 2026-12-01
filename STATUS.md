@@ -4,7 +4,7 @@ Only evidence-backed statuses. "Written" = code exists. "Executed" = run with re
 
 | Module | Written | Executed | Tested | Evidence / notes |
 | --- | --- | --- | --- | --- |
-| M1 Upload, validation, storage | Yes | Yes | Yes (25/25 with M2) | Verified in a separate environment on a synthetic video. 2026-12-01: 25/25 re-run locally after the M4 router was added, `evidence\M4_regression_m1m2_m3.txt` |
+| M1 Upload, validation, storage | Yes | Yes | Yes (25/25 with M2) | Latest full run of all suites: `evidencell_tests_latest.txt`. Verified in a separate environment on a synthetic video. 2026-12-01: 25/25 re-run locally after the M4 router was added, `evidence\M4_regression_m1m2_m3.txt` |
 | M2 Frame extraction, preprocessing | Yes | Yes | Yes | Same as above; user also ran synthetic 720p/1080p, 30 fps MP4 |
 | M3 YOLOv8 person detection | Yes | Yes (one video with people, reported by user) | Yes (20/20, YOLO mocked) | Accuracy on crowded footage NOT evaluated. 2026-12-01: the 20 mocked tests were re-run (`evidence\M4_regression_m1m2_m3.txt`) and the saved real report was read; real detection was not re-run |
 | M4 Density and movement | Yes | Yes (one real video, 69 sampled frames, through the API) | Yes (84/84 after the any-shape fix; mutation checks caught) | Counts are YOLO detections, accuracy NOT measured. Image-space density only (no per m2). No speed or direction. PostgreSQL planned, not implemented. `evidence\M4_pytest.txt`, `M4_mutation_checks.txt`, `M4_real_run_summary.txt`, `M4_real_run_response.json`, `evidence\M4_density_samples\*.png` (maps follow the detections by eye; some visible people appear undetected; not an accuracy measure). Swagger POST and GET checked on port 8000. Any video shape: 4:3 and portrait tested with SYNTHETIC data only; on the real 16:9 video the new maps are byte-identical to the old (`evidence\M4b_backward_compat.txt`, `M4b_pytest.txt`, `M4b_mutation_checks.txt`, `regression_A.txt`) |
@@ -14,7 +14,8 @@ Only evidence-backed statuses. "Written" = code exists. "Executed" = run with re
 | M8 ConvLSTM | No | No | No | Core component; starts after M7 |
 | M9 Risk classification | No | No | No | |
 | M10 Alerts | No | No | No | |
-| Pipeline integration, DB, auth, logging | No | No | No | |
+| Pipeline integration (M3 to M7) | Yes | Yes (from-scratch run on a new upload of the same video: 24.7 s; numbers and arrays matched the earlier id; Swagger checked) | Yes (23/23, mocked and synthetic; mutation checks caught) | Synchronous; one-run lock works within one server process only; no prediction or risk output. `evidence\F_pytest.txt`, `F_mutation_checks.txt`, `regression_F.txt`, `F_real_run_response.json`, `F_real_run_summary.txt`, `all_tests_latest.txt` (`run_all_tests.ps1`: 342 passed, 0 failed) |
+| Database (PostgreSQL), authentication, activity logging | No | No | No | Planned |
 | Frontend connected to real API | No | No | No | Frontend is mock only |
 
 Evaluation done so far on crowded footage: none (no labelled data used; M4-M6 real runs on one 13.7 s clip are checks that they run, plus visual inspection).
