@@ -17,6 +17,12 @@ _M3_DIR = BACKEND_ROOT.parent / "backend-m3-yolo"
 if str(_M3_DIR) not in sys.path:
     sys.path.append(str(_M3_DIR))
 from m3_yolo.api import create_detection_router  # noqa: E402
+
+# M4 (density and movement analysis) lives in the sibling folder backend-m4-density.
+_M4_DIR = BACKEND_ROOT.parent / "backend-m4-density"
+if str(_M4_DIR) not in sys.path:
+    sys.path.append(str(_M4_DIR))
+from m4_density.api import create_density_router  # noqa: E402
 from app.services.video_storage import store_video
 from app.services.video_validation import (
     EmptyFileError,
@@ -78,6 +84,9 @@ def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
 
     # M3: POST /api/videos/{video_id}/detect, GET /api/videos/{video_id}/detections
     app.include_router(create_detection_router(settings, detector))
+
+    # M4: POST /api/analyze-density/{video_id}, GET /api/density/{video_id}
+    app.include_router(create_density_router(settings, detector))
 
     return app
 

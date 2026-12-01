@@ -1,0 +1,62 @@
+M4 mutation checks: break the code on purpose, confirm tests fail, restore, confirm they pass.
+File mutated: D:\ICBPS\backend-m4-density\m4_density\services\density.py
+Original sha256: 4fb32eed4e5a0c42cdd1d046b37acf830a727688a74f7815dd803e4e08571722
+
+=== MUTATION (a) density map normalisation removed ===
+changed: 'result += kernel / total  #'
+     to: 'result += kernel  #'
+pytest exit code: 1 (tests FAILED, as required)
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+E     comparison failed
+FAILED tests/test_density_maths.py::test_map_sum_is_one_per_person_even_at_borders[feet0]
+FAILED tests/test_density_maths.py::test_map_sum_is_one_per_person_even_at_borders[feet1]
+FAILED tests/test_density_maths.py::test_map_sum_is_one_per_person_even_at_borders[feet2]
+FAILED tests/test_density_maths.py::test_map_sum_is_one_per_person_even_at_borders[feet3]
+FAILED tests/test_density_maths.py::test_map_sum_is_one_per_person_even_at_borders[feet4]
+FAILED tests/test_density_maths.py::test_map_sum_is_one_per_person_even_at_borders[feet5]
+FAILED tests/test_density_maths.py::test_map_sum_equals_count_and_peak_is_at_the_feet
+FAILED tests/test_density_maths.py::test_saved_files_match_each_other - asser...
+FAILED tests/test_real_report.py::test_real_report_matches_m3_summary - Asser...
+9 failed, 60 passed, 1 warning in 2.46s
+first assertion lines:
+E   assert np.float64(6.2827808789297706) == 1.0 ± 1.0e-05
+E     
+E     comparison failed
+E     Obtained: 6.2827808789297706
+
+--- restored (sha256 matches original: True) ---
+pytest exit code: 0
+69 passed, 1 warning in 2.06s
+
+=== MUTATION (b) region assignment broken (row and column swapped when choosing the region) ===
+changed: 'inside = ((cells[:, 0] >= c0) & (cells[:, 0] < c1)\n                  & (cells[:, 1] >= r0) & (cells[:, 1] < r1))'
+     to: 'inside = ((cells[:, 1] >= c0) & (cells[:, 1] < c1)\n                  & (cells[:, 0] >= r0) & (cells[:, 0] < r1))'
+pytest exit code: 1 (tests FAILED, as required)
+FAILED tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet1-r1c1]
+FAILED tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet2-r2c2]
+FAILED tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet3-r0c2]
+FAILED tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet4-r2c0]
+FAILED tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet5-r0c0]
+FAILED tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet6-r1c1]
+FAILED tests/test_density_maths.py::test_synthetic_box_lands_in_expected_region[feet7-r2c2]
+FAILED tests/test_density_maths.py::test_region_uses_feet_not_box_centre - as...
+FAILED tests/test_density_maths.py::test_region_counts_shares_and_density_add_up
+FAILED tests/test_density_maths.py::test_count_and_region_changes_peak_and_moving_average
+FAILED tests/test_real_report.py::test_real_report_matches_m3_summary - asser...
+11 failed, 58 passed, 1 warning in 2.39s
+first assertion lines:
+E   AssertionError: assert {'r0c0': 0, '...r1c0': 0, ...} == {'r0c0': 0, '...r1c0': 0, ...}
+E     
+E     Omitting 7 identical items, use -vv to show
+E     Differing items:
+
+--- restored (sha256 matches original: True) ---
+pytest exit code: 0
+69 passed, 1 warning in 2.02s
+

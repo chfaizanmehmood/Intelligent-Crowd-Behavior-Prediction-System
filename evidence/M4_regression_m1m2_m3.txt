@@ -1,0 +1,84 @@
+Regression run after registering the M4 router in icbps-backend-m1-m2/app/main.py
+
+===== M1/M2 suite =====
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\icbps-backend-m1-m2
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+tests/test_frame_extraction.py::test_sampling_5fps_from_10fps_keeps_every_second_frame PASSED [  4%]
+tests/test_frame_extraction.py::test_target_fps_above_source_keeps_all_frames PASSED [  8%]
+tests/test_frame_extraction.py::test_kept_frames_are_the_right_source_frames PASSED [ 12%]
+tests/test_frame_extraction.py::test_resize_keeps_aspect_ratio PASSED    [ 16%]
+tests/test_frame_extraction.py::test_resize_never_enlarges PASSED        [ 20%]
+tests/test_frame_extraction.py::test_invalid_arguments_raise[0-640] PASSED [ 24%]
+tests/test_frame_extraction.py::test_invalid_arguments_raise[-1-640] PASSED [ 28%]
+tests/test_frame_extraction.py::test_invalid_arguments_raise[5-0] PASSED [ 32%]
+tests/test_frame_extraction.py::test_save_frames_writes_jpegs_and_matching_manifest PASSED [ 36%]
+tests/test_frame_extraction.py::test_unreadable_video_raises PASSED      [ 40%]
+tests/test_upload_api.py::test_health PASSED                             [ 44%]
+tests/test_upload_api.py::test_valid_video_is_accepted_and_stored PASSED [ 48%]
+tests/test_upload_api.py::test_unsupported_format_is_rejected_and_nothing_is_stored PASSED [ 52%]
+tests/test_upload_api.py::test_corrupted_video_is_rejected_and_cleaned_up PASSED [ 56%]
+tests/test_upload_api.py::test_empty_file_is_rejected PASSED             [ 60%]
+tests/test_upload_api.py::test_oversized_file_is_rejected PASSED         [ 64%]
+tests/test_upload_api.py::test_path_traversal_filename_cannot_escape_storage PASSED [ 68%]
+tests/test_video_validation.py::test_extension_check_is_case_insensitive PASSED [ 72%]
+tests/test_video_validation.py::test_unsupported_extension_is_rejected[notes.txt] PASSED [ 76%]
+tests/test_video_validation.py::test_unsupported_extension_is_rejected[photo.jpg] PASSED [ 80%]
+tests/test_video_validation.py::test_unsupported_extension_is_rejected[noextension] PASSED [ 84%]
+tests/test_video_validation.py::test_unsupported_extension_is_rejected[] PASSED [ 88%]
+tests/test_video_validation.py::test_read_video_info_reports_correct_properties PASSED [ 92%]
+tests/test_video_validation.py::test_corrupted_file_is_unreadable PASSED [ 96%]
+tests/test_video_validation.py::test_missing_file_is_unreadable PASSED   [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 25 passed, 1 warning in 2.41s ========================
+exit code: 0
+
+===== M3 suite =====
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-m3-yolo
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_detection_api.py::test_upload_then_detect_then_fetch_report PASSED [  5%]
+tests/test_detection_api.py::test_report_before_detection_is_404 PASSED  [ 10%]
+tests/test_detection_api.py::test_unknown_or_malformed_id_is_404[00000000000000000000000000000000] PASSED [ 15%]
+tests/test_detection_api.py::test_unknown_or_malformed_id_is_404[not-a-valid-id] PASSED [ 20%]
+tests/test_detection_api.py::test_model_unavailable_is_503 PASSED        [ 25%]
+tests/test_yolo_detector.py::test_defaults_are_yolov8n_on_cpu_at_025 PASSED [ 30%]
+tests/test_yolo_detector.py::test_boxes_to_detections_keeps_only_confident_people PASSED [ 35%]
+tests/test_yolo_detector.py::test_boxes_are_clipped_and_empty_boxes_dropped PASSED [ 40%]
+tests/test_yolo_detector.py::test_yolo_wrapper_with_mocked_inference PASSED [ 45%]
+tests/test_yolo_detector.py::test_model_is_not_loaded_until_first_detect PASSED [ 50%]
+tests/test_yolo_detector.py::test_missing_ultralytics_raises_clear_error PASSED [ 55%]
+tests/test_yolo_detector.py::test_invalid_thresholds_rejected[kwargs0] PASSED [ 60%]
+tests/test_yolo_detector.py::test_invalid_thresholds_rejected[kwargs1] PASSED [ 65%]
+tests/test_yolo_pipeline.py::test_report_has_counts_boxes_confidences_timestamps PASSED [ 70%]
+tests/test_yolo_pipeline.py::test_detector_gets_m1m2_sampled_resized_frames PASSED [ 75%]
+tests/test_yolo_pipeline.py::test_annotated_frames_are_saved_with_boxes PASSED [ 80%]
+tests/test_yolo_pipeline.py::test_rerun_replaces_old_annotated_frames PASSED [ 85%]
+tests/test_yolo_pipeline.py::test_annotation_can_be_disabled PASSED      [ 90%]
+tests/test_yolo_pipeline.py::test_end_to_end_with_mocked_yolo PASSED     [ 95%]
+tests/test_yolo_pipeline.py::test_unreadable_video_raises_and_writes_no_report PASSED [100%]
+
+============================== warnings summary ===============================
+..\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 20 passed, 1 warning in 1.80s ========================
+exit code: 0
