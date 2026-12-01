@@ -17,6 +17,7 @@ import numpy as np
 
 from m4_density.services.density import (
     build_regions,
+    cell_size_px,
     centre_of_mass,
     density_map,
     feet_points,
@@ -41,6 +42,9 @@ LIMITATIONS = [
     "The density map spreads each detected person (mass 1) around the feet point (bottom-centre "
     "of the box). It cannot add people YOLO missed, and an occluded box may put the feet point "
     "too high.",
+    "The grid has the same shape (columns x rows) for every video, so cells are square only "
+    "for frames shaped like the grid (16:9 for 32x18). The Gaussian width is set in cells, so "
+    "in pixels it is stretched on other shapes (see cell_size_px).",
     "Region counts use the grid cell holding the feet point. The smoothed map spreads mass over "
     "neighbouring cells, so summing map cells over a region can differ from its count.",
     "Centre of mass and region share changes come from detections only. They are not speed or "
@@ -66,6 +70,7 @@ def analyze_report(report: dict, config: AnalysisConfig | None = None,
     width, height = report["frame_size"]["width"], report["frame_size"]["height"]
     grid_w, grid_h = config.grid_width, config.grid_height
     regions = build_regions(width, height, config)
+    cell_w, cell_h = cell_size_px(width, height, grid_w, grid_h)
     source = report["frames"]
     counts = [f["person_count"] for f in source]
     smoothed = trailing_average(counts, config.smoothing_window)
@@ -114,7 +119,7 @@ def analyze_report(report: dict, config: AnalysisConfig | None = None,
     result = {
         "video_id": video_id,
         "module": "M4",
-        "schema_version": 1,
+        "schema_version": 2,  # 2 added frame_size, grid and cell_size_px
         "created_at": datetime.now(timezone.utc).isoformat(),
         "input": {
             "source": "M3 detection report",
@@ -125,6 +130,11 @@ def analyze_report(report: dict, config: AnalysisConfig | None = None,
             "frame_size": report["frame_size"],
         },
         "config": asdict(config),
+        "frame_size": {"width": width, "height": height},
+        "grid": {"width": grid_w, "height": grid_h},
+        # Real size of one grid cell in this video's analysed pixels.
+        "cell_size_px": {"width": _round(cell_w, 6), "height": _round(cell_h, 6),
+                         "area_px": _round(cell_w * cell_h, 6)},
         "person_position": "bottom-centre of the bounding box (feet point)",
         "density_units": "people per 10,000 image pixels",
         "regions": [{**r, "area_px": _round(r["area_px"], 2)} for r in regions],

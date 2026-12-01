@@ -65,7 +65,6 @@ def test_report_for_another_video_is_rejected():
 @pytest.mark.parametrize("config, message", [
     (AnalysisConfig(sampling_fps=10.0), "sampling step"),
     (AnalysisConfig(max_side=960), "max_side"),
-    (AnalysisConfig(grid_width=32, grid_height=24), "shape"),
 ])
 def test_config_that_disagrees_with_report_raises(config, message):
     with pytest.raises(ConfigMismatchError, match=message):
@@ -74,7 +73,7 @@ def test_config_that_disagrees_with_report_raises(config, message):
 
 @pytest.mark.parametrize("change, message", [
     (_set(("sampling", "effective_fps"), 12.0), "effective_fps"),
-    (_set(("frame_size",), {"width": 640, "height": 480}), "shape"),
+    (_set(("frame_size",), {"width": 800, "height": 450}), "larger than"),
 ])
 def test_report_that_disagrees_with_config_raises(change, message):
     report = good()
