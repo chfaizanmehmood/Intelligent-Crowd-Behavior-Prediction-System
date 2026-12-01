@@ -1,0 +1,33 @@
+Stage D2 (M6 opposing_flow v2) mutation checks. Real-video test excluded from these runs.
+Break the code on purpose, confirm tests fail, restore, confirm they pass.
+
+=== MUTATION (a) density gate removed ===
+file: D:\ICBPS\backend-m6-abnormal\m6_abnormal\services\rules.py
+changed: 'strong_score and both_groups and dense,'
+     to: 'strong_score and both_groups,'
+pytest exit code: 1 (tests FAILED, as required)
+FAILED tests/test_opposing_v2.py::test_two_opposing_streams_without_density_rise_give_no_event[counts0]
+FAILED tests/test_opposing_v2.py::test_two_opposing_streams_without_density_rise_give_no_event[counts1]
+FAILED tests/test_opposing_v2.py::test_two_opposing_streams_without_density_rise_give_no_event[counts2]
+FAILED tests/test_opposing_v2.py::test_two_strong_streams_in_a_rising_dense_region_give_an_event
+FAILED tests/test_opposing_v2.py::test_gate_closes_once_the_crowd_becomes_its_own_baseline
+FAILED tests/test_opposing_v2.py::test_no_history_means_no_event - AssertionE...
+6 failed, 66 passed, 1 warning in 12.60s
+--- restored (sha256 matches original: True) ---
+pytest exit code: 0
+72 passed, 1 warning in 11.98s
+
+=== MUTATION (b) both-groups check removed ===
+file: D:\ICBPS\backend-m6-abnormal\m6_abnormal\services\rules.py
+changed: 'strong_score and both_groups and dense,'
+     to: 'strong_score and dense,'
+pytest exit code: 1 (tests FAILED, as required)
+FAILED tests/test_opposing_v2.py::test_one_weak_stream_gives_no_event[kwargs0]
+FAILED tests/test_opposing_v2.py::test_one_weak_stream_gives_no_event[kwargs1]
+FAILED tests/test_opposing_v2.py::test_one_weak_stream_gives_no_event[kwargs2]
+FAILED tests/test_opposing_v2.py::test_one_weak_stream_gives_no_event[kwargs3]
+4 failed, 68 passed, 1 warning in 12.60s
+--- restored (sha256 matches original: True) ---
+pytest exit code: 0
+72 passed, 1 warning in 13.37s
+

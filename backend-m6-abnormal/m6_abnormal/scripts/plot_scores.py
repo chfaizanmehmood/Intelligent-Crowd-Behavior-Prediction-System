@@ -45,6 +45,7 @@ def plot(result: dict, out_path: Path) -> Path:
     figure.suptitle(
         f"M6 rule scores, video {result['video_id']}\n"
         "dashed line 0.5 = threshold; orange = inside an event; grey = not enough data (score unknown)\n"
+        "opposing_flow (v2): events also need both streams and a crowded region, so a high score alone is no event\n"
         "Operational rules, NOT ground truth; not validated on labelled abnormal footage",
         fontsize=10)
     figure.tight_layout(rect=(0, 0, 1, 0.94))

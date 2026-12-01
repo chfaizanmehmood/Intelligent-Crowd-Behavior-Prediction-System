@@ -1,22 +1,17 @@
-M6 real run summary (video 7c8017c46d0743888e9cd732a6701518, real stock footage of ordinary-looking walking).
-RULES ARE OPERATIONAL DEFINITIONS, NOT GROUND TRUTH. No labels exist for this video, so no event
-below is known to be right or wrong. Thresholds were not changed after seeing these results.
-POST /api/analyze-behaviour -> HTTP 200; GET /api/behaviour -> HTTP 200, 46468 bytes
-flow steps (rows): 68 == 68   total events: 3
-window steps: {'baseline': 15, 'baseline_min_history': 10, 'acceleration': 5, 'stop_and_go': 20, 'panic_accel_memory': 5}   min event steps: {'density_buildup': 5, 'opposing_flow': 5, 'sudden_acceleration': 2, 'stop_and_go': 1, 'panic_like_movement': 2, 'congestion_bottleneck_like': 10}
+M6 real run summary, rules with opposing_flow VERSION 2, on M5's box crowd mask.
+video 7c8017c46d0743888e9cd732a6701518: real stock footage of ordinary-looking walking. No labels.
+RULES ARE OPERATIONAL DEFINITIONS, NOT GROUND TRUTH. v2 values were committed before this run
+(commit at run time: c73e9cd 2026-12-01 19:01:43 +0500) and were not changed afterwards.
+POST /api/analyze-behaviour -> HTTP 200; GET -> HTTP 200, 46391 bytes
+rows: 68; total events: 0
 
 per indicator (events, active steps, evaluable steps, max score):
   density_buildup: events 0, active 0, evaluable 58, max score 0.4333
-  opposing_flow: events 3, active 53, evaluable 68, max score 0.9945
-  sudden_acceleration: events 0, active 0, evaluable 63, max score 0.363
+  opposing_flow: events 0, active 0, evaluable 68, max score 1.0
+  sudden_acceleration: events 0, active 0, evaluable 63, max score 0.3738
   stop_and_go: events 0, active 0, evaluable 49, max score 0.0
-  panic_like_movement: events 0, active 0, evaluable 58, max score 0.1942
-  congestion_bottleneck_like: events 0, active 0, evaluable 58, max score 0.4549
+  panic_like_movement: events 0, active 0, evaluable 58, max score 0.2488
+  congestion_bottleneck_like: events 0, active 0, evaluable 58, max score 0.4805
 
 events:
-  opposing_flow: frames 30-105 (1.2-4.2 s, 16 steps), peak score 0.9945 at frame 75, regions ['r0c1', 'r1c2'], whole frame False
-      evidence at peak: {'source': 'r1c2', 'opposing_score': 0.9945, 'moving_crowd_cells': 17}
-  opposing_flow: frames 135-265 (5.4-10.6 s, 27 steps), peak score 0.9884 at frame 190, regions ['r0c2', 'r1c1', 'r2c1'], whole frame False
-      evidence at peak: {'source': 'r0c2', 'opposing_score': 0.9884, 'moving_crowd_cells': 14}
-  opposing_flow: frames 275-320 (11.0-12.8 s, 10 steps), peak score 0.9167 at frame 300, regions ['r1c1'], whole frame False
-      evidence at peak: {'source': 'r1c1', 'opposing_score': 0.966, 'moving_crowd_cells': 11}
+  none fired
