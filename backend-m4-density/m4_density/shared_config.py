@@ -15,8 +15,9 @@ _M3 = DetectionSettings()
 
 @dataclass(frozen=True)
 class AnalysisConfig:
-    # Fixed grid (columns x rows). 32x18 has the same 16:9 shape as a 640x360 frame,
-    # so each cell is a 20x20 pixel square.
+    # Fixed grid (columns x rows), the SAME for every video whatever its shape, because
+    # the model needs one input shape. On a 640x360 frame each cell is 20x20 px; on other
+    # shapes the cells are rectangles.
     grid_width: int = 32
     grid_height: int = 18
     # Region split of that grid (3 x 3).
@@ -29,8 +30,6 @@ class AnalysisConfig:
     gaussian_sigma_cells: float = 1.0
     # Trailing moving average of the person count, in sampled frames (5 = 1 s at 5 fps).
     smoothing_window: int = 5
-    # How far grid cells may be from square before the frame is rejected (0.02 = 2 %).
-    aspect_tolerance: float = 0.02
 
     def __post_init__(self) -> None:
         if self.grid_width < 1 or self.grid_height < 1:

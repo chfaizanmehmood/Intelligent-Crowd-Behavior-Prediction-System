@@ -135,13 +135,6 @@ def check_config_matches(report: dict, config) -> None:
         problems.append(f"effective_fps {sampling['effective_fps']} does not equal "
                         "source_fps / step")
 
-    cell_w = size["width"] / config.grid_width
-    cell_h = size["height"] / config.grid_height
-    if abs(cell_w / cell_h - 1) > config.aspect_tolerance:
-        problems.append(f"grid {config.grid_width}x{config.grid_height} does not match the shape of "
-                        f"the {size['width']}x{size['height']} frame (cells would be "
-                        f"{cell_w:.1f}x{cell_h:.1f} px)")
-
     if problems:
         raise ConfigMismatchError("The M4 config disagrees with the M3 report: "
                                   + "; ".join(problems))
