@@ -21,10 +21,20 @@ class BehaviourConfig:
     buildup_region_rel_rise: float = 0.50  # one region: 50 % above its baseline ...
     buildup_region_min_people: float = 3.0  # ... and at least 3 people above it
     buildup_min_duration_s: float = 1.0   # must last this long to become an event
-    # -- opposing_flow --
+    # -- opposing_flow, version 2 (an EVENT needs ALL of a, b, c and the duration) --
+    # v1 had only (a) and the duration. On one ordinary two-way walking clip it was active in
+    # 53 of 68 steps, so it could not tell normal two-way traffic from a risky counter-flow.
+    # (a) the two opposite groups carry a large part of the region's motion
     opposing_score_threshold: float = 0.5  # M5 opposing score: half-way to two equal opposite groups
-    opposing_min_moving_cells: int = 6    # region needs this many moving crowd cells
-    opposing_min_duration_s: float = 1.0  # shorter blips are ignored
+    opposing_min_moving_cells: int = 6    # too few moving cells is not a flow
+    # (b) BOTH streams are real: a few cells or a drift on one side is not a counter-flow
+    opposing_min_group_share: float = 0.25  # each group holds a quarter of the region's crowd cells
+    opposing_min_group_speed: float = 0.02  # each group's mean speed: twice M5's "almost still"
+    # (c) counter-flow matters when it is CROWDED, compared with this region's own recent past
+    opposing_density_ratio: float = 1.5   # smoothed region count 1.5 x its rolling baseline
+    opposing_min_people: float = 5.0      # and at least 5 people (1 -> 2 is not "crowded")
+    # (d) shorter blips are ignored
+    opposing_min_duration_s: float = 1.0
     # -- sudden_acceleration --
     accel_window_s: float = 1.0           # compare with the median of the previous second
     accel_ratio: float = 1.5              # speed must be 1.5 x that median ...
