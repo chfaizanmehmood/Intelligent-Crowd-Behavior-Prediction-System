@@ -1,0 +1,23 @@
+Stage D1 (M5 box crowd mask) mutation check. Real-video test excluded from these runs.
+Break the code on purpose, confirm tests fail, restore, confirm they pass.
+
+=== MUTATION box-to-cell mapping broken: only the bottom (feet) row of each box is marked ===
+file: D:\ICBPS\backend-m5-flow\m5_flow\services\flow_maths.py
+changed: 'covered_y = np.clip(np.minimum(rows + 1, gy2) - np.maximum(rows, gy1), 0, 1)'
+     to: 'covered_y = np.clip(np.minimum(rows + 1, gy2) - np.maximum(rows, gy2 - 1), 0, 1)'
+pytest exit code: 1 (tests FAILED, as required)
+FAILED tests/test_box_mask.py::test_a_person_box_marks_all_cells_it_covers - ...
+FAILED tests/test_box_mask.py::test_outside_the_boxes_stays_empty_and_two_boxes_add_up
+FAILED tests/test_box_mask.py::test_same_relative_box_gives_same_cells_on_any_shape[640-360]
+FAILED tests/test_box_mask.py::test_same_relative_box_gives_same_cells_on_any_shape[640-480]
+FAILED tests/test_box_mask.py::test_same_relative_box_gives_same_cells_on_any_shape[360-640]
+FAILED tests/test_box_mask.py::test_flow_uses_the_box_mask_and_keeps_shapes
+FAILED tests/test_flow.py::test_opposite_halves_score_high_same_direction_low[320-180]
+FAILED tests/test_flow.py::test_opposite_halves_score_high_same_direction_low[320-240]
+FAILED tests/test_flow.py::test_opposite_halves_score_high_same_direction_low[180-320]
+FAILED tests/test_flow.py::test_crowd_only_ignores_motion_outside_the_density_mask
+10 failed, 63 passed, 1 warning in 4.88s
+--- restored (sha256 matches original: True) ---
+pytest exit code: 0
+73 passed, 1 warning in 5.23s
+

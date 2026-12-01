@@ -1,0 +1,23 @@
+M5 crowd mask: OLD (M4 feet density > 0.05) vs NEW (cells > 20 % covered by a person box)
+video 7c8017c46d0743888e9cd732a6701518 (real). Flow accuracy NOT measured: 'different' does not mean 'more accurate'.
+code commit at run time: c73e9cd 2026-12-01 19:01:43 +0500
+POST/GET /api/flow -> HTTP 200/200
+flow_maps.npy shape old (68, 2, 18, 32) new (68, 2, 18, 32); arrays identical: True (whole-frame flow is not masked)
+frame_index list identical: True
+
+number (mean over 68 steps unless said)                            old            new
+crowd cells per step (of 576)                               200.220588     123.529412
+crowd mean speed, norm/step                                   0.006466       0.010411
+crowd mean speed, px/step                                     2.508859       4.023369
+direction coherence                                           0.212728       0.234274
+almost-still fraction of crowd cells                          0.379838       0.152202
+crowd speed std, norm/step                                    0.007306       0.007994
+highest crowd speed, px/step                                     3.536         5.0982
+  at frame                                                         115            115
+largest speed change, px/step                                  -0.9423         1.5678
+  to frame                                                         120            180
+region-steps with an opposing score (of 612)                       544            545
+region-steps with opposing score >= 0.5                            153            160
+share of all moving cells (68 steps) that the old mask includes: 0.6370; share of old mask cells that are moving: 0.6207
+share of all moving cells (68 steps) that the new mask includes: 0.5367; share of new mask cells that are moving: 0.8477
+cell-steps in both masks 6448, only old 7167, only new 1952

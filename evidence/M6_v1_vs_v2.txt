@@ -1,0 +1,22 @@
+M6 v1 vs v2 on the same real video
+v1 = old opposing_flow rule on the OLD (feet density) M5 mask.
+v2 = new opposing_flow rule on the NEW (box) M5 mask. TWO things changed, so the split below
+also applies each v2 condition separately to the new M5 numbers.
+
+indicator                    v1 events v1 active v2 events v2 active
+density_buildup                      0         0         0         0
+opposing_flow                        3        53         0         0
+sudden_acceleration                  0         0         0         0
+stop_and_go                          0         0         0         0
+panic_like_movement                  0         0         0         0
+congestion_bottleneck_like           0         0         0         0
+
+v1 events:
+  opposing_flow: frames 30-105, 16 steps, regions ['r0c1', 'r1c2']
+  opposing_flow: frames 135-265, 27 steps, regions ['r0c2', 'r1c1', 'r2c1']
+  opposing_flow: frames 275-320, 10 steps, regions ['r1c1']
+v2 events:
+
+region-steps (of 612) on the new M5 numbers where each v2 condition holds (before the 1 s duration):
+  (a) score and moving cells: 158   (b) both groups: 162   (c) density: 5
+  a and b: 139   a and c: 2   a and b and c: 2
