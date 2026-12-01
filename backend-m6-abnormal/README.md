@@ -108,7 +108,8 @@ confirm a bottleneck.
 Windows are in seconds and converted with the effective fps (5 fps: baseline 15 steps, history
 10, acceleration 5, stop-and-go 20). These are design choices, **not fitted to any data**. The
 values were written down in the design before the first real M5 run and were not changed after
-seeing M6's real results. Changing them to make one video look better or worse would be tuning
+seeing M6's real results. (Git cannot prove the first part, because `config.py` was first committed
+after M5's real run.) Changing them to make one video look better or worse would be tuning
 without labels.
 
 ## Output (for M7, M9, M10)
