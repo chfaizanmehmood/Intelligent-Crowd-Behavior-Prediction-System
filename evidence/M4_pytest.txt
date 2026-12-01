@@ -82,4 +82,4 @@ tests/test_report_validation.py::test_missing_and_corrupt_report_files PASSED [1
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 69 passed, 1 warning in 2.16s ========================
+======================== 69 passed, 1 warning in 2.04s ========================
