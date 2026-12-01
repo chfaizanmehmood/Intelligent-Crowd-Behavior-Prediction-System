@@ -35,6 +35,12 @@ _M6_DIR = BACKEND_ROOT.parent / "backend-m6-abnormal"
 if str(_M6_DIR) not in sys.path:
     sys.path.append(str(_M6_DIR))
 from m6_abnormal.api import create_behaviour_router  # noqa: E402
+
+# M7 (spatiotemporal features) lives in the sibling folder backend-m7-features.
+_M7_DIR = BACKEND_ROOT.parent / "backend-m7-features"
+if str(_M7_DIR) not in sys.path:
+    sys.path.append(str(_M7_DIR))
+from m7_features.api import create_features_router  # noqa: E402
 from app.services.video_storage import store_video
 from app.services.video_validation import (
     EmptyFileError,
@@ -105,6 +111,9 @@ def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
 
     # M6: POST /api/analyze-behaviour/{video_id}, GET /api/behaviour/{video_id}
     app.include_router(create_behaviour_router(settings))
+
+    # M7: POST /api/build-features/{video_id}, GET /api/features/{video_id}
+    app.include_router(create_features_router(settings))
 
     return app
 
