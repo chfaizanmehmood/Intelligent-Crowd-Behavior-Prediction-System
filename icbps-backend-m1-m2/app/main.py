@@ -1,0 +1,85 @@
+"""FastAPI application: the API layer from the Phase 2 SDS.
+
+Run (from the backend folder):   uvicorn app.main:app --reload
+Interactive docs:                http://127.0.0.1:8000/docs
+"""
+from __future__ import annotations
+
+import sys
+
+from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.config import BACKEND_ROOT, Settings
+
+# M3 (YOLOv8 person detection) lives in the sibling folder backend-m3-yolo.
+_M3_DIR = BACKEND_ROOT.parent / "backend-m3-yolo"
+if str(_M3_DIR) not in sys.path:
+    sys.path.append(str(_M3_DIR))
+from m3_yolo.api import create_detection_router  # noqa: E402
+from app.services.video_storage import store_video
+from app.services.video_validation import (
+    EmptyFileError,
+    FileTooLargeError,
+    UnsupportedFormatError,
+    VideoValidationError,
+)
+
+# Which HTTP status each validation failure maps to.
+_STATUS_BY_ERROR = {
+    UnsupportedFormatError: 415,
+    FileTooLargeError: 413,
+    EmptyFileError: 422,
+}
+
+
+def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
+    """Build the app. Tests pass their own Settings (temporary storage, tiny limits)
+    and, for M3, a mocked person detector."""
+    settings = settings or Settings()
+    app = FastAPI(title="ICBPS Backend", version="0.1.0")
+    app.state.settings = settings
+
+    # Lets the React dev server (Vite, port 5173) call this API from the browser.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    @app.get("/api/health")
+    def health() -> dict:
+        return {"status": "ok"}
+
+    @app.post("/api/upload-video", status_code=201)
+    def upload_video(file: UploadFile) -> dict:
+        """Validate and store a recorded video (Phase 2 API table, US-01)."""
+        try:
+            stored = store_video(file.file, file.filename or "", settings)
+        except VideoValidationError as err:
+            status = _STATUS_BY_ERROR.get(type(err), 422)
+            raise HTTPException(
+                status_code=status,
+                detail={"error": err.code, "message": str(err)},
+            )
+        return {
+            "videoId": stored.video_id,
+            # "uploaded" = saved and validated; no analysis has been run yet.
+            "status": "uploaded",
+            "filename": stored.original_filename,
+            "sizeBytes": stored.size_bytes,
+            "fps": stored.info.fps,
+            "frameCount": stored.info.frame_count,
+            "width": stored.info.width,
+            "height": stored.info.height,
+            "durationSeconds": round(stored.info.duration_s, 2),
+        }
+
+    # M3: POST /api/videos/{video_id}/detect, GET /api/videos/{video_id}/detections
+    app.include_router(create_detection_router(settings, detector))
+
+    return app
+
+
+app = create_app()
