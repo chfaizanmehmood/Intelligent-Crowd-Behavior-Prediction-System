@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+opencv-python>=4.8
+numpy>=1.24
+# M3 YOLOv8 person detection (installs PyTorch, CPU build on Windows)
+ultralytics>=8.1,<9
+pytest>=8.0
+httpx>=0.27
