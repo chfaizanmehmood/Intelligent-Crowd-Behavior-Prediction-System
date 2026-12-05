@@ -19,3 +19,7 @@ Only evidence-backed statuses. "Written" = code exists. "Executed" = run with re
 | Frontend connected to real API | No | No | No | Frontend is mock only |
 
 Evaluation done so far on crowded footage: none (no labelled data used; M4-M6 real runs on one 13.7 s clip are checks that they run, plus visual inspection).
+## About this copy
+
+- Some documents quote commit id `c73e9cd` (the commit that fixed the opposing_flow v2 thresholds before its real run). It comes from the development copy; in this repository the same commit is `6363a02`.
+- Sample pictures of video frames (`evidence/M4_density_samples`, `M5_flow_samples`, `M5b_flow_samples`) are not published because they show people from third-party footage. Documents that mention them refer to local files.
