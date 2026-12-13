@@ -58,6 +58,22 @@ def fake_density(width, height, n, mask=None, video_id="a" * 32):
     return density, maps
 
 
+def fake_report(density, boxes=None):
+    """SYNTHETIC M3 report matching `density`. Default: one box over the whole frame, so every
+    cell is a crowd cell. `boxes` is a list of [x1, y1, x2, y2] used in every frame."""
+    size = density["input"]["frame_size"]
+    boxes = [[0, 0, size["width"], size["height"]]] if boxes is None else boxes
+    frames = [{"frame_index": f["frame_index"], "timestamp_s": f["timestamp_s"],
+               "person_count": len(boxes),
+               "detections": [{"bbox": list(b), "confidence": 0.9} for b in boxes]}
+              for f in density["frames"]]
+    for f in density["frames"]:
+        f["person_count"] = len(boxes)
+    return {"video_id": density["video_id"], "created_at": "synthetic", "detector": {},
+            "sampling": {"source_fps": 25.0, "step": 5, "effective_fps": 5.0, "max_side": 640},
+            "frame_size": dict(size), "frames": frames}
+
+
 @pytest.fixture
 def flow_config():
     return FlowConfig()

@@ -22,7 +22,7 @@ cd D:\ICBPS\backend-m6-abnormal
 ..\icbps-backend-m1-m2\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Expected last line: `59 passed` (1 deprecation warning). The rule tests use **synthetic** number
+Expected last line: `73 passed` (1 deprecation warning). The rule tests use **synthetic** number
 series. They show the code does what each definition says, not that the rules recognise real
 incidents. One test uses the real video's saved results (skipped if absent).
 
@@ -38,7 +38,7 @@ For each step: open the endpoint, **Try it out**, paste the id, **Execute**.
 1. `POST /api/analyze-density/{video_id}` (M4): **200**.
 2. `POST /api/analyze-flow/{video_id}` (M5): **200**. Run this again whenever M4's numbers change.
 3. `POST /api/analyze-behaviour/{video_id}` (M6): **200**, `"status": "behaviour_analyzed"`,
-   `"flow_steps": 68`, `"total_events": 3` (all three are `opposing_flow`).
+   `"flow_steps": 68`, `"total_events": 0` and `"events": []`.
 4. `GET /api/behaviour/{video_id}`: **200**, `"module": "M6"`, 68 rows in `frames`.
 5. Error check: `GET` with `00000000000000000000000000000000`: **404** `video_not_found`.
 
@@ -87,11 +87,40 @@ Expected: the path of the PNG.
 | Indicator | Rule at one step | Must last |
 | --- | --- | --- |
 | `density_buildup` | Smoothed count minus baseline of the raw count >= max(25 % of baseline, 5 people) for the frame, or >= max(50 %, 3 people) for a region | 1 s |
-| `opposing_flow` | In a region, M5 opposing score >= 0.5 and >= 6 moving crowd cells | 1 s |
+| `opposing_flow` (**v2**) | In a region, ALL of (a), (b), (c) below | 1 s |
 | `sudden_acceleration` | Speed >= 1.5 x median of the previous 1 s **and** >= 0.02 above it | 0.4 s |
 | `stop_and_go` | In the last 4 s: max - min speed >= 0.02, and >= 3 switches between "moving" (>= 70 % of the window's peak) and "nearly still" (<= 35 % of the peak, or <= 0.01) | window |
 | `panic_like_movement` | **All:** speed >= 1.5 x baseline and +0.02; a `sudden_acceleration` condition within the last 1 s; >= 3 regions each >= 1.5 x their own baseline and +0.02 (with >= 2 moving cells) | 0.4 s |
 | `congestion_bottleneck_like` | In a region **all:** >= 5 people; image density >= 1.5 x the frame's; region speed <= 0.5 x the crowd speed baseline; motion flows in from at least 2 sides (see below) | 2 s |
+
+### `opposing_flow` version 2: the conditions and why
+
+| Part | Condition | Reason (one line) |
+| --- | --- | --- |
+| (a) | M5 opposing score >= 0.5 and >= 6 moving crowd cells | Two opposite groups must carry a large part of the motion |
+| (b) | **Each** group holds >= 25 % of the region's crowd cells **and** its mean speed is >= 0.02 of the frame per second | A few cells or a slow drift on one side is not a second stream |
+| (c) | The region's smoothed count >= 1.5 x the median of its own previous 3 s, **and** >= 5 people | Counter-flow matters when it is crowded; comparing a region with itself avoids perspective bias |
+| (d) | (a)-(c) hold for >= 1 s | Short blips are noise |
+
+The `opposing_flow_score` and `_evaluable` columns are calculated **as in v1** (they describe how
+clear the two-way motion is, and stay a continuous feature for M7). Only `_active` and the events
+changed. So for this indicator a score of 0.5 or more does **not** mean an event. (With the new
+M5 crowd mask the score *values* differ from the first real run, because M5's inputs to the
+score changed; the formula did not.)
+
+**Known weakness of (c):** a region that stays crowded becomes its own baseline after about 2 s,
+so a long dense counter-flow stops meeting (c). v2 mainly catches counter-flow while crowding is
+rising. A very crowded scene from the first second would not fire at all.
+
+### Version history of this rule
+
+* **v1:** (a) and 1 s only.
+* **What was wrong:** on the one real video (ordinary two-way walking) v1 gave 3 events active in
+  53 of 68 steps (`evidence\M6_real_run_summary_v1.txt`). It could not separate normal two-way
+  traffic from dangerous counter-flow.
+* **v2:** adds (b) and (c). The values were committed with their synthetic tests **before** v2
+  was run on the real video, and were not changed afterwards. v2 was still *designed after
+  seeing v1's result on that video*, so the same clip is not an independent test of v2.
 
 **Flow into a region:** in a strip 2 cells wide on each side of the region, take the moving crowd
 cells (at least 2 per side). A side's value is the speed-weighted inward part of their direction
@@ -107,9 +136,10 @@ confirm a bottleneck.
 `m6_abnormal/config.py`, class `BehaviourConfig`. Each line there has its explanation.
 Windows are in seconds and converted with the effective fps (5 fps: baseline 15 steps, history
 10, acceleration 5, stop-and-go 20). These are design choices, **not fitted to any data**. The
-values were written down in the design before the first real M5 run and were not changed after
-seeing M6's real results. (Git cannot prove the first part, because `config.py` was first committed
-after M5's real run.) Changing them to make one video look better or worse would be tuning
+values other than the `opposing_flow` v2 ones were written down in the design before the first
+real M5 run and were not changed after seeing M6's real results (Git cannot prove the first
+part, because `config.py` was first committed after M5's real run). The v2 values **are** proven
+by Git to be committed before v2's real run. Changing them to make one video look better or worse would be tuning
 without labels.
 
 ## Output (for M7, M9, M10)
@@ -126,21 +156,32 @@ without labels.
 `<name>_evaluable` (0/1): **18 feature columns**, in the order of `feature_columns`.
 For M7: keep the `evaluable` columns next to the scores, so "unknown" is not read as "normal".
 
-## Result on the one real video, and what it means
+## Results on the one real video, and what they mean
 
-68 steps, **3 events, all `opposing_flow`** (frames 30-105, 135-265, 275-320), active in
-53 of 68 steps. The other five indicators never fired (`evidence\M6_real_run_summary.txt`,
-`evidence\M6_scores.png`).
+| Run | M5 crowd mask | `opposing_flow` | Other five |
+| --- | --- | --- | --- |
+| v1 | feet density | 3 events, active 53 of 68 steps | no events |
+| v2 (current) | person boxes | **0 events** | no events |
 
-* The footage looks like **ordinary** walking in a hall with people going both ways. M5's
-  opposing score is high for any balanced two-way motion, so this rule firing most of the time
-  shows that **`opposing_flow` as defined does not separate normal two-way traffic from a
-  dangerous counter-flow.** If this clip is treated as normal, these are false alarms. We have
-  no labels to measure this properly. The threshold was deliberately not tuned.
-* The five silent rules do **not** prove they have no false alarms, and nothing shows they can
-  detect a real incident. One 13.6 s clip cannot measure either.
-* The first 2 to 4 seconds cannot be judged by the baseline and window rules.
-* Next evidence needed: labelled normal and abnormal clips, then measure precision and recall.
+Files: `evidence\M6_real_run_summary_v1.txt`, `M6_real_run_summary.txt` (current),
+`M6_v1_vs_v2.txt`, `M6_scores_v1.png`, `M6_scores.png`.
+
+Why v2 is silent here, counted over 612 region-steps on the new M5 numbers (before the 1 s
+duration): condition (a) holds 158 times, (b) 162, **(c) only 5**; (a)+(b) 139; all three 2.
+So (b) removes little, and the **density condition** removes almost everything.
+
+What this means:
+
+* On this ordinary-looking clip, v2 no longer raises events. If the clip is normal, that is fewer
+  false alarms.
+* It does **not** show that v2 can detect dangerous counter-flow. This clip has no example of it,
+  and v2 was designed after seeing v1 fail on this same clip.
+* v2 could easily **miss** real counter-flow: in a place that is already crowded, the density
+  condition compares with an equally crowded recent past and stays closed.
+* The `opposing_flow_score` line is still high for most of the clip (it measures two-way motion
+  only).
+* The silent rules prove nothing about missed or false alarms. Labelled normal and abnormal
+  clips are needed to measure precision and recall.
 
 ## Limits
 
@@ -159,6 +200,7 @@ not implemented.
 | `m6_abnormal/api.py` | `create_behaviour_router`, `behaviour_dir` |
 | `m6_abnormal/scripts/plot_scores.py` | `plot`: the score chart |
 | `tests/test_rules.py` | Synthetic series for every rule, durations and merging |
+| `tests/test_opposing_v2.py` | The v2 conditions on synthetic series |
 | `tests/test_behaviour_api.py` | Endpoints, errors, full M4-M6 run on a synthetic video |
 | `tests/test_real_video.py` | One row per flow step on the real video |
 

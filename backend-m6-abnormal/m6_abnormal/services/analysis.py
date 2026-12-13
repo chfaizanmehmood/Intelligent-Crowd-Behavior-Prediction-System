@@ -26,8 +26,12 @@ INDICATORS = ("density_buildup", "opposing_flow", "sudden_acceleration", "stop_a
 DEFINITIONS = {
     "density_buildup": "Smoothed total or region count above its recent median by a relative "
                        "and a minimum number of people, for a minimum time.",
-    "opposing_flow": "A region's M5 opposing score at or above the threshold with enough moving "
-                     "crowd cells, for a minimum time. Ordinary two-way walking can meet this.",
+    "opposing_flow": "Version 2. An event needs ALL of: a region's M5 opposing score above the "
+                     "threshold with enough moving cells; BOTH opposite groups holding a minimum "
+                     "share of the region's crowd cells at a minimum speed; the region crowded "
+                     "compared with its own recent baseline; and a minimum time. The "
+                     "opposing_flow_score column is the two-way motion strength only (as in v1), "
+                     "so it can be high without an event.",
     "sudden_acceleration": "Crowd speed both a ratio and an absolute amount above the median of "
                            "the previous second, for a minimum time.",
     "stop_and_go": "Crowd speed switches between moving and nearly still at least N times inside "
@@ -52,6 +56,11 @@ LIMITATIONS = [
     "Baselines come from the same video's last few seconds. A video that is unusual from the "
     "start, or that changes slowly, can pass unnoticed. The first seconds cannot be judged.",
     "Thresholds use image units, so camera height, angle and zoom change what they mean.",
+    "opposing_flow v2 compares a region with its own last few seconds. A region that STAYS "
+    "crowded becomes its own baseline within about 2 s, so a long-lasting dense counter-flow "
+    "stops meeting the density condition; it mainly catches counter-flow while crowding is "
+    "rising. It was redesigned after seeing v1 fail on the one real video, so that video is not "
+    "an independent test of it.",
     "panic_like_movement is a movement pattern only. congestion_bottleneck_like needs scene and "
     "exit information to be confirmed.",
     "M6 does not output Safe/Warning/Dangerous (that is M9) and does not replace ConvLSTM (M8).",
@@ -103,6 +112,8 @@ def check_inputs(density: dict, density_maps: np.ndarray, flow: dict, cells: dic
         in_arrays = cells["frame_index"].tolist()
         flow["config"]["still_speed_norm_per_step"]
         flow["input"]["density_fingerprint"]
+        [(r["opposing_group_cells"], r["opposing_group_speed_norm_step"])  # M5 schema 2
+         for f in flow["frames"] for r in f["regions"]]
         cells["dx_px_step"], cells["dy_px_step"], cells["speed_norm_step"], cells["crowd_mask"]
         ids = {density["video_id"], flow["video_id"]}
     except (KeyError, TypeError) as err:
@@ -164,10 +175,18 @@ def analyze_behaviour(density: dict, density_maps: np.ndarray, flow: dict, cells
             region_counts[rid], trailing_average(full, smoothing)[1:], base_window, base_history,
             c.buildup_region_rel_rise, c.buildup_region_min_people)
 
-    opposing = {rid: rules.opposing_flow(
-        [f["regions"][i]["opposing_score"] for f in flow_frames], region_moving[rid],
-        c.opposing_score_threshold, c.opposing_min_moving_cells)
-        for i, rid in enumerate(region_ids)}
+    opposing = {}
+    for i, rid in enumerate(region_ids):
+        rows_i = [f["regions"][i] for f in flow_frames]
+        full = [f["regions"][i]["count"] for f in density["frames"]]
+        opposing[rid] = rules.opposing_flow(
+            [r["opposing_score"] for r in rows_i], region_moving[rid],
+            [r["crowd_only"]["cells"] for r in rows_i],
+            [r["opposing_group_cells"] for r in rows_i],
+            [[per_second(v) for v in r["opposing_group_speed_norm_step"]] for r in rows_i],
+            region_counts[rid], trailing_average(full, smoothing)[1:], base_window, base_history,
+            c.opposing_score_threshold, c.opposing_min_moving_cells, c.opposing_min_group_share,
+            c.opposing_min_group_speed, c.opposing_density_ratio, c.opposing_min_people)
 
     acceleration = rules.sudden_acceleration(speeds, steps(c.accel_window_s), c.accel_ratio,
                                              c.accel_min_jump)
@@ -224,7 +243,8 @@ def analyze_behaviour(density: dict, density_maps: np.ndarray, flow: dict, cells
     return {
         "video_id": video_id or flow["video_id"],
         "module": "M6",
-        "schema_version": 1,
+        "schema_version": 2,
+        "rule_versions": {name: 2 if name == "opposing_flow" else 1 for name in INDICATORS},
         "created_at": datetime.now(timezone.utc).isoformat(),
         "input": {"density_created_at": density.get("created_at"),
                   "flow_created_at": flow.get("created_at"),

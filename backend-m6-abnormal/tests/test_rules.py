@@ -35,9 +35,20 @@ def stopgo(speeds):
                              C.stopgo_min_transitions)
 
 
-def opposing(scores, cells=10):
-    return rules.opposing_flow(scores, [cells] * len(scores), C.opposing_score_threshold,
-                               C.opposing_min_moving_cells)
+def opposing(scores, cells=10, crowd=20, groups=(6, 6), speeds=(0.05, 0.05), quiet=4, busy=12):
+    """SYNTHETIC region. 10 earlier steps give the baseline its history. The raw counts stay at
+    `quiet` (so the baseline stays fixed) while the smoothed count is `busy`: this holds the
+    density condition steady so a test can change one other condition at a time."""
+    lead, n = S(C.baseline_min_history_s), len(scores)
+    trace = rules.opposing_flow(
+        [None] * lead + list(scores), [0] * lead + [cells] * n, [0] * lead + [crowd] * n,
+        [[0, 0]] * lead + [list(groups)] * n, [[None, None]] * lead + [list(speeds)] * n,
+        [quiet] * (lead + n), [quiet] * lead + [busy] * n,
+        S(C.baseline_window_s), lead, C.opposing_score_threshold, C.opposing_min_moving_cells,
+        C.opposing_min_group_share, C.opposing_min_group_speed, C.opposing_density_ratio,
+        C.opposing_min_people)
+    return rules.Trace(trace.score[lead:], trace.met[lead:], trace.evaluable[lead:],
+                       trace.evidence[lead:])
 
 
 def test_seconds_to_steps():
