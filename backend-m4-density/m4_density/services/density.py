@@ -18,14 +18,30 @@ def feet_points(detections: list[dict]) -> np.ndarray:
                     dtype=float).reshape(-1, 2)
 
 
+def to_grid_coords(points: np.ndarray, frame_w: int, frame_h: int,
+                   grid_w: int, grid_h: int) -> np.ndarray:
+    """Pixel (x, y) -> position in grid cells, for a frame of ANY shape.
+
+    grid_x = x / frame_w * grid_w and grid_y = y / frame_h * grid_h (the normalised
+    position times the grid size). Multiplying before dividing keeps cell borders exact.
+    """
+    return np.asarray(points, dtype=float).reshape(-1, 2) * (grid_w, grid_h) / (frame_w, frame_h)
+
+
+def cell_size_px(frame_w: int, frame_h: int, grid_w: int, grid_h: int) -> tuple[float, float]:
+    """(width, height) of one grid cell in image pixels. Square only when shapes match."""
+    return frame_w / grid_w, frame_h / grid_h
+
+
 def grid_cells(points: np.ndarray, frame_w: int, frame_h: int,
                grid_w: int, grid_h: int) -> np.ndarray:
     """(column, row) of the grid cell holding each point, shape (N, 2).
 
     A point on the right or bottom frame edge belongs to the last cell.
     """
-    cols = np.clip((points[:, 0] * grid_w / frame_w).astype(int), 0, grid_w - 1)
-    rows = np.clip((points[:, 1] * grid_h / frame_h).astype(int), 0, grid_h - 1)
+    position = to_grid_coords(points, frame_w, frame_h, grid_w, grid_h)
+    cols = np.clip(position[:, 0].astype(int), 0, grid_w - 1)
+    rows = np.clip(position[:, 1].astype(int), 0, grid_h - 1)
     return np.stack([cols, rows], axis=1)
 
 
@@ -35,9 +51,8 @@ def density_map(points: np.ndarray, frame_w: int, frame_h: int,
     result = np.zeros((grid_h, grid_w), dtype=np.float64)
     col_centres = np.arange(grid_w) + 0.5
     row_centres = np.arange(grid_h) + 0.5
-    for x, y in points:
-        gx = x * grid_w / frame_w  # feet position measured in grid cells
-        gy = y * grid_h / frame_h
+    positions = to_grid_coords(points, frame_w, frame_h, grid_w, grid_h)
+    for (x, y), (gx, gy) in zip(points, positions):  # gx, gy: feet position in grid cells
         weight_x = np.exp(-((col_centres - gx) ** 2) / (2 * sigma_cells ** 2))
         weight_y = np.exp(-((row_centres - gy) ** 2) / (2 * sigma_cells ** 2))
         weight_x[np.abs(col_centres - gx) > 3 * sigma_cells + 0.5] = 0  # cut far tails
@@ -62,7 +77,7 @@ def build_regions(frame_w: int, frame_h: int, config) -> list[dict]:
     """The fixed regions, row by row from the top-left, with their pixel areas."""
     col_edges = split_edges(config.grid_width, config.region_columns)
     row_edges = split_edges(config.grid_height, config.region_rows)
-    cell_w, cell_h = frame_w / config.grid_width, frame_h / config.grid_height
+    cell_w, cell_h = cell_size_px(frame_w, frame_h, config.grid_width, config.grid_height)
     regions = []
     for r in range(config.region_rows):
         for c in range(config.region_columns):
