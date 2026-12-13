@@ -1,0 +1,123 @@
+{
+  "created_at": "2026-12-01T14:08:19.056097+00:00",
+  "grid": {
+    "width": 32,
+    "height": 18
+  },
+  "channels": [
+    "density",
+    "flow_x_norm",
+    "flow_y_norm"
+  ],
+  "scalar_columns": [
+    "m4_person_count",
+    "m4_count_change",
+    "m4_count_smoothed",
+    "m4_centre_x_norm",
+    "m4_centre_y_norm",
+    "m4_r0c0_count",
+    "m4_r0c1_count",
+    "m4_r0c2_count",
+    "m4_r1c0_count",
+    "m4_r1c1_count",
+    "m4_r1c2_count",
+    "m4_r2c0_count",
+    "m4_r2c1_count",
+    "m4_r2c2_count",
+    "m4_r0c0_count_change",
+    "m4_r0c1_count_change",
+    "m4_r0c2_count_change",
+    "m4_r1c0_count_change",
+    "m4_r1c1_count_change",
+    "m4_r1c2_count_change",
+    "m4_r2c0_count_change",
+    "m4_r2c1_count_change",
+    "m4_r2c2_count_change",
+    "m5_crowd_cells",
+    "m5_crowd_speed_mean",
+    "m5_crowd_speed_std",
+    "m5_crowd_coherence",
+    "m5_crowd_still_fraction",
+    "m5_crowd_speed_change",
+    "m5_r0c0_opposing_score",
+    "m5_r0c1_opposing_score",
+    "m5_r0c2_opposing_score",
+    "m5_r1c0_opposing_score",
+    "m5_r1c1_opposing_score",
+    "m5_r1c2_opposing_score",
+    "m5_r2c0_opposing_score",
+    "m5_r2c1_opposing_score",
+    "m5_r2c2_opposing_score",
+    "m6_density_buildup_score",
+    "m6_opposing_flow_score",
+    "m6_sudden_acceleration_score",
+    "m6_stop_and_go_score",
+    "m6_panic_like_movement_score",
+    "m6_congestion_bottleneck_like_score",
+    "m6_density_buildup_evaluable",
+    "m6_opposing_flow_evaluable",
+    "m6_sudden_acceleration_evaluable",
+    "m6_stop_and_go_evaluable",
+    "m6_panic_like_movement_evaluable",
+    "m6_congestion_bottleneck_like_evaluable"
+  ],
+  "window_steps": 8,
+  "window_stride": 1,
+  "videos": [
+    {
+      "video_id": "7c8017c46d0743888e9cd732a6701518",
+      "synthetic": false,
+      "manifest_path": "D:\\ICBPS\\icbps-backend-m1-m2\\storage\\videos\\7c8017c46d0743888e9cd732a6701518\\features\\features_manifest.json",
+      "features_shape": [
+        68,
+        3,
+        18,
+        32
+      ],
+      "scalars_shape": [
+        68,
+        50
+      ],
+      "steps": 68,
+      "windows": 61,
+      "effective_fps": 5.0,
+      "frame_size": {
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "video_id": "SYNTHETIC-second-entry",
+      "synthetic": true,
+      "manifest_path": "<temporary folder>/synthetic_manifest.json",
+      "features_shape": [
+        68,
+        3,
+        18,
+        32
+      ],
+      "scalars_shape": [
+        68,
+        50
+      ],
+      "steps": 68,
+      "windows": 61,
+      "effective_fps": 5.0,
+      "frame_size": {
+        "width": 640,
+        "height": 360
+      }
+    }
+  ],
+  "totals": {
+    "real_videos": 1,
+    "synthetic_videos": 1,
+    "real_windows": 61,
+    "synthetic_windows": 61
+  },
+  "warnings": [],
+  "notes": [
+    "No labels. Values are not scaled. Split train/test by video, not by window.",
+    "Entries marked synthetic are made-up test data and must not be used for training."
+  ]
+}

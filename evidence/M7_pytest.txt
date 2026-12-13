@@ -1,0 +1,59 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-m7-features
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 43 items
+
+tests/test_builder.py::test_shapes_are_n_minus_1[2] PASSED               [  2%]
+tests/test_builder.py::test_shapes_are_n_minus_1[9] PASSED               [  4%]
+tests/test_builder.py::test_shapes_are_n_minus_1[12] PASSED              [  6%]
+tests/test_builder.py::test_alignment_step_k_holds_frame_k_plus_1 PASSED [  9%]
+tests/test_builder.py::test_null_becomes_nan_and_mask_false_never_zero PASSED [ 11%]
+tests/test_builder.py::test_a_real_zero_stays_zero_and_present PASSED    [ 13%]
+tests/test_builder.py::test_m6_score_that_was_not_evaluable_is_missing_not_zero PASSED [ 16%]
+tests/test_builder.py::test_values_are_not_scaled_and_statistics_are_right PASSED [ 18%]
+tests/test_builder.py::test_window_count_formula[68-8-1-61] PASSED       [ 20%]
+tests/test_builder.py::test_window_count_formula[8-8-1-1] PASSED         [ 23%]
+tests/test_builder.py::test_window_count_formula[7-8-1-0] PASSED         [ 25%]
+tests/test_builder.py::test_window_count_formula[0-8-1-0] PASSED         [ 27%]
+tests/test_builder.py::test_window_count_formula[20-8-4-4] PASSED        [ 30%]
+tests/test_builder.py::test_window_count_formula[21-8-5-3] PASSED        [ 32%]
+tests/test_builder.py::test_get_window_returns_the_right_slice PASSED    [ 34%]
+tests/test_builder.py::test_short_video_gives_zero_windows_not_an_error PASSED [ 37%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-FrameMismatchError0] PASSED [ 39%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-FrameMismatchError1] PASSED [ 41%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-FrameMismatchError2] PASSED [ 44%]
+tests/test_builder.py::test_input_mismatch_raises[_extra_frame_in_m6-FrameMismatchError] PASSED [ 46%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-FrameMismatchError3] PASSED [ 48%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-ConfigMismatchError0] PASSED [ 51%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-ConfigMismatchError1] PASSED [ 53%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-ConfigMismatchError2] PASSED [ 55%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-ConfigMismatchError3] PASSED [ 58%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-InvalidInputError0] PASSED [ 60%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-InvalidInputError1] PASSED [ 62%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-InvalidInputError2] PASSED [ 65%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-StaleInputError0] PASSED [ 67%]
+tests/test_builder.py::test_input_mismatch_raises[<lambda>-StaleInputError1] PASSED [ 69%]
+tests/test_builder.py::test_dataset_index_labels_synthetic_entries_and_checks_compatibility PASSED [ 72%]
+tests/test_features_api.py::test_unknown_video[post-/api/build-features/-00000000000000000000000000000000] PASSED [ 74%]
+tests/test_features_api.py::test_unknown_video[post-/api/build-features/-not-an-id] PASSED [ 76%]
+tests/test_features_api.py::test_unknown_video[get-/api/features/-00000000000000000000000000000000] PASSED [ 79%]
+tests/test_features_api.py::test_unknown_video[get-/api/features/-not-an-id] PASSED [ 81%]
+tests/test_features_api.py::test_missing_inputs_name_the_module_to_run PASSED [ 83%]
+tests/test_features_api.py::test_build_and_get_manifest[75-14-7] PASSED  [ 86%]
+tests/test_features_api.py::test_build_and_get_manifest[30-5-0] PASSED   [ 88%]
+tests/test_features_api.py::test_rerunning_m5_without_m6_is_stale PASSED [ 90%]
+tests/test_features_api.py::test_unreadable_source_is_422[flow/flow.json-{broken-invalid_input] PASSED [ 93%]
+tests/test_features_api.py::test_unreadable_source_is_422[flow/flow_maps.npy-junk-invalid_input] PASSED [ 95%]
+tests/test_features_api.py::test_inconsistent_frames_are_422 PASSED      [ 97%]
+tests/test_real_video.py::test_real_stack_and_manifest_are_consistent PASSED [100%]
+
+============================== warnings summary ===============================
+..\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 43 passed, 1 warning in 5.90s ========================

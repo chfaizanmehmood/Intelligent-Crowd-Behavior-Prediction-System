@@ -87,3 +87,15 @@ class FlowConfig:
             raise ValueError("opposing_cone_deg must be in (0, 90]")
         if self.opposing_min_group_cells < 1 or self.opposing_min_moving_cells < 2:
             raise ValueError("opposing flow needs at least 1 cell per group and 2 moving cells")
+
+
+@dataclass(frozen=True)
+class FeatureConfig:
+    """M7 settings: how the time steps are cut into windows for later ConvLSTM training."""
+
+    window_steps: int = 8   # T_in: steps in one input window (8 steps = 1.6 s at 5 fps)
+    window_stride: int = 1  # steps between the starts of neighbouring windows
+
+    def __post_init__(self) -> None:
+        if self.window_steps < 1 or self.window_stride < 1:
+            raise ValueError("window_steps and window_stride must be at least 1")
