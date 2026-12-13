@@ -8,18 +8,24 @@ Python / FastAPI backend for the Intelligent Crowd Behavior Prediction System.
 | --- | --- | --- |
 | Video upload and validation (`/api/upload-video`) | Implemented, tested | `pytest` (see below) |
 | Frame extraction and preprocessing | Implemented, tested | `pytest`, `scripts/extract_frames.py` |
-| YOLO person detection | Not started | - |
-| Crowd density estimation | Not started | - |
-| Optical flow, abnormal behaviour logic | Not started | - |
+| YOLO person detection | Implemented, tested | `../backend-m3-yolo` |
+| Crowd density estimation | Implemented, tested | `../backend-m4-density` |
+| Optical flow | Implemented, tested | `../backend-m5-flow` |
+| Abnormal behaviour rules (rule-based, not validated) | Implemented, tested | `../backend-m6-abnormal` |
+| Spatiotemporal features for the ConvLSTM | Implemented, tested | `../backend-m7-features` |
+| Integrated pipeline (detection to features) | Implemented, tested | `../backend-pipeline` |
 | ConvLSTM prediction, risk classes, alerts | Not started | - |
 | Authentication, logging, database | Not started | - |
 
-The tests use a **synthetic** video (moving circles). It is not crowd footage.
+This folder holds the first two modules and the API app that mounts all the others. Accuracy on real
+crowd footage has not been measured; see `STATUS.md` in the repository root for the details of each
+module. Most tests use a **synthetic** video (moving circles) or stand-ins for the models. They are not
+crowd footage.
 
 ## Setup on Windows (PowerShell, VS Code terminal)
 
 ```powershell
-cd backend
+cd icbps-backend-m1-m2
 py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
