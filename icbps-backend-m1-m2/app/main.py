@@ -23,6 +23,12 @@ _M4_DIR = BACKEND_ROOT.parent / "backend-m4-density"
 if str(_M4_DIR) not in sys.path:
     sys.path.append(str(_M4_DIR))
 from m4_density.api import create_density_router  # noqa: E402
+
+# M5 (optical flow) lives in the sibling folder backend-m5-flow.
+_M5_DIR = BACKEND_ROOT.parent / "backend-m5-flow"
+if str(_M5_DIR) not in sys.path:
+    sys.path.append(str(_M5_DIR))
+from m5_flow.api import create_flow_router  # noqa: E402
 from app.services.video_storage import store_video
 from app.services.video_validation import (
     EmptyFileError,
@@ -87,6 +93,9 @@ def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
 
     # M4: POST /api/analyze-density/{video_id}, GET /api/density/{video_id}
     app.include_router(create_density_router(settings, detector))
+
+    # M5: POST /api/analyze-flow/{video_id}, GET /api/flow/{video_id}
+    app.include_router(create_flow_router(settings))
 
     return app
 
