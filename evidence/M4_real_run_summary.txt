@@ -1,0 +1,19 @@
+M4 real run summary (video 7c8017c46d0743888e9cd732a6701518)
+Real stock footage; detections come from the saved M3 report (YOLOv8n). Detection accuracy NOT measured.
+frames: 69   maps: shape (69, 18, 32), dtype float32
+total detections: 2107 (M3 report: 2107)
+person count mean 30.536, min 22, max 40
+peak: frame 75 at 3.0 s (frames holding the max: [75])
+density-map mass vs count, 3 sample frames (summed from density_maps.npy):
+  frame 0: map sum 36.000000   count 36   image density 1.5625 per 10k px   difference +8.59e-08
+  frame 75: map sum 40.000000   count 40   image density 1.736111 per 10k px   difference -4.36e-08
+  frame 340: map sum 29.000000   count 29   image density 1.258681 per 10k px   difference +5.93e-08
+all frames: largest |map sum - count| = 1.54e-07
+all frames: counts equal M3 detections = True
+all frames: region counts sum to total = True
+all frames: physical_density_per_m2 is null = True
+first centre of mass: {'frame_index': 0, 'x_px': 350.27, 'y_px': 131.19, 'x_norm': 0.5473, 'y_norm': 0.3644}
+last centre of mass:  {'frame_index': 340, 'x_px': 356.04, 'y_px': 151.74, 'x_norm': 0.5563, 'y_norm': 0.4215}
+largest count change between consecutive sampled frames: {'from_frame_index': 230, 'to_frame_index': 235, 'change': -5}
+frame pairs with that absolute size: [(230, 235, -5), (275, 280, 5)]
+mean count per region: {'r0c0': 2.696, 'r0c1': 7.754, 'r0c2': 5.087, 'r1c0': 3.406, 'r1c1': 3.609, 'r1c2': 1.899, 'r2c0': 1.87, 'r2c1': 2.884, 'r2c2': 1.333}

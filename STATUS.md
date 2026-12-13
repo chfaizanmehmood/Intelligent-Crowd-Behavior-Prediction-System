@@ -4,10 +4,10 @@ Only evidence-backed statuses. "Written" = code exists. "Executed" = run with re
 
 | Module | Written | Executed | Tested | Evidence / notes |
 | --- | --- | --- | --- | --- |
-| M1 Upload, validation, storage | Yes | Yes | Yes (25/25 with M2) | Verified in a separate environment on a synthetic video; re-run locally and save to `evidence\` |
+| M1 Upload, validation, storage | Yes | Yes | Yes (25/25 with M2) | Verified in a separate environment on a synthetic video. 2026-12-01: 25/25 re-run locally after the M4 router was added, `evidence\M4_regression_m1m2_m3.txt` |
 | M2 Frame extraction, preprocessing | Yes | Yes | Yes | Same as above; user also ran synthetic 720p/1080p, 30 fps MP4 |
-| M3 YOLOv8 person detection | Yes | Yes (one video with people, reported by user) | Yes (20/20, YOLO mocked) | Accuracy on crowded footage NOT evaluated. Not yet independently verified |
-| M4 Density and movement | No | No | No | |
+| M3 YOLOv8 person detection | Yes | Yes (one video with people, reported by user) | Yes (20/20, YOLO mocked) | Accuracy on crowded footage NOT evaluated. 2026-12-01: the 20 mocked tests were re-run (`evidence\M4_regression_m1m2_m3.txt`) and the saved real report was read; real detection was not re-run |
+| M4 Density and movement | Yes | Yes (one real video, 69 sampled frames, through the API) | Yes (69/69; 2 mutation checks caught) | Counts are YOLO detections, accuracy NOT measured. Image-space density only (no per m2). No speed or direction. PostgreSQL planned, not implemented. `evidence\M4_pytest.txt`, `M4_mutation_checks.txt`, `M4_real_run_summary.txt`, `M4_real_run_response.json`, `evidence\M4_density_samples\*.png` (maps follow the detections by eye; some visible people appear undetected; not an accuracy measure). Swagger POST and GET checked on port 8000 |
 | M5 Optical flow and crowd flow | No | No | No | |
 | M6 Abnormal behaviour rules | No | No | No | |
 | M7 Spatiotemporal features | No | No | No | |
