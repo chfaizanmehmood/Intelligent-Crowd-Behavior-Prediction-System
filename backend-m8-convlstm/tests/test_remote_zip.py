@@ -142,3 +142,13 @@ def test_list_filters_by_name(server, capsys):
     assert rz.main(["list", server["url"], "--match", r"\.mp4$"]) == 0
     out = capsys.readouterr().out
     assert "video_007.mp4" in out and "behaviour.json" not in out and "2 matching files" in out
+
+
+def test_summary_groups_files_by_folder(server, capsys):
+    assert rz.main(["list", server["url"], "--summary", "1"]) == 0
+    out = capsys.readouterr().out
+    assert re.search(r"2 files\s+0\.00 GB\s+videos/\s+\[\.mp4\]", out)
+    assert re.search(r"1 files .* labels/ .*\.json", out) and "zip64/" in out
+    lines = rz.summarise([rz.Entry("a/b/c.txt", 0, 0, 1, 10, 0), rz.Entry("a/d.txt", 0, 0, 1, 20, 0),
+                          rz.Entry("top.txt", 0, 0, 1, 5, 0)], 2)
+    assert "(top level)" in lines and "a/b/" in lines and "a/" in lines

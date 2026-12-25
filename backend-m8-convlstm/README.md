@@ -102,7 +102,7 @@ cd D:\ICBPS\backend-m8-convlstm
 ..\icbps-backend-m1-m2\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Expected: `40 passed`. To rebuild the features and results (about 20 minutes plus 45 minutes on a CPU):
+Expected: `41 passed`. To rebuild the features and results (about 20 minutes plus 45 minutes on a CPU):
 
 ```powershell
 ..\icbps-backend-m1-m2\.venv\Scripts\python.exe scripts\extract_med.py --part 0 --of 2
@@ -128,4 +128,4 @@ Expected: `40 passed`. To rebuild the features and results (about 20 minutes plu
 | `scripts/cross_test.py` | Train on all MED, save the model, test on UMN / Times Square / Turin |
 | `scripts/remote_zip.py` | List and download single files from a huge remote .zip using HTTP Range requests (for datasets too big to download whole). Tested only on a local fake server so far |
 | `scripts/mutation_checks.py` | Break key code on purpose and confirm the tests fail |
-| `tests/` | 40 tests (synthetic data, plus one that reads the real label file) |
+| `tests/` | 41 tests (synthetic data, plus one that reads the real label file) |

@@ -175,6 +175,22 @@ def download(remote: Remote, entry: Entry, target: Path) -> None:
     partial.replace(target)
 
 
+def summarise(entries: list[Entry], depth: int) -> str:
+    """One line per folder (first `depth` path parts): number of files, total size, extensions, one example."""
+    groups: dict[str, list[Entry]] = {}
+    for e in entries:
+        parts = PurePosixPath(e.name).parts
+        key = "/".join(parts[:depth]) if len(parts) > depth else "/".join(parts[:-1]) or "(top level)"
+        groups.setdefault(key, []).append(e)
+    lines = []
+    for key in sorted(groups):
+        items = groups[key]
+        extensions = sorted({PurePosixPath(e.name).suffix.lower() or "(none)" for e in items})
+        lines.append(f"{len(items):6d} files {sum(e.size for e in items) / 1e9:8.2f} GB  {key}/  [{' '.join(extensions)}]"
+                     f"  e.g. {PurePosixPath(items[0].name).name}")
+    return "\n".join(lines)
+
+
 def build_headers(args) -> dict[str, str]:
     headers = {"User-Agent": "remote-zip/1.0"}
     for item in args.header or []:
@@ -192,6 +208,7 @@ def main(argv=None) -> int:
     parser.add_argument("url")
     parser.add_argument("--match", help="regular expression for the entry names (case-insensitive)")
     parser.add_argument("--limit", type=int, default=100, help="list: most entries to print")
+    parser.add_argument("--summary", type=int, metavar="DEPTH", help="list: instead of names, show the folders down to DEPTH levels with file counts, sizes and example names")
     parser.add_argument("--dest", type=Path, help="get: folder to save into")
     parser.add_argument("--go", action="store_true", help="get: really download (otherwise only show the plan)")
     parser.add_argument("--max-gb", type=float, default=4.0, help="get: refuse to download more than this")
@@ -206,6 +223,9 @@ def main(argv=None) -> int:
             pattern = re.compile(args.match, re.I)
             entries = [e for e in entries if pattern.search(e.name)]
         print(f"zip size {remote.total / 1e9:.2f} GB; {len(entries)} matching files")
+        if args.command == "list" and args.summary:
+            print(summarise(entries, args.summary))
+            return 0
         if args.command == "list":
             for e in entries[:args.limit]:
                 print(f"{e.size / 1e6:10.1f} MB  {'stored ' if e.method == 0 else 'deflate'}  {e.name}")
