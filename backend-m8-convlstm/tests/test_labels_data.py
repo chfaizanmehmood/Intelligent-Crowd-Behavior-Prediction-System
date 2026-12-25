@@ -103,3 +103,37 @@ def test_real_label_file_has_31_videos_and_every_frame_labelled_in_range():
     declared = sum(int(n) for n in re.findall(r"zeros\(1,\s*(\d+)\)", REAL.read_text()))  # lengths written in the file
     assert sum(len(v) for v in labels.values()) == declared
     assert set(np.unique(np.concatenate(list(labels.values())))) <= {0, 1, 2, 3, 4, 5}
+
+
+def test_runs_from_flags_keep_only_long_runs():
+    from m8_convlstm.external import runs_from_flags
+    flags = [False] * 5 + [True] * 20 + [False] * 5 + [True] * 10 + [False] * 3 + [True] * 16
+    assert runs_from_flags(flags, 15) == [(5, 24), (43, 58)]   # the 10-frame run is too short; the last ends the video
+
+
+def test_overlay_detection_on_a_synthetic_video(tmp_path):
+    """SYNTHETIC video: grey frames, with red text-like pixels in the top-left during frames 30-59."""
+    import cv2
+    from m8_convlstm.external import levels_from_runs, overlay_runs
+    path = tmp_path / "s.avi"
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"MJPG"), 30.0, (320, 240))
+    for k in range(90):
+        frame = np.full((240, 320, 3), 120, dtype=np.uint8)
+        if 30 <= k < 60:
+            frame[10:30, 10:110] = (0, 0, 255)  # BGR red block
+        writer.write(frame)
+    writer.release()
+    runs, n = overlay_runs(path)
+    assert n == 90 and len(runs) == 1 and 28 <= runs[0][0] <= 32 and 57 <= runs[0][1] <= 61
+    levels = levels_from_runs(runs, [0, 15, 30, 45, 60, 75])
+    assert levels.tolist() == [0, 0, 2, 2, 0, 0] or levels.tolist() == [0, 0, 0, 2, 0, 0]  # codec may blur the first frames
+
+
+def test_red_text_needs_enough_red_pixels():
+    from m8_convlstm.external import is_red_text
+    frame = np.full((240, 320, 3), 100, dtype=np.uint8)
+    assert not is_red_text(frame)
+    frame[5:8, 5:15] = (0, 0, 255)   # 30 red pixels
+    assert is_red_text(frame)
+    frame[5:8, 5:15] = (0, 0, 120)   # dark red is not "strong" red
+    assert not is_red_text(frame)

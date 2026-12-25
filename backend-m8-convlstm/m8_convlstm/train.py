@@ -47,13 +47,14 @@ def predict(model, windows: WindowSet, mean, std, kind: str, batch: int = 256) -
     return np.concatenate(out)
 
 
-def fit(kind: str, train: WindowSet, epochs: int, seed: int, mean, std, log=print, fraction: float = 1.0):
+def fit(kind: str, train: WindowSet, epochs: int, seed: int, mean, std, log=print, fraction: float = 1.0,
+        hidden: tuple[int, ...] = (16, 16)):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     weight = class_weights(train.target)
     target_all = torch.from_numpy(train.target)
     if kind == "convlstm":
-        model = CrowdConvLSTM(n_heads=len(train.horizons))
+        model = CrowdConvLSTM(hidden=hidden, n_heads=len(train.horizons))
         optimiser = torch.optim.Adam(model.parameters(), lr=2e-3, weight_decay=1e-4)
         size = 64
     else:
@@ -124,7 +125,7 @@ def majority_predictions(train: WindowSet, test: WindowSet) -> np.ndarray:
     return np.full((len(test), len(test.horizons)), majority)
 
 
-def run_cv(videos, folds, epochs: int = 20, seeds=(0,), log=print) -> dict:
+def run_cv(videos, folds, epochs: int = 20, seeds=(0,), log=print, hidden: tuple[int, ...] = (16, 16)) -> dict:
     """Train every method on each fold's training videos and test on its held-out videos."""
     by_number = {v.number: v for v in videos}
     all_results = []
@@ -139,9 +140,39 @@ def run_cv(videos, folds, epochs: int = 20, seeds=(0,), log=print) -> dict:
         for seed in seeds:
             logistic = fit("baseline", train, 150, seed, mean, std, log)
             preds[f"baseline_s{seed}"] = baseline_predict(logistic, test)
-            lstm = fit("convlstm", train, epochs, seed, mean, std, log, fraction=0.5)
+            lstm = fit("convlstm", train, epochs, seed, mean, std, log, fraction=0.5, hidden=hidden)
             preds[f"convlstm_s{seed}"] = predict(lstm, test, mean, std, "convlstm")
         res = evaluate_fold(test_videos, preds, test)
         all_results.append({"fold": f, "test_videos": test_numbers, "result": res})
         log(f"  fold done in {time.time() - started:.0f} s")
     return {"folds": all_results, "epochs": epochs, "seeds": list(seeds)}
+
+
+def save_model(model, mean, std, hidden, path) -> None:
+    """Save weights together with the scaling that must be reused at prediction time."""
+    torch.save({"state": model.state_dict(), "mean": torch.from_numpy(mean), "std": torch.from_numpy(std),
+                "hidden": tuple(hidden), "n_heads": model.n_heads}, path)
+
+
+def load_model(path):
+    """Returns (model in eval mode, mean, std)."""
+    saved = torch.load(path, weights_only=True)
+    model = CrowdConvLSTM(hidden=tuple(saved["hidden"]), n_heads=saved["n_heads"])
+    model.load_state_dict(saved["state"])
+    model.eval()
+    return model, saved["mean"].numpy(), saved["std"].numpy()
+
+
+def predict_probabilities(model, x: np.ndarray, mean, std, window: int = 8, batch: int = 128) -> tuple[np.ndarray, np.ndarray]:
+    """Class probabilities for every window of one video's features x (T, 3, H, W).
+
+    Returns (ends, probabilities (n_windows, n_heads, n_classes)); ends[i] is the last step of window i.
+    """
+    ends = np.arange(window - 1, len(x))
+    out = []
+    with torch.no_grad():
+        for start in range(0, len(ends), batch):
+            idx = ends[start:start + batch]
+            raw = np.stack([x[e - window + 1: e + 1] for e in idx])
+            out.append(torch.softmax(model(torch.from_numpy(standardise(raw, mean, std))), dim=2).numpy())
+    return ends, np.concatenate(out) if out else np.zeros((0, model.n_heads, model.n_classes))

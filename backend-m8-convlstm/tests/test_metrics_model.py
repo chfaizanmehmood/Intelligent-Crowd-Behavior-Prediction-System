@@ -115,3 +115,26 @@ def test_convlstm_can_learn_a_simple_synthetic_rule():
     model.eval()
     accuracy = (model(x).argmax(2) == y).float().mean()
     assert accuracy > 0.95
+
+
+def test_save_load_roundtrip_gives_identical_predictions(tmp_path):
+    from m8_convlstm.train import load_model, predict_probabilities, save_model
+    torch.manual_seed(1)
+    model = CrowdConvLSTM(hidden=(4, 4), n_heads=2)
+    mean, std = np.zeros(3, dtype=np.float32), np.ones(3, dtype=np.float32)
+    save_model(model, mean, std, (4, 4), tmp_path / "m.pt")
+    x = np.random.default_rng(0).random((12, 3, 18, 32)).astype(np.float32)
+    model.eval()
+    ends, before = predict_probabilities(model, x, mean, std)
+    loaded, m2, s2 = load_model(tmp_path / "m.pt")
+    _, after = predict_probabilities(loaded, x, m2, s2)
+    assert ends.tolist() == [7, 8, 9, 10, 11] and before.shape == (5, 2, 3)
+    np.testing.assert_allclose(before, after, atol=1e-6)
+    np.testing.assert_allclose(before.sum(axis=2), 1.0, atol=1e-5)
+
+
+def test_short_video_gives_no_windows_for_prediction():
+    from m8_convlstm.train import predict_probabilities
+    ends, probs = predict_probabilities(CrowdConvLSTM(hidden=(4,), n_heads=1), np.zeros((5, 3, 18, 32), np.float32),
+                                        np.zeros(3, np.float32), np.ones(3, np.float32))
+    assert len(ends) == 0 and probs.shape[0] == 0

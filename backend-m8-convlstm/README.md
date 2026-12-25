@@ -1,4 +1,4 @@
-# ICBPS M8: ConvLSTM crowd-state prediction (first experiments)
+# ICBPS M8: ConvLSTM crowd-state prediction (experiments, not a finished predictor)
 
 Trains a small ConvLSTM on the M7 feature arrays to say, for a window of 1.6 s of video, what the crowd
 state is **now** and what it will be **+1 s, +3 s and +5 s** ahead. It is tested with 5-fold
@@ -58,14 +58,41 @@ version does not work on this data**, because two of the three levels look like 
   This matches the feature check: there is no visible build-up before a staged panic.
 * The best use of the results is **fast detection (about a second) of panic**, not prediction.
 
+## Test on other places (added later): train on all MED, test on UMN, Times Square and Turin
+
+Run by `scripts/cross_test.py`. The model is trained on all 31 MED videos (`panic_only` labels) and then tested on real
+videos from other places that it never saw. Results: `evidence/M8_crosstest_h32.txt` and `.png`, `evidence/M8_crosstest_h16.txt`.
+One seed each, no tuning on the test videos.
+
+**UMN** (11 real events: people walking, then running away; 320x240; 3 scenes): the label is "red alarm text visible in the
+video" (`m8_convlstm/external.py`), so labels are derived from that overlay, not from a separate annotation file.
+
+| Model | now macro-F1 | Dangerous found / precision (now) | +3 s macro-F1 | alarm within 10 s after the onset | false alarm runs per minute (now) |
+| --- | --- | --- | --- | --- | --- |
+| ConvLSTM 2 x 32 (115,000 parameters) | **0.72** | 44 % / 61 % | 0.50 | 10 of 11 | 2.6 |
+| ConvLSTM 2 x 16 (30,000 parameters) | 0.63 | 50 % / 32 % | 0.47 | 11 of 11 | 4.5 |
+
+* The larger model is better at the current state (fewer false alarms, higher F1). The real gain is precision, not recall.
+* **Early prediction does not generalise.** At +3 s the larger model finds only 14 % of Dangerous frames, and the +3 s curve
+  rises at the same moment as the "now" curve in the plot. Its "warned before onset" count (6 of 11, median lead 0.9 to 1.8 s)
+  and the small model's "10 of 11, lead 9 to 10 s" are mostly flickering alarms, not real warnings: the small model raised
+  4.5 to 5.6 false alarm runs per minute, so some alarm falls in almost every 10 s window.
+* **Times Square (3 scenes, 138 s, no frame labels):** the larger model flags the running crowd in the middle scene (about 47 to 76 s)
+  and does not flag the far overhead scene. Without labels this is a look at the curve, not a score.
+* **Turin (2 clips, no labels):** both are flagged Dangerous most of the time (86 % and 48 % of windows). The clips are very dense,
+  and one is hand-held news footage whose camera movement also creates optical flow, so this cannot be called correct.
+  YOLO also misses most people at this density and distance.
+
 ## Limits
 
 * 31 staged videos, one place, 11 panic events. Results with this little data can change a lot with another split.
 * Different cameras, places and real incidents have not been tested.
 * Flow and density come from the M4/M5 pipeline, whose accuracy is itself unmeasured.
 * Warning (a slow build-up of density or abnormality) is not learnable from these labels, so it is not claimed.
-* ConvLSTM details: 2 layers of 16, 3x3 convolutions, input pooled to 9x16, 20 epochs, half the training windows each
-  epoch, no tuning on test videos (settings fixed in advance). Two seeds only.
+* ConvLSTM details: 2 layers of 16 (or 32 in the other-places test), 3x3 convolutions, input pooled to 9x16, 20 epochs, half the
+  training windows each epoch, no tuning on test videos (settings fixed in advance). One or two seeds only.
+* The larger 2 x 32 model has been tested only on the other-places data above; the cross-validation on MED used 2 x 16.
+* The model is written in PyTorch by this project (standard ConvLSTM design, Shi et al. 2015), not pretrained, and not copied from a repository.
 * Input is scaled with training-video statistics only. The M7 scalar columns are not used.
 
 ## Run
@@ -75,7 +102,7 @@ cd D:\ICBPS\backend-m8-convlstm
 ..\icbps-backend-m1-m2\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Expected: `22 passed`. To rebuild the features and results (about 20 minutes plus 45 minutes on a CPU):
+Expected: `27 passed`. To rebuild the features and results (about 20 minutes plus 45 minutes on a CPU):
 
 ```powershell
 ..\icbps-backend-m1-m2\.venv\Scripts\python.exe scripts\extract_med.py --part 0 --of 2
@@ -96,5 +123,8 @@ Expected: `22 passed`. To rebuild the features and results (about 20 minutes plu
 | `m8_convlstm/train.py` | Training, prediction and cross-validation |
 | `m8_convlstm/metrics.py` | Confusion matrix, F1, early-warning lead time, delay after onset, false alarms |
 | `m8_convlstm/report.py` | Result tables |
-| `scripts/extract_med.py`, `scripts/train_med.py` | Run the pipeline on the videos; train and test |
-| `tests/` | 22 tests (synthetic data, plus one that reads the real label file) |
+| `m8_convlstm/external.py` | Finds the red alarm text in the UMN video to label its frames |
+| `scripts/extract_med.py`, `scripts/process_videos.py`, `scripts/train_med.py` | Run the pipeline on the videos; train and test |
+| `scripts/cross_test.py` | Train on all MED, save the model, test on UMN / Times Square / Turin |
+| `scripts/mutation_checks.py` | Break key code on purpose and confirm the tests fail |
+| `tests/` | 27 tests (synthetic data, plus one that reads the real label file) |

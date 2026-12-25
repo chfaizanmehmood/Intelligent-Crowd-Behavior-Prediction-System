@@ -1,0 +1,15 @@
+model convlstm_h32-32_s0: trained on all 31 MED videos (panic_only labels), tested on other places
+
+UMN: 7739 frames, 11 abnormal runs (frames 525-614 ... 7700-7719), 1282 windows, 188 of 1289 steps Dangerous
+  now   macro-F1 0.720  Safe recall 0.95  Dangerous recall 0.44  Dangerous precision 0.61  n=1282
+  +1 s  macro-F1 0.681  Safe recall 0.94  Dangerous recall 0.39  Dangerous precision 0.52  n=1277
+  +3 s  macro-F1 0.504  Safe recall 0.87  Dangerous recall 0.14  Dangerous precision 0.16  n=1267
+  +5 s  macro-F1 0.452  Safe recall 0.82  Dangerous recall 0.08  Dangerous precision 0.07  n=1257
+  early warning on the 11 events (alarm = predicted Dangerous):
+   now   onsets 11, warned before onset 6, median lead 0.9 s, false-alarm episodes/min 2.57; alarm within 10 s after onset in 10/11, median delay 0.0 s
+   +1 s  onsets 11, warned before onset 6, median lead 1.1 s, false-alarm episodes/min 2.34; alarm within 10 s after onset in 10/11, median delay 0.0 s
+   +3 s  onsets 11, warned before onset 6, median lead 1.6 s, false-alarm episodes/min 2.81; alarm within 10 s after onset in 10/11, median delay 0.0 s
+   +5 s  onsets 11, warned before onset 6, median lead 1.8 s, false-alarm episodes/min 4.21; alarm within 10 s after onset in 11/11, median delay 0.0 s
+Times Square: share of windows predicted Dangerous now: 0.12
+turin_news: share of windows predicted Dangerous now: 0.48
+turin_cctv: share of windows predicted Dangerous now: 0.86
