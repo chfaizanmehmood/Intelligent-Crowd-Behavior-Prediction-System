@@ -1,0 +1,32 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-m8-convlstm
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 22 items
+
+tests/test_labels_data.py::test_parse_follows_matlab_rules_overwrite_end_and_comments PASSED [  4%]
+tests/test_labels_data.py::test_range_outside_the_video_is_an_error PASSED [  9%]
+tests/test_labels_data.py::test_behaviour_to_level_mapping PASSED        [ 13%]
+tests/test_labels_data.py::test_panic_only_scheme_keeps_only_panic_as_dangerous_and_ignores_fights PASSED [ 18%]
+tests/test_labels_data.py::test_step_levels_uses_the_steps_source_frame_and_clips_at_the_end PASSED [ 22%]
+tests/test_labels_data.py::test_window_targets_look_exactly_h_steps_ahead PASSED [ 27%]
+tests/test_labels_data.py::test_future_target_never_uses_the_current_or_earlier_step PASSED [ 31%]
+tests/test_labels_data.py::test_ignored_steps_stay_ignored_in_targets PASSED [ 36%]
+tests/test_labels_data.py::test_short_video_gives_no_windows PASSED      [ 40%]
+tests/test_labels_data.py::test_folds_are_disjoint_cover_every_video_and_mix_the_kinds PASSED [ 45%]
+tests/test_labels_data.py::test_real_label_file_has_31_videos_and_every_frame_labelled_in_range PASSED [ 50%]
+tests/test_metrics_model.py::test_confusion_and_scores_by_hand PASSED    [ 54%]
+tests/test_metrics_model.py::test_scores_skip_classes_without_examples PASSED [ 59%]
+tests/test_metrics_model.py::test_onsets_need_a_quiet_stretch_first PASSED [ 63%]
+tests/test_metrics_model.py::test_early_warning_lead_time_and_miss PASSED [ 68%]
+tests/test_metrics_model.py::test_detection_delay_after_onset_is_measured_even_when_not_warned_early PASSED [ 72%]
+tests/test_metrics_model.py::test_false_alarm_episodes_count_runs_with_no_event_nearby PASSED [ 77%]
+tests/test_metrics_model.py::test_alarm_shortly_before_a_real_event_is_not_false PASSED [ 81%]
+tests/test_metrics_model.py::test_convlstm_output_shape_and_parameter_count_is_small PASSED [ 86%]
+tests/test_metrics_model.py::test_baseline_shapes PASSED                 [ 90%]
+tests/test_metrics_model.py::test_loss_ignores_minus_one_targets_and_weights_rare_classes PASSED [ 95%]
+tests/test_metrics_model.py::test_convlstm_can_learn_a_simple_synthetic_rule PASSED [100%]
+
+============================= 22 passed in 20.69s =============================
