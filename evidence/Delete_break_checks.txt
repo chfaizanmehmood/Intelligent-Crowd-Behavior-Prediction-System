@@ -1,0 +1,20 @@
+Deleting videos and activity: deliberate faults, 2026-12-27 01:59
+BEFORE
+13 passed, 1 warning in 18.81s
+FAULT: operators may delete
+FAILED tests/test_delete_api.py::test_an_operator_can_delete_nothing - Assert...
+1 failed, 12 deselected, 1 warning in 6.29s
+FAULT: alert answers are left behind
+FAILED tests/test_delete_api.py::test_deleting_removes_the_files_and_every_row_of_that_video_only
+1 failed, 12 deselected, 1 warning in 5.94s
+FAULT: a running analysis is ignored
+FAILED tests/test_delete_api.py::test_a_video_being_analysed_is_not_deleted
+1 failed, 12 deselected, 1 warning in 6.47s
+FAULT: files are not brought back
+FAILED tests/test_delete_api.py::test_when_the_database_fails_the_files_come_back
+1 failed, 12 deselected, 1 warning in 6.05s
+FAULT: clearing leaves no trace
+FAILED tests/test_delete_api.py::test_clearing_old_activity_keeps_the_rest_and_records_who_did_it
+1 failed, 12 deselected, 1 warning in 5.90s
+RESTORED
+13 passed, 1 warning in 17.90s

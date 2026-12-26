@@ -12,11 +12,11 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from sqlalchemy import (Boolean, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, create_engine,
-                        delete, func, inspect, select, text)
+                        delete, func, inspect, select, text, update)
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
 ROLES = ("operator", "admin")
@@ -257,6 +257,28 @@ def save_analysis(db: Session, video_id: str, filename: str, result: dict, only_
     video.status = "analysed"
     db.commit()
     return True
+
+
+def delete_video_rows(db: Session, video_id: str, filename: str) -> None:
+    """Remove a video and everything stored about it (the caller commits). The activity log keeps its lines; they get
+    the file name in place of the id, which would mean nothing once the video is gone."""
+    for table in (CrowdMetric, Prediction, Alert, AlertResponse, BehaviourEvent):
+        db.execute(delete(table).where(table.video_id == video_id))
+    db.execute(delete(Video).where(Video.video_id == video_id))
+    db.execute(update(ActivityLog).where(ActivityLog.detail == video_id).values(detail=filename[:500]))
+
+
+def clear_activity(db: Session, older_than_days: int, username: str) -> int:
+    """Remove activity entries older than this many days (0 = all). The clearing itself is always recorded, so it is
+    never possible to empty the log without a trace of who did it."""
+    query = delete(ActivityLog)
+    if older_than_days:
+        query = query.where(ActivityLog.at < now() - timedelta(days=older_than_days))
+    removed = db.execute(query).rowcount
+    period = f"older than {older_than_days} days" if older_than_days else "everything"
+    db.add(ActivityLog(username=username, action="clear-log", detail=f"{removed} entries removed ({period})"))
+    db.commit()
+    return removed
 
 
 def list_videos(db: Session, limit: int = 50) -> list[dict]:

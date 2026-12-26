@@ -11,6 +11,7 @@
   GET  /api/alerts                    stored alerts (optionally one video)
   POST /api/generate-alert/{video_id} take the alerts of the risk result, apply the saved settings, store them
   GET  /api/activity-log              admin only
+  DELETE /api/activity-log?older_than_days=30   admin only: clear old entries (0 = all); the clearing is recorded
   GET/PUT /api/settings               read: any user; change: admin only
   GET/POST /api/users                 admin only: list, create
   PATCH/DELETE /api/users/{username}  admin only: approve, enable or disable, change role, reset password, remove
@@ -48,7 +49,7 @@ PUBLIC = {"/api/health", "/api/login", "/api/register"}
 ADMIN_ONLY = [("GET", re.compile(r"^/api/activity-log")), ("PUT", re.compile(r"^/api/settings")),
               ("GET", re.compile(r"^/api/users/?$")), ("POST", re.compile(r"^/api/users")),
               ("PUT", re.compile(r"^/api/users")), ("PATCH", re.compile(r"^/api/users")),
-              ("DELETE", re.compile(r"^/api/users"))]
+              ("DELETE", re.compile(r"^/api/(users|videos|activity-log)"))]
 USERNAME = re.compile(r"^[A-Za-z0-9._-]{3,30}$")
 MAX_PHOTO_BYTES, PHOTO_SIDE = 5 * 1024 * 1024, 256
 # (method, path pattern, action name) recorded in the activity log when the request succeeds
@@ -300,6 +301,12 @@ def create_accounts_router(settings: Settings, session_factory, secret: str) -> 
     @router.get("/activity-log")
     def activity_log(limit: int = 200, username: str | None = None, db: Session = Depends(get_db)) -> dict:
         return {"entries": entries(db, limit, username)}
+
+    @router.delete("/activity-log")
+    def clear_activity_log(request: Request, older_than_days: int, db: Session = Depends(get_db)) -> dict:
+        if not 0 <= older_than_days <= 3650:
+            raise fail(422, "bad_period", "older_than_days must be 0 to 3650")
+        return {"removed": dbm.clear_activity(db, older_than_days, request.state.user["sub"])}
 
     @router.get("/my-activity")
     def my_activity(request: Request, limit: int = 20, db: Session = Depends(get_db)) -> dict:

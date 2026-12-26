@@ -1,7 +1,11 @@
-"""POST /api/live/{video_id}/start and GET /api/live/{video_id}?since=N  (live analysis of a recorded video)."""
+"""POST /api/live/{video_id}/start and GET /api/live/{video_id}?since=N  (live analysis of a recorded video).
+
+DELETE /api/videos/{video_id}  (administrators) is here too, because it must not remove a video that is being analysed.
+"""
 from __future__ import annotations
 
 import json
+import shutil
 import threading
 from pathlib import Path
 
@@ -108,5 +112,42 @@ def create_live_router(settings: Settings, detector=None, model_path: Path | Non
             raise HTTPException(404, detail={"error": "not_started", "message": "start the analysis first"})
         data["steps"], data["from"] = data["steps"][since:], since
         return data
+
+    @router.delete("/videos/{video_id}", summary="Delete a video, its results and its alerts for good (administrators)")
+    def delete_video(video_id: str, request: Request) -> dict:
+        user = getattr(request.state, "user", None)
+        if session_factory is None or not user:                       # without accounts nobody is known to be an administrator
+            raise HTTPException(403, detail={"error": "admin_only", "message": "this needs an administrator"})
+        with guard, session_factory() as db:                          # `guard`: no analysis can start while this runs
+            row = db.get(dbm.Video, video_id)
+            try:
+                path_ = find_video(video_id, settings)
+            except VideoUnreadableError as err:
+                if row is None:
+                    raise HTTPException(404, detail={"error": "video_not_found", "message": str(err)})
+                path_ = None                                          # the files are already gone; remove what is still listed
+            if video_id in jobs and jobs[video_id].status in ("starting", "running"):
+                raise HTTPException(409, detail={"error": "busy", "message": "this video is being analysed; wait until it finishes"})
+            name = original_filename(path_) if path_ else row.filename
+            folder = path_.parent if path_ else None
+            aside = folder.with_name(folder.name + ".deleted") if folder else None
+            if folder:
+                try:
+                    folder.rename(aside)                              # all or nothing: fails when a file is still open
+                except OSError:
+                    raise HTTPException(409, detail={"error": "busy", "message": "a file of this video is in use; try again in a moment"})
+            try:
+                dbm.delete_video_rows(db, video_id, name)
+                db.commit()
+            except Exception:
+                db.rollback()
+                if aside:
+                    aside.rename(folder)                              # the database still has the video, so its files come back
+                raise
+            jobs.pop(video_id, None)
+            if aside:
+                shutil.rmtree(aside, ignore_errors=True)
+            dbm.log_activity(db, user["sub"], "delete-video", name)
+        return {"deleted": video_id, "filename": name}
 
     return router

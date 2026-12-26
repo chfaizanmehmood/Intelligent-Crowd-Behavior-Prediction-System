@@ -122,6 +122,7 @@ def build_report(db: Session, days: int = 7, camera: str = "", tz_minutes: int =
     patterns.sort(key=lambda p: (-p["unsafeDays"] / p["days"], -p["unsafeShare"]))
     return {"days": days, "camera": camera, "cameras": sorted({v.camera for v in everything if v.camera}), "minDays": MIN_DAYS,
             "undated": [{"videoId": v.video_id, "filename": v.filename} for v in wanted if v.recorded_at is None],
+            "outsidePeriod": len(dated) - len(videos),
             "totals": {"videos": len(videos), **merged(keys), "alerts": raised, "alertsAnswered": answered},
             "slots": [{"weekday": wd, "hour": h, **merged([(wd, h)])} for wd, h in keys], "patterns": patterns, "videos": listed[::-1]}
 
