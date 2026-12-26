@@ -1,0 +1,8 @@
+M10 break checks (each change is made on purpose, tests must FAIL, then the file is restored)
+1 escalation rule loosened (<= to <): 1 failed, 7 passed in 1.05s
+2 cooldown disabled: 1 failed, 7 passed in 1.02s
+3 predicted alert repeats every step: 1 failed, 7 passed in 1.12s
+4 cooldown skipped entirely: 1 failed, 7 passed in 0.99s
+5 current fires on every step while elevated: 1 failed, 7 passed in 1.06s
+restored: 8 passed in 0.55s
+identical
