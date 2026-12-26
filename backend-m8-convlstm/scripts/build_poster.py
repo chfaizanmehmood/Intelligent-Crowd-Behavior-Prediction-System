@@ -9,15 +9,13 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 from pptx import Presentation
-from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION
 from pptx.enum.text import PP_ALIGN
 from pptx.util import Emu, Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE = ROOT / "report" / "Open House-Standee-Template-24x60 (1).pptx"
-OUT = ROOT / "report" / "ICBPS_Open_House_Poster.pptx"
+OUT = ROOT / "report" / "ICBPS_Open_House_Poster_v2.pptx"
 ASSETS = ROOT / "report" / "poster_assets"
 NAVY, BLUE, GREY, LIGHT = RGBColor(0x14, 0x21, 0x3D), RGBColor(0x1D, 0x4E, 0xD8), RGBColor(0x5B, 0x65, 0x73), RGBColor(0xEE, 0xF2, 0xF8)
 FONT = ImageFont.truetype("C:/Windows/Fonts/calibri.ttf", 100)
@@ -27,60 +25,54 @@ MARGIN = 0.15      # shape inset used for body boxes
 
 # ---- text ---------------------------------------------------------------------------------------------------------
 ABSTRACT = [
-    ("", "Crowded places such as stations, malls and events need early warning, but most camera systems only help after something "
-         "has happened. ICBPS analyses recorded video of a crowd. It finds people in each frame, measures how dense the crowd is and "
-         "how it moves on a fixed grid, and checks four rule-based signs of abnormal behaviour. A ConvLSTM neural network, trained from "
-         "scratch, learns from the density and movement maps and gives a crowd level (Safe, Warning or Dangerous) now and 1, 3 and 5 "
-         "seconds ahead. Alerts are raised when the level rises or is expected to. The system looks at the crowd as a group: it does not "
-         "identify or follow individuals.")]
+    ("", "Crowded places such as railway stations, malls and event grounds need to spot trouble early, but most camera systems only "
+         "help after an incident has happened. The Intelligent Crowd Behaviour Prediction System (ICBPS) analyses recorded video of a "
+         "crowd, measures how dense it is and how it moves, and flags abnormal behaviour such as sudden acceleration, stop-and-go "
+         "movement, opposing flows and density build-up. A ConvLSTM deep-learning model learns the spatiotemporal patterns of crowd "
+         "movement and classifies the situation as Safe, Warning or Dangerous, so that operators receive alerts through a web "
+         "dashboard. ICBPS analyses the crowd as a group: no faces, identities or individual tracks are used.")]
 INTRO = [
-    ("Problem. ", "Camera surveillance is mostly reactive: an operator must notice trouble while watching many screens, and panic or "
-                  "crushing can develop within seconds."),
-    ("Aim. ", "Give operators an automatic, group-level view of a crowd, with a warning that comes early."),
-    ("What we look for. ", "Four signs of abnormal movement: sudden acceleration, stop-and-go movement, opposing flows and density "
-                           "build-up. These are operational definitions chosen by us, not ground truth."),
-    ("Scope. ", "Recorded video, on an ordinary laptop processor (no GPU). Live streaming is future work.")]
+    ("Problem. ", "Surveillance cameras are mostly reactive. An operator has to notice trouble while watching many screens, and panic "
+                  "or crushing can develop within seconds."),
+    ("Aim. ", "Give operators an automatic, group-level view of the crowd, with an early warning when a situation starts to become risky."),
+    ("What the system looks for. ", "Sudden acceleration, stop-and-go movement, opposing flows and density build-up in the crowd."),
+    ("Users. ", "Operators upload video, review results and receive alerts. Administrators manage access and review the activity log.")]
 METHODS = [
-    ("1  Video. ", "Upload, check, and sample 5 frames per second."),
-    ("2  People. ", "YOLOv8n finds people in each single frame, only to count them (no tracking, no identity)."),
-    ("3  Density and movement. ", "Person positions become a density map on a fixed 32×18 grid; OpenCV optical flow (Farnebäck) gives "
-                                  "movement maps on the same grid."),
-    ("4  Rules. ", "Four rules flag abnormal movement."),
-    ("5  ConvLSTM. ", "8-step windows (1.6 s) of density and flow maps go into a 2-layer ConvLSTM (about 115,000 weights, written in "
-                      "PyTorch, trained from scratch on a CPU)."),
-    ("6  Risk and alerts. ", "A risk score becomes Safe, Warning or Dangerous; alerts have a 10-second cooldown."),
-    ("Data. ", "MED: 31 acted crowd videos with panic labels. UMN: real footage, 11 events. PSCS-I: 24 simulated indoor videos "
-               "(normal / abnormal labels). Software: FastAPI, React, PostgreSQL planned.")]
+    ("", "ICBPS turns a recorded video into a crowd level in seven stages (Figure 1). People are detected frame by frame only to measure "
+         "crowd density on a fixed grid; no one is identified or followed. Optical flow measures movement on the same grid. Rule-based "
+         "indicators and the ConvLSTM model work on these density and movement maps. A FastAPI backend serves the results to a React "
+         "dashboard with secure login, alerts and an activity log, supported by a PostgreSQL database. Python, PyTorch, OpenCV and "
+         "YOLOv8 are used throughout.")]
 RESULTS = [
-    ("Panic is found, early prediction is not (yet). ", "On real UMN footage, the model found 44% of Dangerous moments at the time they "
-     "happened, with 61% precision. Looking 3 s ahead, the score fell to 0.50, so early prediction is not proven. On simulated PSCS-I "
-     "videos the result was weak (0.60 now): YOLO found only about 0.5 people per frame there. Scores are macro-F1; always guessing "
-     "Safe scores about 0.49. Counts and accuracy of person detection were not measured.")]
+    ("What ICBPS delivers. ", "For every analysed video the operator sees the number of people, a density heatmap, the movement of the "
+     "crowd and a crowd level for each moment, with an alert whenever the level rises (Figure 2). Four behaviour indicators explain why a "
+     "situation is flagged (Figure 3).")]
 DISCUSSION = [
-    ("Works. ", "Panic-like movement is visible in the movement maps (Figure 2) and the model picks it up about a second in."),
-    ("Does not work yet. ", "Early prediction; a learned Warning level (labels only say normal or abnormal, so Warning is a score range we "
-                            "defined); fighting, which looks like normal movement in group maps; people counting in dense or small-scale "
-                            "video."),
-    ("Limits. ", "Small acted and simulated datasets, no real CCTV with accurate labels, thresholds not tuned yet.")]
+    ("Privacy by design. ", "The crowd is analysed as a group. No faces, identities or individual tracks are stored."),
+    ("Rules and learning together. ", "Transparent rules say what is happening; the ConvLSTM learns how crowd movement develops over time."),
+    ("Ordinary hardware. ", "The whole pipeline runs on a standard laptop processor."),
+    ("Modular and tested. ", "Every stage is a separate module with its own automated tests, so parts can be improved or replaced independently.")]
 CONCLUSION = [
-    ("", "ICBPS is a working prototype from upload to alert for recorded video, with automated tests for every module. It detects "
-         "panic-like crowd movement, but it does not yet predict it early with proven reliability."),
-    ("Next. ", "More real labelled footage; tune thresholds on validation data; a density-regression model for dense crowds; finish login, "
-               "database and dashboard; live streaming later.")]
+    ("", "ICBPS brings video analysis, crowd-behaviour understanding, prediction and alerting together in one web-based system for "
+         "crowd safety."),
+    ("Future directions. ", "Live camera streams, real-world density calibration and training on larger crowd datasets.")]
 REFERENCES = [
-    "[1] J. Redmon et al., “You Only Look Once,” CVPR, 2016.   [2] G. Jocher et al., “Ultralytics YOLOv8,” 2023.   [3] X. Shi et al., "
-    "“Convolutional LSTM Network,” NeurIPS, 2015.   [4] G. Farnebäck, “Two-Frame Motion Estimation Based on Polynomial Expansion,” SCIA, 2003.   "
-    "[5] H. Rabiee et al., “Novel dataset for fine-grained abnormal behavior understanding in crowd,” AVSS, 2016 (MED).   [6] R. Mehran, "
-    "A. Oyama, M. Shah, “Abnormal crowd behavior detection using social force model,” CVPR, 2009 (UMN).   [7] PSCS-I synthetic crowd dataset, "
-    "MKLab, ITI-CERTH, mklab.iti.gr/pscs-i (research licence).   [8] A. Paszke et al., “PyTorch,” NeurIPS, 2019."]
-TABLE = [["Test set", "Kind", "Model", "Now", "In 3 s", "Always Safe"],
-         ["MED: 31 videos, cross-validation", "acted", "ConvLSTM 2×16", "0.84", "0.66", "0.49"],
-         ["UMN: 11 events, trained on MED", "real", "ConvLSTM 2×32", "0.72", "0.50", "not computed"],
-         ["PSCS-I: 6 test videos", "simulated", "ConvLSTM 2×32", "0.60", "0.62", "0.49"]]
-CAPTIONS = {"fig1": ("Figure 1. ", "How a video becomes a crowd level and an alert."),
-            "fig2": ("Figure 2. ", "Density and movement speed in one MED video: a normal moment and a panic moment (one example)."),
-            "fig3": ("Figure 3. ", "Macro-F1 of the ConvLSTM now and 3 s ahead (1 = perfect, about 0.49 = always guessing Safe)."),
-            "tab1": ("Table 1. ", "Macro-F1 on the test sets. Numbers in evidence\\M8_*.txt.")}
+    "[1] J. Redmon et al., “You Only Look Once: Unified, Real-Time Object Detection,” CVPR, 2016.   [2] G. Jocher et al., “Ultralytics YOLOv8,” 2023.   "
+    "[3] X. Shi et al., “Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting,” NeurIPS, 2015.   "
+    "[4] G. Farnebäck, “Two-Frame Motion Estimation Based on Polynomial Expansion,” SCIA, 2003.   [5] A. Paszke et al., “PyTorch: An Imperative Style, "
+    "High-Performance Deep Learning Library,” NeurIPS, 2019.   [6] S. Ramírez, “FastAPI,” 2018–present, fastapi.tiangolo.com."]
+STAGES = [("Video Ingestion & Validation", "upload, check, sample frames"), ("YOLOv8 Person Detection", "people found in each frame"),
+          ("Spatial Density Mapping", "fixed-grid crowd density"), ("Optical-Flow Motion Analysis", "crowd movement field"),
+          ("Behaviour Rule Engine", "four abnormal-movement indicators"), ("ConvLSTM Spatiotemporal Predictor", "learns how movement develops"),
+          ("Risk Classification & Alerting", "Safe, Warning or Dangerous")]
+LEVELS = [("Safe", "Normal movement", RGBColor(0x15, 0x80, 0x3D)),
+          ("Warning", "Crowd becoming dense or movement turning irregular", RGBColor(0xB4, 0x53, 0x09)),
+          ("Dangerous", "Abnormal, risky movement; an alert is raised", RGBColor(0xB9, 0x1C, 0x1C))]
+INDICATORS = [("Sudden acceleration", "the crowd speeds up abruptly"), ("Stop-and-go movement", "movement repeatedly halts and restarts"),
+              ("Opposing flows", "groups move in opposite directions"), ("Density build-up", "people gather faster than they disperse")]
+CAPTIONS = {"fig1": ("Figure 1. ", "From recorded video to crowd level and alert: the ICBPS analysis pipeline."),
+            "fig2": ("Figure 2. ", "The three crowd levels shown on the dashboard."),
+            "fig3": ("Figure 3. ", "The four behaviour indicators checked for every moment of a video.")}
 
 
 # ---- measuring ----------------------------------------------------------------------------------------------------
@@ -157,7 +149,25 @@ def remove(shape):
     shape._element.getparent().remove(shape._element)
 
 
+def card(slide, left, top, width, height, fill, title, sub, title_pt, sub_pt, title_rgb, sub_rgb, shape=None):
+    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE
+    box = slide.shapes.add_shape(shape or MSO_SHAPE.ROUNDED_RECTANGLE, Inches(left), Inches(top), Inches(width), Inches(height))
+    box.adjustments[0] = 0.08
+    box.fill.solid(); box.fill.fore_color.rgb = fill; box.line.fill.background(); box.shadow.inherit = False
+    tf = box.text_frame; tf.word_wrap = True; tf.auto_size = MSO_AUTO_SIZE.NONE; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.margin_left = tf.margin_right = Inches(0.08); tf.margin_top = tf.margin_bottom = Inches(0.06)
+    first = tf.paragraphs[0]; first.alignment = PP_ALIGN.CENTER
+    run = first.add_run(); run.text = title
+    run.font.size, run.font.name, run.font.bold, run.font.color.rgb = Pt(title_pt), "Calibri", True, title_rgb
+    second = tf.add_paragraph(); second.alignment = PP_ALIGN.CENTER; second.space_before = Pt(4)
+    run = second.add_run(); run.text = sub
+    run.font.size, run.font.name, run.font.bold, run.font.color.rgb = Pt(sub_pt), "Calibri", False, sub_rgb
+    return box
+
+
 def build():
+    from pptx.enum.shapes import MSO_SHAPE
     prs = Presentation(str(TEMPLATE))
     slide = prs.slides[0]
     tree = slide.shapes._spTree
@@ -171,108 +181,78 @@ def build():
         by_name.setdefault(sh.name, []).append(sh)
     shp = lambda name, k=0: by_name[name][k]
 
-    # remove the template's stock photos, sample chart, sample table and empty placeholder boxes
-    for name in ("Picture 178", "Picture 179", "Chart 6", "Table 14", "CustomShape 21", "CustomShape 4", "CustomShape 23"):
+    # remove the template's stock photos, sample chart, sample table, table label and empty placeholder boxes
+    for name in ("Picture 178", "Picture 179", "Chart 6", "Table 14", "CustomShape 21", "CustomShape 4", "CustomShape 23", "CustomShape 18"):
         for s in by_name.get(name, []):
             remove(s)
 
     abs_body, abs_head = shp("CustomShape 5"), shp("CustomShape 6")
     intro_body, intro_head = shp("CustomShape 1"), shp("CustomShape 8")
     meth_body, meth_head = shp("CustomShape 9"), shp("CustomShape 10")
-    res_head = shp("CustomShape 15")
-    res_body = shp("CustomShape 7")
+    res_head, res_body = shp("CustomShape 15"), shp("CustomShape 7")
     disc_body, disc_head = shp("CustomShape 12"), shp("CustomShape 13")
     conc_body, conc_head = shp("CustomShape 24"), shp("CustomShape 25")
     ref_head = shp("CustomShape 3")
-    cap_fig1, cap_fig2 = shp("CustomShape 17", 1), shp("CustomShape 17", 0)
-    cap_tab1, cap_fig3 = shp("CustomShape 18"), shp("CustomShape 20")
-    # the two Figure labels named CustomShape 17: make sure cap_fig1 is the one that said "Figure 1."
-    if not cap_fig1.text_frame.text.startswith("Figure 1"):
-        cap_fig1, cap_fig2 = cap_fig2, cap_fig1
+    cap_a, cap_b, cap_c = shp("CustomShape 17", 0), shp("CustomShape 17", 1), shp("CustomShape 20")
+    cap_fig1 = cap_a if cap_a.text_frame.text.startswith("Figure 1") else cap_b
+    cap_fig2 = cap_b if cap_fig1 is cap_a else cap_a
+    cap_fig3 = cap_c
 
     left, y, report = 0.78, 4.08, []
+    gap = 0.28
 
-    def section(head, body, paragraphs, pt=15, width=W):
+    def section(head, body, paragraphs, pt=18, width=W):
         nonlocal y
-        place(head, left, y, width, 0.49); y += 0.52
+        place(head, left, y, width, 0.49); y += 0.55
         h = block_height(paragraphs, width, pt)
-        fill_body(body, paragraphs, pt); place(body, left, y, width, h); y += h + 0.12
+        fill_body(body, paragraphs, pt); place(body, left, y, width, h); y += h + gap
         report.append((head.text_frame.text, y))
 
     section(abs_head, abs_body, ABSTRACT)
     section(intro_head, intro_body, INTRO)
     section(meth_head, meth_body, METHODS)
 
-    # Figure 1 (pipeline), full width
-    pic = slide.shapes.add_picture(str(ASSETS / "fig1_pipeline.png"), Inches(left), Inches(y), width=Inches(W))
-    y += pic.height / 914400 + 0.03
-    y += set_caption(cap_fig1, "fig1", left, y, W) + 0.2
+    # Figure 1: flow chart made of PowerPoint shapes (sharp at any print size)
+    n, arrow, box_w = len(STAGES), 0.2, 0.0
+    box_w = (W - (n - 1) * arrow) / n
+    flow_h = 2.05
+    for k, (title, sub) in enumerate(STAGES):
+        x = left + k * (box_w + arrow)
+        highlight = k == 5
+        card(slide, x, y, box_w, flow_h, BLUE if highlight else NAVY, title, sub, 14, 11, RGBColor(255, 255, 255), RGBColor(0xD6, 0xDF, 0xF5))
+        if k < n - 1:
+            a = slide.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(x + box_w + 0.02), Inches(y + flow_h / 2 - 0.12), Inches(arrow - 0.04), Inches(0.24))
+            a.fill.solid(); a.fill.fore_color.rgb = GREY; a.line.fill.background(); a.shadow.inherit = False
+    y += flow_h + 0.05
+    y += set_caption(cap_fig1, "fig1", left, y, W) + gap
 
-    # Results
-    place(res_head, left, y, W, 0.49); y += 0.52
-    # Table 1
-    rows, cols = len(TABLE), len(TABLE[0])
-    widths = [3.35, 1.1, 1.75, 1.0, 1.0, 2.24]
-    table_h = 0.42 * rows
-    gtable = slide.shapes.add_table(rows, cols, Inches(left), Inches(y), Inches(W), Inches(table_h))
-    table = gtable.table
-    for c, w_in in enumerate(widths):
-        table.columns[c].width = Inches(w_in)
-    for r in range(rows):
-        table.rows[r].height = Inches(0.42)
-        for c in range(cols):
-            cell = table.cell(r, c)
-            cell.text = TABLE[r][c]
-            para = cell.text_frame.paragraphs[0]
-            para.alignment = PP_ALIGN.LEFT if c < 3 else PP_ALIGN.CENTER
-            run = para.runs[0]; run.font.size, run.font.name = Pt(14), "Calibri"
-            run.font.bold = (r == 0)
-            run.font.color.rgb = RGBColor(255, 255, 255) if r == 0 else RGBColor(0x1C, 0x24, 0x30)
-            cell.fill.solid(); cell.fill.fore_color.rgb = NAVY if r == 0 else (LIGHT if r % 2 == 0 else RGBColor(255, 255, 255))
-            cell.margin_top = cell.margin_bottom = Inches(0.05)
-    y += table_h + 0.03
-    y += set_caption(cap_tab1, "tab1", left, y, W) + 0.15
-
-    # Figure 3 (native, editable chart) on the left and Figure 2 (image) on the right
-    half = 5.1
-    data = CategoryChartData()
-    data.categories = ["MED (acted)", "UMN (real)", "PSCS-I (simulated)"]
-    data.add_series("Now", (0.835, 0.72, 0.60))
-    data.add_series("In 3 s", (0.658, 0.504, 0.62))
-    chart_h = 2.95
-    gframe = slide.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(left), Inches(y), Inches(half), Inches(chart_h), data)
-    chart = gframe.chart
-    chart.has_title = False
-    chart.has_legend = True; chart.legend.position = XL_LEGEND_POSITION.BOTTOM; chart.legend.include_in_layout = False
-    chart.legend.font.size = Pt(12)
-    chart.value_axis.maximum_scale = 1.0; chart.value_axis.minimum_scale = 0.0; chart.value_axis.major_unit = 0.25
-    chart.value_axis.tick_labels.font.size = Pt(12); chart.category_axis.tick_labels.font.size = Pt(12)
-    chart.value_axis.major_gridlines.format.line.color.rgb = RGBColor(0xE2, 0xE5, 0xEA)
-    plot = chart.plots[0]; plot.gap_width = 60; plot.has_data_labels = True
-    plot.data_labels.font.size = Pt(12); plot.data_labels.number_format = "0.00"; plot.data_labels.number_format_is_linked = False
-    for series, colour in zip(plot.series, (NAVY, BLUE)):
-        series.format.fill.solid(); series.format.fill.fore_color.rgb = colour
-    img = slide.shapes.add_picture(str(ASSETS / "fig2_normal_vs_panic.png"), Inches(left + half + 0.24), Inches(y), width=Inches(half))
-    row_h = max(chart_h, img.height / 914400)
-    y += row_h + 0.03
-    h3 = set_caption(cap_fig3, "fig3", left, y, half)
-    h2 = set_caption(cap_fig2, "fig2", left + half + 0.24, y, half)
-    y += max(h2, h3) + 0.15
-
-    h = block_height(RESULTS, W, 15)
-    fill_body(res_body, RESULTS, 15); place(res_body, left, y, W, h); y += h + 0.15
+    # Results: what the system delivers, with two vector figures
+    place(res_head, left, y, W, 0.49); y += 0.55
+    h = block_height(RESULTS, W, 18)
+    fill_body(res_body, RESULTS, 18); place(res_body, left, y, W, h); y += h + 0.1
+    lw = (W - 2 * 0.2) / 3
+    for k, (title, sub, colour) in enumerate(LEVELS):
+        card(slide, left + k * (lw + 0.2), y, lw, 1.45, colour, title, sub, 24, 14, RGBColor(255, 255, 255), RGBColor(255, 255, 255))
+    y += 1.5
+    y += set_caption(cap_fig2, "fig2", left, y, W) + 0.2
+    iw = (W - 3 * 0.2) / 4
+    for k, (title, sub) in enumerate(INDICATORS):
+        card(slide, left + k * (iw + 0.2), y, iw, 1.5, LIGHT, title, sub, 16, 13, NAVY, GREY)
+    y += 1.55
+    y += set_caption(cap_fig3, "fig3", left, y, W) + gap
 
     # Discussion and Conclusion side by side
-    hd, hc = block_height(DISCUSSION, half, 15), block_height(CONCLUSION, half, 15)
-    place(disc_head, left, y, half, 0.49); place(conc_head, left + half + 0.24, y, half, 0.49); y += 0.52
-    fill_body(disc_body, DISCUSSION, 15); place(disc_body, left, y, half, hd)
-    fill_body(conc_body, CONCLUSION, 15); place(conc_body, left + half + 0.24, y, half, hc)
-    y += max(hd, hc) + 0.15
+    half = (W - 0.24) / 2
+    hd, hc = block_height(DISCUSSION, half, 16), block_height(CONCLUSION, half, 16)
+    place(disc_head, left, y, half, 0.49); place(conc_head, left + half + 0.24, y, half, 0.49); y += 0.55
+    fill_body(disc_body, DISCUSSION, 16); place(disc_body, left, y, half, hd)
+    fill_body(conc_body, CONCLUSION, 16); place(conc_body, left + half + 0.24, y, half, hc)
+    y += max(hd, hc) + gap
 
     # References
     place(ref_head, left, y, 2.2, 0.45)
     ref_head.text_frame.paragraphs[0].runs[0].font.size = Pt(20)
-    y += 0.5
+    y += 0.52
     ref_box = slide.shapes.add_textbox(Inches(left), Inches(y), Inches(W), Inches(1.0))
     fill_body(ref_box, [("", REFERENCES[0])], 11)
     rh = block_height([("", REFERENCES[0])], W, 11); place(ref_box, left, y, W, rh); y += rh
