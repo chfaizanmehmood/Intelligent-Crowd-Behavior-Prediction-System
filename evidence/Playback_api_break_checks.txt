@@ -1,0 +1,7 @@
+Playback API break checks (change on purpose, tests must FAIL, then restore)
+1 width and height swapped when normalising boxes: 1 failed, 5 passed, 1 warning in 14.30s
+2 density scaling wrong: 1 failed, 5 passed, 1 warning in 14.07s
+3 frame seek removed: 1 failed, 5 passed, 1 warning in 13.90s
+4 negative frame index not rejected: 1 failed, 5 passed, 1 warning in 14.38s
+restored: 6 passed, 1 warning in 13.99s
+identical

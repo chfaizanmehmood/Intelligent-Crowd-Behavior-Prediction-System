@@ -54,6 +54,7 @@ for _name in ("backend-m8-convlstm", "backend-m9-risk", "backend-m10-alerts"):
     if str(_dir) not in sys.path:
         sys.path.append(str(_dir))
 from icbps_pipeline.risk_api import create_risk_router  # noqa: E402
+from icbps_pipeline.playback_api import create_playback_router  # noqa: E402
 from app.services.video_storage import store_video
 from app.services.video_validation import (
     EmptyFileError,
@@ -131,6 +132,7 @@ def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
     # Pipeline: POST /api/analyze-video/{video_id}, GET /api/results/{video_id}
     app.include_router(create_pipeline_router(settings, detector))
     app.include_router(create_risk_router(settings))
+    app.include_router(create_playback_router(settings))
 
     return app
 
