@@ -7,7 +7,7 @@ feature step (M7 layout: density, flow-x, flow-y) -> ConvLSTM probabilities for 
 risk levels (M9) -> alerts (M10).
 
 At the end the behaviour rules (M6) run through the existing batch stages. They receive the detections already made
-here (ReplayDetector), so YOLO is not run twice and the rule results are the batch pipeline's own results.
+here (ReplayDetector) and the flow already averaged per grid cell, so neither YOLO nor Farneback is run twice and the rule results are the batch pipeline's own results.
 
 It reuses the same functions as the batch pipeline, so the feature array is identical to the one the batch
 pipeline builds (a test compares them). Saved at the end: <video folder>/live/live.json and risk/risk.json.
@@ -18,6 +18,8 @@ import json
 import threading
 import time
 import traceback
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 
@@ -95,22 +97,38 @@ class LiveAnalysis:
             with self.lock:
                 self.status, self.error = "error", str(err) or err.__class__.__name__
 
+    def _detected_frames(self):
+        """(frame, future with its detections). One worker detects up to two frames ahead while this thread computes
+        optical flow and the prediction, so the two slowest parts overlap. The order of the frames never changes."""
+        pool, waiting = ThreadPoolExecutor(max_workers=1), deque()
+        try:
+            for sample in iter_frames(self.video_path, DetectionSettings().target_fps, DetectionSettings().max_side):
+                waiting.append((sample, pool.submit(self.detector.detect, sample.image)))
+                if len(waiting) > 2:
+                    yield waiting.popleft()
+            while waiting:
+                yield waiting.popleft()
+        finally:
+            pool.shutdown(cancel_futures=True)
+
     def _run(self) -> None:
         analysis, flow_cfg = AnalysisConfig(), FlowConfig()
         gw, gh, sigma = analysis.grid_width, analysis.grid_height, analysis.gaussian_sigma_cells
         net, mean, std = self.model
-        previous, cell_index, all_detections = None, None, []
-        for sample in iter_frames(self.video_path, DetectionSettings().target_fps, DetectionSettings().max_side):
+        previous, cell_index, all_detections, grid_flows = None, None, [], []
+        for sample, future in self._detected_frames():
             h, w = sample.image.shape[:2]
-            found = self.detector.detect(sample.image)
-            all_detections.append(found)
-            detections = [d.to_dict() for d in found]
             gray = cv2.cvtColor(sample.image, cv2.COLOR_BGR2GRAY)
             if previous is not None:
                 if cell_index is None:
                     cell_index = pixel_cell_index(w, h, gw, gh)
-                dens = density_map(feet_points(detections), w, h, gw, gh, sigma)
                 moved = grid_flow(dense_flow(previous, gray, flow_cfg), cell_index, gw, gh)
+                grid_flows.append(moved)
+            found = future.result()
+            all_detections.append(found)
+            detections = [d.to_dict() for d in found]
+            if previous is not None:
+                dens = density_map(feet_points(detections), w, h, gw, gh, sigma)
                 step = np.concatenate([dens[None], (moved[0] / w)[None], (moved[1] / h)[None]]).astype(np.float32)
                 row = {"frameIndex": int(sample.index), "timeS": round(float(sample.time_s), 3), "count": len(detections),
                        "boxes": [[round(min(max(v, 0.0), 1.0), 4) for v in
@@ -128,7 +146,7 @@ class LiveAnalysis:
                     self.steps.append(row)
                     self.status = "running"
             previous = gray
-        behaviour = self._run_rules(all_detections)
+        behaviour = self._run_rules(all_detections, grid_flows)
         with self.lock:
             self.behaviour = behaviour
             self.finished_after_s = round(time.perf_counter() - self.started, 2)
@@ -136,10 +154,10 @@ class LiveAnalysis:
         with self.lock:
             self.status = "done"        # last: whoever sees "done" also finds the saved files
 
-    def _run_rules(self, detections: list) -> dict:
+    def _run_rules(self, detections: list, grid_flows: list) -> dict:
         """M3 report -> M4 -> M5 -> M6 with the batch code; stages that are already up to date are skipped."""
         stages = build_stages(self.video_path, self.video_id, lambda: ReplayDetector(self.detector, detections),
-                              AnalysisConfig(), FlowConfig(), BehaviourConfig(), FeatureConfig())
+                              AnalysisConfig(), FlowConfig(), BehaviourConfig(), FeatureConfig(), grid_flows)
         for stage in stages[:4]:
             if stage.state() != CURRENT:
                 stage.run()

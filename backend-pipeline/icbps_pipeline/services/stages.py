@@ -55,7 +55,7 @@ def _matches(saved: dict, expected: dict) -> bool:
 
 def build_stages(video_path: Path, video_id: str, get_detector, config: AnalysisConfig,
                  flow_config: FlowConfig, behaviour_config: BehaviourConfig,
-                 feature_config: FeatureConfig) -> list[Stage]:
+                 feature_config: FeatureConfig, grid_flows: list | None = None) -> list[Stage]:
     det, den = detection_dir(video_path), density_dir(video_path)
     flo, beh, fea = flow_dir(video_path), behaviour_dir(video_path), features_dir(video_path)
     report_path = det / REPORT_NAME
@@ -132,7 +132,8 @@ def build_stages(video_path: Path, video_id: str, get_detector, config: Analysis
               lambda: run_density(report_path, den, config, video_id), numbers_m4),
         Stage("m5_flow",
               lambda: _state([flo / FLOW_JSON, flo / FLOW_MAPS, flo / CELLS_NAME], m5_current),
-              lambda: run_flow(video_path, den, flo, config, flow_config, video_id, report_path),
+              lambda: run_flow(video_path, den, flo, config, flow_config, video_id, report_path,
+                               grid_flows=grid_flows),
               numbers_m5),
         Stage("m6_behaviour", lambda: _state([beh / BEHAVIOUR_JSON], m6_current),
               lambda: run_behaviour(den, flo, beh, behaviour_config, video_id), numbers_m6),

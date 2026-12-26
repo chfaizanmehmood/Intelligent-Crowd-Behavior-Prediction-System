@@ -214,9 +214,12 @@ def _crowd_stats(dx, dy, speed_px, speed_norm, mask, still_norm_step, fps, width
 def analyze_flow(samples: Iterable, density: dict, density_maps: np.ndarray,
                  config: AnalysisConfig | None = None, flow_config: FlowConfig | None = None,
                  video_id: str | None = None,
-                 report: dict | None = None) -> tuple[dict, np.ndarray, dict]:
+                 report: dict | None = None,
+                 grid_flows: list | None = None) -> tuple[dict, np.ndarray, dict]:
     """`samples` are M2 FrameSample objects and `report` is M3's saved report (for the box
-    crowd mask). Returns (result, flow_maps, per-cell arrays)."""
+    crowd mask). `grid_flows`: the cell-averaged flow of every step, if the caller has already
+    computed it (live analysis), so Farneback is not run twice. Returns (result, flow_maps,
+    per-cell arrays)."""
     config, flow_config = config or AnalysisConfig(), flow_config or FlowConfig()
     check_density(density, density_maps, config, video_id)
     video_id = video_id or density.get("video_id")
@@ -238,6 +241,8 @@ def analyze_flow(samples: Iterable, density: dict, density_maps: np.ndarray,
     still_norm_step = flow_config.still_speed_norm_per_s / fps
 
     steps = len(expected) - 1
+    if grid_flows is not None and len(grid_flows) != steps:
+        raise FrameMismatchError(f"Got {len(grid_flows)} ready flow steps, expected {steps}.")
     maps = np.zeros((steps, 2, grid_h, grid_w), dtype=np.float32)
     names = ("dx_px_step", "dy_px_step", "dx_px_s", "dy_px_s", "speed_px_step", "speed_px_s",
              "speed_norm_step", "direction_deg")
@@ -258,8 +263,9 @@ def analyze_flow(samples: Iterable, density: dict, density_maps: np.ndarray,
         gray = cv2.cvtColor(sample.image, cv2.COLOR_BGR2GRAY)
         if previous_gray is not None:
             k = seen - 1  # position in the flow arrays; `seen` is the later frame
-            averaged = grid_flow(dense_flow(previous_gray, gray, flow_config),
-                                 cell_index, grid_w, grid_h)
+            averaged = (grid_flows[k] if grid_flows is not None else
+                        grid_flow(dense_flow(previous_gray, gray, flow_config),
+                                  cell_index, grid_w, grid_h))
             dx, dy = averaged[0], averaged[1]
             speed_px = np.hypot(dx, dy)
             speed_norm = normalised_speed(dx, dy, width, height)
@@ -408,7 +414,8 @@ def save_result(result: dict, maps: np.ndarray, cells: dict, out_dir: Path) -> N
 
 def run_flow(video_path: Path, density_dir: Path, out_dir: Path,
              config: AnalysisConfig | None = None, flow_config: FlowConfig | None = None,
-             video_id: str | None = None, report_path: Path | None = None) -> dict:
+             video_id: str | None = None, report_path: Path | None = None,
+             grid_flows: list | None = None) -> dict:
     """Load M4's result (and M3's boxes), read the clean frames, compute flow, save, return."""
     config, flow_config = config or AnalysisConfig(), flow_config or FlowConfig()
     density, density_maps = load_density(density_dir)
@@ -423,6 +430,6 @@ def run_flow(video_path: Path, density_dir: Path, out_dir: Path,
             raise error(str(err)) from err
     samples = iter_frames(video_path, target_fps=config.sampling_fps, max_side=config.max_side)
     result, maps, cells = analyze_flow(samples, density, density_maps, config, flow_config,
-                                       video_id, report)
+                                       video_id, report, grid_flows)
     save_result(result, maps, cells, out_dir)
     return result

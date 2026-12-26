@@ -289,8 +289,11 @@ def create_accounts_router(settings: Settings, session_factory, secret: str) -> 
         query = select(dbm.ActivityLog).order_by(dbm.ActivityLog.id.desc()).limit(min(max(limit, 1), 1000))
         if username:
             query = query.where(dbm.ActivityLog.username == username)
+        rows = list(db.scalars(query))
+        names = dict(db.execute(select(dbm.Video.video_id, dbm.Video.filename)
+                                .where(dbm.Video.video_id.in_({r.detail for r in rows}))).all())
         return [{"id": r.id, "at": r.at.isoformat(), "username": r.username, "action": r.action,
-                 "detail": r.detail, "success": r.success} for r in db.scalars(query)]
+                 "detail": names.get(r.detail, r.detail), "success": r.success} for r in rows]   # file name, not the id
 
     @router.get("/activity-log")
     def activity_log(limit: int = 200, username: str | None = None, db: Session = Depends(get_db)) -> dict:

@@ -1,0 +1,9 @@
+Live analysis: deliberate faults, 2026-12-26 23:28
+FAULT 1: the flow handed to the rules is doubled
+FAILED tests/test_live_api.py::test_rules_give_the_same_answer_with_reused_flow
+1 failed, 10 passed, 1 warning in 14.38s
+FAULT 2: the rules compute the flow again
+FAILED tests/test_live_api.py::test_behaviour_rules_equal_the_batch_result_and_yolo_runs_once
+1 failed, 10 passed, 1 warning in 15.07s
+RESTORED: no fault
+11 passed, 1 warning in 13.87s

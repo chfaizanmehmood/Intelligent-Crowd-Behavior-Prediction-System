@@ -126,11 +126,22 @@ def test_the_model_always_sees_the_newest_window(client, settings, detector, vid
         assert np.array_equal(x[0], job.features[n_features - 8])
 
 
-def test_behaviour_rules_equal_the_batch_result_and_yolo_runs_once(client, settings, detector, video_id, model_file):
+def test_behaviour_rules_equal_the_batch_result_and_yolo_runs_once(client, settings, detector, video_id, model_file, monkeypatch):
+    import icbps_pipeline.live as live_module
+    import m5_flow.services.analysis as flow_module
+    flow_runs, real = [0], live_module.dense_flow
+
+    def counted(*a):
+        flow_runs[0] += 1
+        return real(*a)
+
+    monkeypatch.setattr(live_module, "dense_flow", counted)
+    monkeypatch.setattr(flow_module, "dense_flow", counted)
     path = find_video(video_id, settings)
     job = LiveAnalysis(video_id, path, 14, detector, load_model(model_file), "tiny")
     job.run()
     assert job.status == "done", job.error
+    assert flow_runs == [14]                                      # Farneback once per step, not again for the rules
     assert detector.calls == 15                                   # 15 sampled frames, not 30: detections are replayed
     from m6_abnormal.api import behaviour_dir
     import json
@@ -150,3 +161,16 @@ def test_a_result_from_before_the_rules_is_analysed_again(live_client, settings,
     assert live_client.get(f"/api/live/{video_id}").status_code == 404
     assert live_client.post(f"/api/live/{video_id}/start").json()["status"] == "starting"
     assert wait_done(live_client, video_id)["behaviour"]["eventCounts"]
+
+
+def test_rules_give_the_same_answer_with_reused_flow(client, settings, detector, video_id, model_file):
+    """Live run (flow grids reused) against a batch run that computes everything itself."""
+    import json
+    from m5_flow.api import flow_dir
+    from m6_abnormal.api import behaviour_dir
+    path = find_video(video_id, settings)
+    LiveAnalysis(video_id, path, 14, detector, load_model(model_file), "tiny").run()
+    live = (np.load(flow_dir(path) / "flow_maps.npy"), json.loads((behaviour_dir(path) / "behaviour.json").read_text(encoding="utf-8"))["frames"])
+    assert client.post(f"/api/analyze-video/{video_id}", params={"force": True}).status_code == 200
+    np.testing.assert_array_equal(np.load(flow_dir(path) / "flow_maps.npy"), live[0])
+    assert json.loads((behaviour_dir(path) / "behaviour.json").read_text(encoding="utf-8"))["frames"] == live[1]

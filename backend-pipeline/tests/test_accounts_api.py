@@ -130,7 +130,7 @@ def test_actions_are_written_to_the_activity_log(api, video_id):
     write_risk(api.app.state.settings, video_id, [[0, 0, 0, 0]])
     api.post(f"/api/generate-alert/{video_id}", headers=op)
     entries = api.get("/api/activity-log", headers=admin).json()["entries"]
-    assert entries[0]["action"] == "generate-alert" and entries[0]["username"] == "op1" and entries[0]["detail"] == video_id
+    assert entries[0]["action"] == "generate-alert" and entries[0]["username"] == "op1" and entries[0]["detail"] == "original.avi"  # the file name, not the id
 
 
 def test_generate_alert_needs_the_risk_result_first(api, video_id):

@@ -189,3 +189,18 @@ def test_live_analysis_stores_its_numbers_for_the_user_who_started_it(api, setti
         time.sleep(0.2)
     v = api.get("/api/videos", headers=op).json()["videos"][0]
     assert v["videoId"] == video_id and v["uploadedBy"] == "op1" and v["status"] == "analysed" and v["maxPeople"] == 1
+
+
+def test_the_browser_can_read_a_refusal(api):
+    """Without this header the page would say "cannot reach the backend" instead of returning to the sign-in page."""
+    origin = {"Origin": "http://localhost:5173"}
+    r = api.get("/api/me", headers=origin)
+    assert r.status_code == 401 and r.headers["access-control-allow-origin"] == origin["Origin"]
+    assert "access-control-allow-origin" not in api.get("/api/me", headers={"Origin": "http://other-site.example"}).headers
+
+
+def test_the_log_shows_file_names_instead_of_video_ids(api, factory):
+    with factory() as db:
+        dbm.ensure_video(db, "v1", "clip.mp4", "op1")
+        dbm.log_activity(db, "op1", "analyze-video", "v1")
+    assert api.get("/api/my-activity", headers=auth(api)).json()["entries"][1]["detail"] == "clip.mp4"

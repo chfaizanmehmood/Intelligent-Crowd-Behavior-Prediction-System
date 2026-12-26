@@ -82,14 +82,6 @@ def create_app(settings: Settings | None = None, detector=None, accounts=None) -
     app = FastAPI(title="ICBPS Backend", version="0.1.0")
     app.state.settings = settings
 
-    # Lets the React dev server (Vite, port 5173) call this API from the browser.
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
-
     @app.get("/api/health")
     def health() -> dict:
         return {"status": "ok"}
@@ -155,6 +147,15 @@ def create_app(settings: Settings | None = None, detector=None, accounts=None) -
     app.include_router(create_playback_router(settings))
     app.include_router(create_live_router(settings, detector, config_provider=provider,
                                           session_factory=accounts[0] if accounts else None))
+
+    # Lets the React dev server (Vite, port 5173) call this API from the browser.
+    # Added last = outermost, so refusals (401, 403) also carry the headers the browser needs to read them.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
     return app
 
