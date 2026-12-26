@@ -30,7 +30,8 @@ NOTES = [
     "movement; early prediction was NOT shown to work on other footage (see evidence/M8_*).",
     "Warning is not a learned class: it is the score range between the Warning and Dangerous thresholds "
     "(operational definition, thresholds not tuned).",
-    "Group-level analysis only. No individual is identified or tracked.",
+    "Group-level analysis only. People are detected in each frame just to count them and build the density "
+    "map; no one is identified, given an ID or followed from frame to frame.",
 ]
 
 
