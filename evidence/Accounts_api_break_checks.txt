@@ -1,0 +1,6 @@
+1 admin check removed -> 1 failed, 5 passed, 2 warnings in 15.95s
+2 token not checked -> 1 failed, 1 warning in 7.90s
+3 saved cooldown ignored -> 1 failed, 10 passed, 2 warnings in 21.65s
+4 old alerts kept (duplicates) -> 1 failed, 10 passed, 2 warnings in 21.40s
+5 wrong password accepted -> 1 failed, 1 passed, 1 warning in 6.12s
+11 passed, 2 warnings in 16.72s

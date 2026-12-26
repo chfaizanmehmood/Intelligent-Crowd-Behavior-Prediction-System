@@ -11,3 +11,4 @@ output/
 *.pt
 data/
 tmp/
+backend-pipeline/.env

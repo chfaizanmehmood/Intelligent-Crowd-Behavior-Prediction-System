@@ -71,9 +71,12 @@ _STATUS_BY_ERROR = {
 }
 
 
-def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
+def create_app(settings: Settings | None = None, detector=None, accounts=None) -> FastAPI:
     """Build the app. Tests pass their own Settings (temporary storage, tiny limits)
-    and, for M3, a mocked person detector."""
+    and, for M3, a mocked person detector.
+
+    accounts = (session_factory, secret) switches on login, access control, the activity log and the stored
+    alerts/settings (database). Without it the API is open, as in the module tests."""
     settings = settings or Settings()
     app = FastAPI(title="ICBPS Backend", version="0.1.0")
     app.state.settings = settings
@@ -131,10 +134,40 @@ def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
 
     # Pipeline: POST /api/analyze-video/{video_id}, GET /api/results/{video_id}
     app.include_router(create_pipeline_router(settings, detector))
-    app.include_router(create_risk_router(settings))
+    provider = None
+    if accounts:
+        from icbps_pipeline import db as dbm
+        from icbps_pipeline.accounts_api import create_accounts_router, install_access_control
+        from m9_risk.risk import RiskConfig
+        from m10_alerts.alerts import AlertConfig
+        session_factory, secret = accounts
+
+        def provider():
+            with session_factory() as db:
+                s = dbm.get_settings(db)
+            return (RiskConfig(warning_threshold=s["warning_threshold"], danger_threshold=s["danger_threshold"]),
+                    AlertConfig(cooldown_s=s["cooldown_s"], min_predicted_level=int(s["min_predicted_level"])))
+
+        install_access_control(app, session_factory, secret)
+        app.include_router(create_accounts_router(settings, session_factory, secret))
+    app.include_router(create_risk_router(settings, config_provider=provider))
     app.include_router(create_playback_router(settings))
 
     return app
 
 
-app = create_app()
+
+def _accounts_from_environment():
+    """Login and database are on when ICBPS_DATABASE_URL is configured (see scripts/setup_database.py)."""
+    from icbps_pipeline import db as dbm
+    try:
+        url = dbm.database_url()
+    except RuntimeError:
+        print("WARNING: no database configured: the API runs WITHOUT login. Run scripts/setup_database.py.")
+        return None
+    import os
+    secret = os.environ.get("ICBPS_JWT_SECRET") or dbm.jwt_secret()
+    return dbm.make_session_factory(url), secret
+
+
+app = create_app(accounts=_accounts_from_environment())
