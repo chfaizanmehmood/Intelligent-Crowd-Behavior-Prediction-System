@@ -6,12 +6,13 @@ import threading
 from pathlib import Path
 
 import cv2
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 
 from app.config import Settings
 from app.services.video_storage import find_video
 from app.services.video_validation import VideoUnreadableError
-from icbps_pipeline.live import LIVE_NAME, LiveAnalysis, live_dir
+from icbps_pipeline import db as dbm
+from icbps_pipeline.live import LiveAnalysis, saved_result
 from icbps_pipeline.risk_api import DEFAULT_MODEL
 from m3_yolo.config import DetectionSettings
 from m3_yolo.detector import YoloPersonDetector
@@ -33,7 +34,7 @@ def sampled_steps(video_path: Path) -> int:
 
 
 def create_live_router(settings: Settings, detector=None, model_path: Path | None = None,
-                       config_provider=None, window: int = WINDOW) -> APIRouter:
+                       config_provider=None, window: int = WINDOW, session_factory=None) -> APIRouter:
     router = APIRouter(prefix="/api", tags=["Live analysis"])
     path = Path(model_path) if model_path else DEFAULT_MODEL
     jobs: dict[str, LiveAnalysis] = {}
@@ -55,8 +56,20 @@ def create_live_router(settings: Settings, detector=None, model_path: Path | Non
             cache["detector"] = detector or YoloPersonDetector.from_settings(DetectionSettings())
         return cache["detector"], cache["model"]
 
+    def filename_of(video_path: Path) -> str:
+        try:
+            return json.loads((video_path.parent / "meta.json").read_text(encoding="utf-8"))["original_filename"]
+        except (OSError, ValueError, KeyError):
+            return video_path.name
+
+    def store(video_id: str, video_path: Path, result: dict, only_if_missing: bool = False) -> None:
+        """Keep the finished numbers in the database too (dashboard, reports)."""
+        if session_factory:
+            with session_factory() as db:
+                dbm.save_analysis(db, video_id, filename_of(video_path), result, only_if_missing)
+
     @router.post("/live/{video_id}/start", summary="Start analysing a video frame by frame")
-    def start(video_id: str, force: bool = False) -> dict:
+    def start(video_id: str, request: Request, force: bool = False) -> dict:
         video_path = video_path_or_404(video_id)
         with guard:
             running = [j for j in jobs.values() if j.status in ("starting", "running")]
@@ -64,13 +77,20 @@ def create_live_router(settings: Settings, detector=None, model_path: Path | Non
                 return {"videoId": video_id, "status": jobs[video_id].status}
             if running:
                 raise HTTPException(409, detail={"error": "busy", "message": "another video is being analysed; wait until it finishes"})
-            if (live_dir(video_path) / LIVE_NAME).exists() and not force:
+            saved = None if force else saved_result(video_path)
+            if saved:
+                store(video_id, video_path, saved, only_if_missing=True)
                 return {"videoId": video_id, "status": "done"}
             total = sampled_steps(video_path)
             if total < window:
                 raise HTTPException(422, detail={"error": "video_too_short", "message": f"the video must give at least {window} analysis steps"})
             det, model = parts()
-            job = LiveAnalysis(video_id, video_path, total, det, model, path.name, config_provider, window)
+            job = LiveAnalysis(video_id, video_path, total, det, model, path.name, config_provider, window,
+                               on_done=lambda result: store(video_id, video_path, result))
+            user = getattr(request.state, "user", None)
+            if session_factory and user:
+                with session_factory() as db:
+                    dbm.ensure_video(db, video_id, filename_of(video_path), user["sub"])
             jobs[video_id] = job
             threading.Thread(target=job.run, daemon=True, name=f"live-{video_id[:8]}").start()
         return {"videoId": video_id, "status": "starting"}
@@ -82,10 +102,9 @@ def create_live_router(settings: Settings, detector=None, model_path: Path | Non
         job = jobs.get(video_id)
         if job is not None:
             return job.snapshot(since)
-        saved = live_dir(video_path) / LIVE_NAME
-        if not saved.exists():
+        data = saved_result(video_path)
+        if data is None:
             raise HTTPException(404, detail={"error": "not_started", "message": "start the analysis first"})
-        data = json.loads(saved.read_text(encoding="utf-8"))
         data["steps"], data["from"] = data["steps"][since:], since
         return data
 

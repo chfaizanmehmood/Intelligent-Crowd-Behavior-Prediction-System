@@ -153,7 +153,8 @@ def create_app(settings: Settings | None = None, detector=None, accounts=None) -
         app.include_router(create_accounts_router(settings, session_factory, secret))
     app.include_router(create_risk_router(settings, config_provider=provider))
     app.include_router(create_playback_router(settings))
-    app.include_router(create_live_router(settings, detector, config_provider=provider))
+    app.include_router(create_live_router(settings, detector, config_provider=provider,
+                                          session_factory=accounts[0] if accounts else None))
 
     return app
 

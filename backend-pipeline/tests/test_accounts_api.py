@@ -62,9 +62,10 @@ def test_login_gives_a_token_and_wrong_password_is_refused_and_logged(api, facto
     assert login(api, "op1", "wrong-password").status_code == 401
     assert login(api, "nobody", "operator-pass-1").status_code == 401
     ok = login(api, "op1", "operator-pass-1")
-    assert ok.status_code == 200 and ok.json()["user"] == {"username": "op1", "fullName": "", "role": "operator"}
+    assert ok.status_code == 200 and ok.json()["user"]["username"] == "op1" and ok.json()["user"]["role"] == "operator"
+    assert "password" not in str(ok.json()["user"]).lower()
     me = api.get("/api/me", headers={"Authorization": "Bearer " + ok.json()["token"]}).json()
-    assert me == {"username": "op1", "role": "operator"}
+    assert me == ok.json()["user"]
     with factory() as db:
         rows = list(db.scalars(select(dbm.ActivityLog).where(dbm.ActivityLog.action == "login")))
     assert sorted(r.success for r in rows) == [False, False, True]

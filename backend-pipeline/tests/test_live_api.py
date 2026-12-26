@@ -65,7 +65,7 @@ def test_whole_flow_through_the_api_and_the_files_it_saves(live_client, settings
     data = wait_done(live_client, video_id)
     assert data["status"] == "done" and data["processedSteps"] == data["totalSteps"] == len(data["steps"]) == 14
     first = data["steps"][0]
-    assert set(first) == {"frameIndex", "timeS", "count", "boxes", "speed", "density"} and len(first["density"]) == 32 * 18
+    assert set(first) == {"frameIndex", "timeS", "count", "boxes", "speed", "drift", "density"} and len(first["density"]) == 32 * 18
     assert all(len(b) == 4 and 0 <= min(b) and max(b) <= 1 for s in data["steps"] for b in s["boxes"])   # boxes, no IDs
     assert len(data["risk"]["level"]) == 14 - 8 + 1 and data["risk"]["horizonsS"][0] == 0
     tail = live_client.get(f"/api/live/{video_id}", params={"since": 10}).json()
@@ -124,3 +124,29 @@ def test_the_model_always_sees_the_newest_window(client, settings, detector, vid
     for x, n_features in seen:
         assert x.shape[0] == 8 and np.array_equal(x[-1], job.features[n_features - 1])   # ends at the newest step
         assert np.array_equal(x[0], job.features[n_features - 8])
+
+
+def test_behaviour_rules_equal_the_batch_result_and_yolo_runs_once(client, settings, detector, video_id, model_file):
+    path = find_video(video_id, settings)
+    job = LiveAnalysis(video_id, path, 14, detector, load_model(model_file), "tiny")
+    job.run()
+    assert job.status == "done", job.error
+    assert detector.calls == 15                                   # 15 sampled frames, not 30: detections are replayed
+    from m6_abnormal.api import behaviour_dir
+    import json
+    saved = json.loads((behaviour_dir(path) / "behaviour.json").read_text(encoding="utf-8"))
+    assert sum(job.behaviour["eventCounts"].values()) == len(saved["events"]) == len(job.behaviour["events"])
+    assert len(job.behaviour["eventCounts"]) == 6
+    analyze(client, video_id)                                     # batch run finds the live stages up to date
+    assert detector.calls == 15
+    # the synthetic picture slides steadily to the LEFT or RIGHT, never vertically
+    dx = np.array([s["drift"][0] for s in job.steps]); dy = np.array([s["drift"][1] for s in job.steps])
+    assert abs(dx.mean()) > 5 * abs(dy.mean()) and (np.sign(dx) == np.sign(dx[0])).all()
+
+
+def test_a_result_from_before_the_rules_is_analysed_again(live_client, settings, video_id):
+    folder = live_dir(find_video(video_id, settings)); folder.mkdir(parents=True)
+    (folder / LIVE_NAME).write_text('{"status": "done", "steps": []}', encoding="utf-8")
+    assert live_client.get(f"/api/live/{video_id}").status_code == 404
+    assert live_client.post(f"/api/live/{video_id}/start").json()["status"] == "starting"
+    assert wait_done(live_client, video_id)["behaviour"]["eventCounts"]
