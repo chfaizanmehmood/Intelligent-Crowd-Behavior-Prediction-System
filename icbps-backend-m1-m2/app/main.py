@@ -143,6 +143,8 @@ def create_app(settings: Settings | None = None, detector=None, accounts=None) -
 
         install_access_control(app, session_factory, secret)
         app.include_router(create_accounts_router(settings, session_factory, secret))
+        from icbps_pipeline.reports_api import create_reports_router
+        app.include_router(create_reports_router(settings, session_factory))
     app.include_router(create_risk_router(settings, config_provider=provider))
     app.include_router(create_playback_router(settings))
     app.include_router(create_live_router(settings, detector, config_provider=provider,

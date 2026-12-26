@@ -1,0 +1,148 @@
+Pipeline and M1/M2 suites, 2026-12-27 00:50
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-pipeline
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 85 items
+
+tests/test_accounts_api.py::test_health_and_login_are_open_but_everything_else_needs_a_token PASSED [  1%]
+tests/test_accounts_api.py::test_login_gives_a_token_and_wrong_password_is_refused_and_logged PASSED [  2%]
+tests/test_accounts_api.py::test_forged_expired_and_wrong_secret_tokens_are_refused PASSED [  3%]
+tests/test_accounts_api.py::test_token_in_the_query_is_accepted_for_image_tags PASSED [  4%]
+tests/test_accounts_api.py::test_passwords_are_stored_hashed PASSED      [  5%]
+tests/test_accounts_api.py::test_only_an_admin_reaches_the_log_users_and_settings_changes PASSED [  7%]
+tests/test_accounts_api.py::test_settings_are_validated_and_saved PASSED [  8%]
+tests/test_accounts_api.py::test_creating_users PASSED                   [  9%]
+tests/test_accounts_api.py::test_actions_are_written_to_the_activity_log PASSED [ 10%]
+tests/test_accounts_api.py::test_generate_alert_needs_the_risk_result_first PASSED [ 11%]
+tests/test_accounts_api.py::test_alerts_are_stored_replaced_not_duplicated_and_follow_the_saved_cooldown PASSED [ 12%]
+tests/test_live_api.py::test_unknown_video_and_not_started PASSED        [ 14%]
+tests/test_live_api.py::test_live_features_are_identical_to_the_batch_pipeline PASSED [ 15%]
+tests/test_live_api.py::test_whole_flow_through_the_api_and_the_files_it_saves PASSED [ 16%]
+tests/test_live_api.py::test_starting_again_does_not_recompute_unless_forced PASSED [ 17%]
+tests/test_live_api.py::test_a_second_video_cannot_start_while_one_is_running PASSED [ 18%]
+tests/test_live_api.py::test_a_detector_failure_is_reported_not_lost PASSED [ 20%]
+tests/test_live_api.py::test_step_count_helper_matches_the_video PASSED  [ 21%]
+tests/test_live_api.py::test_the_model_always_sees_the_newest_window PASSED [ 22%]
+tests/test_live_api.py::test_behaviour_rules_equal_the_batch_result_and_yolo_runs_once PASSED [ 23%]
+tests/test_live_api.py::test_a_result_from_before_the_rules_is_analysed_again PASSED [ 24%]
+tests/test_live_api.py::test_rules_give_the_same_answer_with_reused_flow PASSED [ 25%]
+tests/test_orchestrator.py::test_stage_order PASSED                      [ 27%]
+tests/test_orchestrator.py::test_current_results_are_skipped PASSED      [ 28%]
+tests/test_orchestrator.py::test_force_recomputes_everything PASSED      [ 29%]
+tests/test_orchestrator.py::test_a_recomputed_stage_recomputes_everything_after_it[missing] PASSED [ 30%]
+tests/test_orchestrator.py::test_a_recomputed_stage_recomputes_everything_after_it[stale] PASSED [ 31%]
+tests/test_orchestrator.py::test_failure_stops_names_the_stage_and_keeps_earlier_results PASSED [ 32%]
+tests/test_orchestrator.py::test_lock_allows_one_run_per_video_and_releases_after_errors PASSED [ 34%]
+tests/test_orchestrator.py::test_second_parallel_request_gets_409 PASSED [ 35%]
+tests/test_orchestrator.py::test_api_failure_body_names_the_stage[error0-500-unexpected_error] PASSED [ 36%]
+tests/test_orchestrator.py::test_api_failure_body_names_the_stage[error1-503-detector_unavailable] PASSED [ 37%]
+tests/test_orchestrator.py::test_force_query_parameter_is_passed_on PASSED [ 38%]
+tests/test_pipeline_api.py::test_unknown_video[00000000000000000000000000000000-post-/api/analyze-video/] PASSED [ 40%]
+tests/test_pipeline_api.py::test_unknown_video[00000000000000000000000000000000-get-/api/results/] PASSED [ 41%]
+tests/test_pipeline_api.py::test_unknown_video[not-an-id-post-/api/analyze-video/] PASSED [ 42%]
+tests/test_pipeline_api.py::test_unknown_video[not-an-id-get-/api/results/] PASSED [ 43%]
+tests/test_pipeline_api.py::test_results_shape_before_anything_has_run PASSED [ 44%]
+tests/test_pipeline_api.py::test_full_run_then_skip_then_force PASSED    [ 45%]
+tests/test_pipeline_api.py::test_combined_results_shape PASSED           [ 47%]
+tests/test_pipeline_api.py::test_missing_later_stage_is_recomputed_without_yolo PASSED [ 48%]
+tests/test_pipeline_api.py::test_stale_results_are_detected_and_rebuilt PASSED [ 49%]
+tests/test_pipeline_api.py::test_new_detection_report_makes_everything_after_it_stale PASSED [ 50%]
+tests/test_pipeline_api.py::test_detector_failure_names_m3 PASSED        [ 51%]
+tests/test_pipeline_api.py::test_damaged_report_names_the_stage_and_is_not_overwritten PASSED [ 52%]
+tests/test_playback_api.py::test_unknown_video_is_404 PASSED             [ 54%]
+tests/test_playback_api.py::test_playback_needs_analysis_first PASSED    [ 55%]
+tests/test_playback_api.py::test_playback_contract PASSED                [ 56%]
+tests/test_playback_api.py::test_boxes_are_scaled_by_frame_size PASSED   [ 57%]
+tests/test_playback_api.py::test_frame_is_a_jpeg_of_the_right_size PASSED [ 58%]
+tests/test_playback_api.py::test_bad_frame_requests PASSED               [ 60%]
+tests/test_reports_api.py::test_an_hour_that_is_unsafe_on_most_days_is_reported_as_a_pattern PASSED [ 61%]
+tests/test_reports_api.py::test_two_days_are_not_enough_to_call_it_a_pattern PASSED [ 62%]
+tests/test_reports_api.py::test_a_single_weekday_can_be_a_pattern_when_the_hour_in_general_is_calm PASSED [ 63%]
+tests/test_reports_api.py::test_the_recording_time_decides_not_the_upload_time_and_hours_follow_the_time_zone PASSED [ 64%]
+tests/test_reports_api.py::test_one_camera_can_be_chosen_and_an_empty_report_works PASSED [ 65%]
+tests/test_reports_api.py::test_details_are_saved_and_checked PASSED     [ 67%]
+tests/test_reports_api.py::test_an_answer_to_an_alert_survives_a_new_analysis_and_can_be_changed PASSED [ 68%]
+tests/test_risk_api.py::test_unknown_video_is_404 PASSED                 [ 69%]
+tests/test_risk_api.py::test_features_must_exist_first PASSED            [ 70%]
+tests/test_risk_api.py::test_get_before_predict_is_404 PASSED            [ 71%]
+tests/test_risk_api.py::test_missing_model_file_gives_503 PASSED         [ 72%]
+tests/test_risk_api.py::test_full_contract_and_saved_result PASSED       [ 74%]
+tests/test_risk_api.py::test_main_app_serves_the_risk_routes PASSED      [ 75%]
+tests/test_users_api.py::test_sign_up_waits_for_approval_and_can_never_make_an_admin PASSED [ 76%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change0-bad_username] PASSED [ 77%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change1-bad_username] PASSED [ 78%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change2-bad_username] PASSED [ 80%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change3-bad_password] PASSED [ 81%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change4-bad_password] PASSED [ 82%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change5-bad_name] PASSED [ 83%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change6-user_exists] PASSED [ 84%]
+tests/test_users_api.py::test_the_role_chosen_on_the_sign_in_page_must_match PASSED [ 85%]
+tests/test_users_api.py::test_disabled_removed_and_demoted_users_lose_access_at_once PASSED [ 87%]
+tests/test_users_api.py::test_operators_cannot_manage_users_and_an_admin_cannot_lock_themselves_out PASSED [ 88%]
+tests/test_users_api.py::test_admin_can_reset_a_password PASSED          [ 89%]
+tests/test_users_api.py::test_changing_my_own_name_and_password PASSED   [ 90%]
+tests/test_users_api.py::test_profile_picture_is_cropped_and_can_be_seen_by_others PASSED [ 91%]
+tests/test_users_api.py::test_activity_of_one_user PASSED                [ 92%]
+tests/test_users_api.py::test_a_finished_analysis_is_stored_once_and_listed PASSED [ 94%]
+tests/test_users_api.py::test_removing_a_user_keeps_the_videos_and_the_log PASSED [ 95%]
+tests/test_users_api.py::test_an_older_database_gets_the_new_columns_and_keeps_its_users PASSED [ 96%]
+tests/test_users_api.py::test_live_analysis_stores_its_numbers_for_the_user_who_started_it PASSED [ 97%]
+tests/test_users_api.py::test_the_browser_can_read_a_refusal PASSED      [ 98%]
+tests/test_users_api.py::test_the_log_shows_file_names_instead_of_video_ids PASSED [100%]
+
+============================== warnings summary ===============================
+..\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_accounts_api.py::test_forged_expired_and_wrong_secret_tokens_are_refused
+  D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 14 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 85 passed, 2 warnings in 71.18s (0:01:11) ==================
+exit code 0
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\icbps-backend-m1-m2
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+tests/test_frame_extraction.py::test_sampling_5fps_from_10fps_keeps_every_second_frame PASSED [  4%]
+tests/test_frame_extraction.py::test_target_fps_above_source_keeps_all_frames PASSED [  8%]
+tests/test_frame_extraction.py::test_kept_frames_are_the_right_source_frames PASSED [ 12%]
+tests/test_frame_extraction.py::test_resize_keeps_aspect_ratio PASSED    [ 16%]
+tests/test_frame_extraction.py::test_resize_never_enlarges PASSED        [ 20%]
+tests/test_frame_extraction.py::test_invalid_arguments_raise[0-640] PASSED [ 24%]
+tests/test_frame_extraction.py::test_invalid_arguments_raise[-1-640] PASSED [ 28%]
+tests/test_frame_extraction.py::test_invalid_arguments_raise[5-0] PASSED [ 32%]
+tests/test_frame_extraction.py::test_save_frames_writes_jpegs_and_matching_manifest PASSED [ 36%]
+tests/test_frame_extraction.py::test_unreadable_video_raises PASSED      [ 40%]
+tests/test_upload_api.py::test_health PASSED                             [ 44%]
+tests/test_upload_api.py::test_valid_video_is_accepted_and_stored PASSED [ 48%]
+tests/test_upload_api.py::test_unsupported_format_is_rejected_and_nothing_is_stored PASSED [ 52%]
+tests/test_upload_api.py::test_corrupted_video_is_rejected_and_cleaned_up PASSED [ 56%]
+tests/test_upload_api.py::test_empty_file_is_rejected PASSED             [ 60%]
+tests/test_upload_api.py::test_oversized_file_is_rejected PASSED         [ 64%]
+tests/test_upload_api.py::test_path_traversal_filename_cannot_escape_storage PASSED [ 68%]
+tests/test_video_validation.py::test_extension_check_is_case_insensitive PASSED [ 72%]
+tests/test_video_validation.py::test_unsupported_extension_is_rejected[notes.txt] PASSED [ 76%]
+tests/test_video_validation.py::test_unsupported_extension_is_rejected[photo.jpg] PASSED [ 80%]
+tests/test_video_validation.py::test_unsupported_extension_is_rejected[noextension] PASSED [ 84%]
+tests/test_video_validation.py::test_unsupported_extension_is_rejected[] PASSED [ 88%]
+tests/test_video_validation.py::test_read_video_info_reports_correct_properties PASSED [ 92%]
+tests/test_video_validation.py::test_corrupted_file_is_unreadable PASSED [ 96%]
+tests/test_video_validation.py::test_missing_file_is_unreadable PASSED   [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 25 passed, 1 warning in 9.54s ========================
+exit code 0

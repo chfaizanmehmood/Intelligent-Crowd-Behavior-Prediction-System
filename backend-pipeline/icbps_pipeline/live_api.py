@@ -33,6 +33,13 @@ def sampled_steps(video_path: Path) -> int:
     return max(0, len(range(0, frames, step)) - 1)
 
 
+def original_filename(video_path: Path) -> str:
+    try:
+        return json.loads((video_path.parent / "meta.json").read_text(encoding="utf-8"))["original_filename"]
+    except (OSError, ValueError, KeyError):
+        return video_path.name
+
+
 def create_live_router(settings: Settings, detector=None, model_path: Path | None = None,
                        config_provider=None, window: int = WINDOW, session_factory=None) -> APIRouter:
     router = APIRouter(prefix="/api", tags=["Live analysis"])
@@ -56,17 +63,11 @@ def create_live_router(settings: Settings, detector=None, model_path: Path | Non
             cache["detector"] = detector or YoloPersonDetector.from_settings(DetectionSettings())
         return cache["detector"], cache["model"]
 
-    def filename_of(video_path: Path) -> str:
-        try:
-            return json.loads((video_path.parent / "meta.json").read_text(encoding="utf-8"))["original_filename"]
-        except (OSError, ValueError, KeyError):
-            return video_path.name
-
     def store(video_id: str, video_path: Path, result: dict, only_if_missing: bool = False) -> None:
         """Keep the finished numbers in the database too (dashboard, reports)."""
         if session_factory:
             with session_factory() as db:
-                dbm.save_analysis(db, video_id, filename_of(video_path), result, only_if_missing)
+                dbm.save_analysis(db, video_id, original_filename(video_path), result, only_if_missing)
 
     @router.post("/live/{video_id}/start", summary="Start analysing a video frame by frame")
     def start(video_id: str, request: Request, force: bool = False) -> dict:
@@ -90,7 +91,7 @@ def create_live_router(settings: Settings, detector=None, model_path: Path | Non
             user = getattr(request.state, "user", None)
             if session_factory and user:
                 with session_factory() as db:
-                    dbm.ensure_video(db, video_id, filename_of(video_path), user["sub"])
+                    dbm.ensure_video(db, video_id, original_filename(video_path), user["sub"])
             jobs[video_id] = job
             threading.Thread(target=job.run, daemon=True, name=f"live-{video_id[:8]}").start()
         return {"videoId": video_id, "status": "starting"}

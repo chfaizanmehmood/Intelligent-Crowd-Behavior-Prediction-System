@@ -59,6 +59,8 @@ class Video(Base):
     uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     duration_s: Mapped[float] = mapped_column(Float, default=0.0)
     status: Mapped[str] = mapped_column(String(20), default="uploaded")
+    camera: Mapped[str | None] = mapped_column(String(80), nullable=True)                       # "Main gate"
+    recorded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)  # start of the recording
 
 
 class CrowdMetric(Base):
@@ -89,6 +91,28 @@ class Alert(Base):
     horizon_s: Mapped[float] = mapped_column(Float, default=0.0)
     message: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class AlertResponse(Base):
+    """What a person did about one alert. Found by video, kind and time, because alerts are written again on a new analysis."""
+    __tablename__ = "alert_responses"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    video_id: Mapped[str] = mapped_column(ForeignKey("videos.video_id"), index=True)
+    time_s: Mapped[float] = mapped_column(Float)
+    kind: Mapped[str] = mapped_column(String(10))
+    action: Mapped[str] = mapped_column(String(20))
+    username: Mapped[str] = mapped_column(String(50))
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class BehaviourEvent(Base):
+    """One event found by the behaviour rules (M6)."""
+    __tablename__ = "behaviour_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    video_id: Mapped[str] = mapped_column(ForeignKey("videos.video_id"), index=True)
+    indicator: Mapped[str] = mapped_column(String(40))
+    start_s: Mapped[float] = mapped_column(Float)
+    end_s: Mapped[float] = mapped_column(Float)
 
 
 class ActivityLog(Base):
@@ -216,7 +240,7 @@ def save_analysis(db: Session, video_id: str, filename: str, result: dict, only_
     video = ensure_video(db, video_id, filename)
     if only_if_missing and db.scalar(select(func.count(CrowdMetric.id)).where(CrowdMetric.video_id == video_id)):
         return False
-    for table in (CrowdMetric, Prediction, Alert):
+    for table in (CrowdMetric, Prediction, Alert, BehaviourEvent):
         db.execute(delete(table).where(table.video_id == video_id))
     steps, risk = result["steps"], result.get("risk")
     db.add_all(CrowdMetric(video_id=video_id, time_s=s["timeS"], people_count=s["count"], mean_speed=s.get("speed", 0.0))
@@ -227,6 +251,8 @@ def save_analysis(db: Session, video_id: str, filename: str, result: dict, only_
                    for t, s, lv in zip(risk["timeS"], risk["score"], risk["level"]))
         db.add_all(Alert(video_id=video_id, time_s=a["time_s"], kind=a["kind"], level=names[a["level"]],
                          horizon_s=a["horizon_s"], message=a["message"]) for a in risk["alerts"])
+    db.add_all(BehaviourEvent(video_id=video_id, indicator=e["indicator"], start_s=e["startS"], end_s=e["endS"])
+               for e in (result.get("behaviour") or {}).get("events", []))
     video.duration_s = steps[-1]["timeS"] if steps else 0.0
     video.status = "analysed"
     db.commit()
