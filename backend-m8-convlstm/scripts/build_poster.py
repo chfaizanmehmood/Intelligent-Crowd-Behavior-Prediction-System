@@ -217,9 +217,14 @@ def pipeline(slide, left, top, width, pt_title=15, pt_sub=12):
         for word in sub.split():
             assert FONT.getlength(word) * pt_sub / 100 / 72 <= inner, f"{word} too wide"
     xs = [left + k * (box_w + gap) for k in range(4)]
-    spots = [(xs[0], top), (xs[1], top), (xs[2], top), (xs[3], top), (xs[3], top + box_h + row_gap), (xs[2], top + box_h + row_gap), (xs[1], top + box_h + row_gap)]
-    for k, ((title, sub), (x, y)) in enumerate(zip(STAGES, spots)):
-        box = card(slide, x, y, box_w, box_h, BLUE if k == 5 else NAVY, title, sub, pt_title, pt_sub, RGBColor(255, 255, 255), PALE)
+    w2 = (width - 2 * gap) / 3                      # second row: three wider boxes, so both rows span the full width
+    xs2 = [left + k * (w2 + gap) for k in range(3)]
+    y2 = top + box_h + row_gap
+    # stages 5, 6, 7 run right to left: stage 5 is the right-most box of row 2
+    spots = [(xs[0], top, box_w), (xs[1], top, box_w), (xs[2], top, box_w), (xs[3], top, box_w),
+             (xs2[2], y2, w2), (xs2[1], y2, w2), (xs2[0], y2, w2)]
+    for k, ((title, sub), (x, y, w)) in enumerate(zip(STAGES, spots)):
+        box = card(slide, x, y, w, box_h, BLUE if k == 5 else NAVY, title, sub, pt_title, pt_sub, RGBColor(255, 255, 255), PALE)
         box.text_frame.margin_left = box.text_frame.margin_right = Inches(0.17)
         badge = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x - 0.12), Inches(y - 0.14), Inches(0.38), Inches(0.38))
         badge.fill.solid(); badge.fill.fore_color.rgb = RGBColor(255, 255, 255); badge.line.color.rgb = BLUE; badge.line.width = Pt(1.5); badge.shadow.inherit = False
@@ -227,16 +232,17 @@ def pipeline(slide, left, top, width, pt_title=15, pt_sub=12):
         tf.paragraphs[0].alignment = PP_ALIGN.CENTER
         run = tf.paragraphs[0].add_run(); run.text = str(k + 1)
         run.font.size, run.font.name, run.font.bold, run.font.color.rgb = Pt(12), "Calibri", True, BLUE
+
+    def arrow(shape_type, x, y, w, h):
+        s = slide.shapes.add_shape(shape_type, Inches(x), Inches(y), Inches(w), Inches(h))
+        s.fill.solid(); s.fill.fore_color.rgb = SOFT_NAVY; s.line.fill.background(); s.shadow.inherit = False
     mid = top + box_h / 2
-    for k in range(3):                              # row 1 arrows (left to right)
-        a = slide.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(xs[k] + box_w + 0.06), Inches(mid - 0.13), Inches(gap - 0.12), Inches(0.26))
-        a.fill.solid(); a.fill.fore_color.rgb = SOFT_NAVY; a.line.fill.background(); a.shadow.inherit = False
-    down = slide.shapes.add_shape(MSO_SHAPE.DOWN_ARROW, Inches(xs[3] + box_w / 2 - 0.13), Inches(top + box_h + 0.08), Inches(0.26), Inches(row_gap - 0.16))
-    down.fill.solid(); down.fill.fore_color.rgb = SOFT_NAVY; down.line.fill.background(); down.shadow.inherit = False
-    mid2 = top + box_h + row_gap + box_h / 2
-    for k in (3, 2):                                # row 2 arrows (right to left)
-        a = slide.shapes.add_shape(MSO_SHAPE.LEFT_ARROW, Inches(xs[k - 1] + box_w + 0.06), Inches(mid2 - 0.13), Inches(gap - 0.12), Inches(0.26))
-        a.fill.solid(); a.fill.fore_color.rgb = SOFT_NAVY; a.line.fill.background(); a.shadow.inherit = False
+    for k in range(3):                              # row 1 (left to right)
+        arrow(MSO_SHAPE.RIGHT_ARROW, xs[k] + box_w + 0.06, mid - 0.13, gap - 0.12, 0.26)
+    arrow(MSO_SHAPE.DOWN_ARROW, xs[3] + box_w / 2 - 0.13, top + box_h + 0.08, 0.26, row_gap - 0.16)
+    mid2 = y2 + box_h / 2
+    for k in (2, 1):                                # row 2 (right to left)
+        arrow(MSO_SHAPE.LEFT_ARROW, xs2[k - 1] + w2 + 0.06, mid2 - 0.13, gap - 0.12, 0.26)
     return 2 * box_h + row_gap + 0.14
 
 
