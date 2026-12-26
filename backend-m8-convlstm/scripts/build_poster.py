@@ -15,7 +15,7 @@ from pptx.util import Emu, Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE = ROOT / "report" / "Open House-Standee-Template-24x60 (1).pptx"
-OUT = ROOT / "report" / "ICBPS_Open_House_Poster_v3.pptx"
+OUT = ROOT / "report" / "ICBPS_Open_House_Poster_v4.pptx"
 ASSETS = ROOT / "report" / "poster_assets"
 NAVY, BLUE, GREY, LIGHT = RGBColor(0x14, 0x21, 0x3D), RGBColor(0x2F, 0x5B, 0xEA), RGBColor(0x5B, 0x65, 0x73), RGBColor(0xEE, 0xF2, 0xF8)
 PALE, EDGE, SOFT_NAVY = RGBColor(0xD6, 0xDF, 0xF5), RGBColor(0xD5, 0xDD, 0xEC), RGBColor(0x8F, 0xA3, 0xC8)
