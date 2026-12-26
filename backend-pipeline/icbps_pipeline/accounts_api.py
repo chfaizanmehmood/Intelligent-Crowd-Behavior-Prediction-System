@@ -37,6 +37,7 @@ ADMIN_ONLY = [("GET", re.compile(r"^/api/activity-log")), ("GET", re.compile(r"^
               ("POST", re.compile(r"^/api/users")), ("PUT", re.compile(r"^/api/settings"))]
 # (method, path pattern, action name) recorded in the activity log when the request succeeds
 LOGGED = [("POST", re.compile(r"^/api/upload-video$"), "upload-video"),
+          ("POST", re.compile(r"^/api/live/([^/]+)/start$"), "analyze-video"),
           ("POST", re.compile(r"^/api/analyze-video/([^/]+)$"), "analyze-video"),
           ("POST", re.compile(r"^/api/predict-risk/([^/]+)$"), "predict-risk"),
           ("POST", re.compile(r"^/api/generate-alert/([^/]+)$"), "generate-alert"),

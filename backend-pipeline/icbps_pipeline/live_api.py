@@ -1,0 +1,92 @@
+"""POST /api/live/{video_id}/start and GET /api/live/{video_id}?since=N  (live analysis of a recorded video)."""
+from __future__ import annotations
+
+import json
+import threading
+from pathlib import Path
+
+import cv2
+from fastapi import APIRouter, HTTPException
+
+from app.config import Settings
+from app.services.video_storage import find_video
+from app.services.video_validation import VideoUnreadableError
+from icbps_pipeline.live import LIVE_NAME, LiveAnalysis, live_dir
+from icbps_pipeline.risk_api import DEFAULT_MODEL
+from m3_yolo.config import DetectionSettings
+from m3_yolo.detector import YoloPersonDetector
+from m8_convlstm.data import WINDOW
+from m8_convlstm.train import load_model
+
+
+def sampled_steps(video_path: Path) -> int:
+    """How many analysis steps the video will give: sampled frames minus the first (it has no movement yet)."""
+    cap = cv2.VideoCapture(str(video_path))
+    try:
+        fps, frames = float(cap.get(cv2.CAP_PROP_FPS)), int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    finally:
+        cap.release()
+    if not fps > 0 or frames < 1:
+        return 0
+    step = max(1, round(fps / DetectionSettings().target_fps))
+    return max(0, len(range(0, frames, step)) - 1)
+
+
+def create_live_router(settings: Settings, detector=None, model_path: Path | None = None,
+                       config_provider=None, window: int = WINDOW) -> APIRouter:
+    router = APIRouter(prefix="/api", tags=["Live analysis"])
+    path = Path(model_path) if model_path else DEFAULT_MODEL
+    jobs: dict[str, LiveAnalysis] = {}
+    guard = threading.Lock()
+    cache: dict = {}
+
+    def video_path_or_404(video_id: str) -> Path:
+        try:
+            return find_video(video_id, settings)
+        except VideoUnreadableError as err:
+            raise HTTPException(404, detail={"error": "video_not_found", "message": str(err)})
+
+    def parts():
+        if not path.exists():
+            raise HTTPException(503, detail={"error": "model_not_available", "message": f"no trained model file at {path.name}"})
+        if "model" not in cache:
+            cache["model"] = load_model(path)
+        if "detector" not in cache:
+            cache["detector"] = detector or YoloPersonDetector.from_settings(DetectionSettings())
+        return cache["detector"], cache["model"]
+
+    @router.post("/live/{video_id}/start", summary="Start analysing a video frame by frame")
+    def start(video_id: str, force: bool = False) -> dict:
+        video_path = video_path_or_404(video_id)
+        with guard:
+            running = [j for j in jobs.values() if j.status in ("starting", "running")]
+            if video_id in jobs and jobs[video_id] in running:
+                return {"videoId": video_id, "status": jobs[video_id].status}
+            if running:
+                raise HTTPException(409, detail={"error": "busy", "message": "another video is being analysed; wait until it finishes"})
+            if (live_dir(video_path) / LIVE_NAME).exists() and not force:
+                return {"videoId": video_id, "status": "done"}
+            total = sampled_steps(video_path)
+            if total < window:
+                raise HTTPException(422, detail={"error": "video_too_short", "message": f"the video must give at least {window} analysis steps"})
+            det, model = parts()
+            job = LiveAnalysis(video_id, video_path, total, det, model, path.name, config_provider, window)
+            jobs[video_id] = job
+            threading.Thread(target=job.run, daemon=True, name=f"live-{video_id[:8]}").start()
+        return {"videoId": video_id, "status": "starting"}
+
+    @router.get("/live/{video_id}", summary="Analysis so far (steps from `since`, risk, status)")
+    def get_live(video_id: str, since: int = 0) -> dict:
+        video_path = video_path_or_404(video_id)
+        since = max(0, since)
+        job = jobs.get(video_id)
+        if job is not None:
+            return job.snapshot(since)
+        saved = live_dir(video_path) / LIVE_NAME
+        if not saved.exists():
+            raise HTTPException(404, detail={"error": "not_started", "message": "start the analysis first"})
+        data = json.loads(saved.read_text(encoding="utf-8"))
+        data["steps"], data["from"] = data["steps"][since:], since
+        return data
+
+    return router

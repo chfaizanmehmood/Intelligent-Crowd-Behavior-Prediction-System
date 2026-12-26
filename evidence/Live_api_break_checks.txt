@@ -1,0 +1,11 @@
+1 flow-x scaled by height instead of width -> 1 failed, 6 passed, 1 warning in 14.54s
+2 density taken from the wrong sigma -> 1 failed, 6 passed, 1 warning in 13.38s
+3 boxes in pixels instead of 0..1 -> 7 passed, 1 warning in 14.99s
+4 risk window uses oldest steps -> 7 passed, 1 warning in 13.38s
+5 errors swallowed -> 1 failed, 6 passed, 1 warning in 14.47s
+7 passed, 1 warning in 16.99s
+break 3 (after stronger test) -> 1 failed, 6 passed, 1 warning in 14.90s
+break 4 (after stronger test) -> 7 passed, 1 warning in 14.91s
+7 passed, 1 warning in 15.18s
+break 4 (window test added) -> 1 failed, 7 passed, 1 warning in 16.41s
+8 passed, 1 warning in 17.84s
