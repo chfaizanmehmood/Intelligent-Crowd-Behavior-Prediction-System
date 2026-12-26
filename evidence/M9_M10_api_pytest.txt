@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-pipeline
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+tests/test_risk_api.py::test_unknown_video_is_404 PASSED                 [ 16%]
+tests/test_risk_api.py::test_features_must_exist_first PASSED            [ 33%]
+tests/test_risk_api.py::test_get_before_predict_is_404 PASSED            [ 50%]
+tests/test_risk_api.py::test_missing_model_file_gives_503 PASSED         [ 66%]
+tests/test_risk_api.py::test_full_contract_and_saved_result PASSED       [ 83%]
+tests/test_risk_api.py::test_main_app_serves_the_risk_routes PASSED      [100%]
+..\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1
+    from starlette.testclient import TestClient as TestClient  # noqa

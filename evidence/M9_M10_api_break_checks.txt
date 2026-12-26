@@ -1,0 +1,6 @@
+Risk API break checks (change on purpose, tests must FAIL, then restore)
+1 wrong time alignment (ends-1): 1 failed, 5 passed, 1 warning in 13.49s
+2 horizons in steps instead of seconds: 1 failed, 5 passed, 1 warning in 15.10s
+3 result not saved: 1 failed, 5 passed, 1 warning in 13.95s
+restored: 6 passed, 1 warning in 13.87s
+identical
