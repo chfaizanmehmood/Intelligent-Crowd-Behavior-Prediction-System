@@ -1,22 +1,23 @@
-Poster figure 2: how the two pictures were made (27 Dec 2026)
+Poster v8, figure 2: how the two pictures were made (27 Dec 2026). Replaces the Times Square pictures of v7.
 
-Clip: data/crowd_multiview/city-square.mp4 = one uncut camera view (48.05 s to 92.45 s) of data/crowd_multiview/avi/Footage.avi, 1280x720, EarthCam.
-Real footage, not synthetic. No frame labels exist: 'calm' and 'running' were judged by looking at the frames.
-Model: convlstm_h32-32_s0.pt, thresholds 0.30 / 0.60, not changed. The clip was not used for training (trained on MED).
-Picture: detector frame size imgsz=1280 on a throwaway demo backend. The normal website uses 640.
+Clip: data/med/raw/003.mp4 (Motion Emotion Dataset, video 3), uploaded as courtyard-camera.mp4. 854x480, 35 s, staged scene with actors.
+Run: uploaded to the website (local demo copy, test account) and analysed with the normal settings (detector size 640, thresholds 0.30 / 0.60).
+Pictures: taken while the video was playing, window 1180 x 900. Nothing was drawn over or changed.
 
-S = Safe, W = Warning, D = Dangerous, one letter per analysis step (0.2 s), first step at 1.6 s
+People found per frame: mean 18.6, most 25; processing 57.17 s
+S = Safe, W = Warning, D = Dangerous, one letter per analysis step (0.2 s), first step at 1.602 s
+  now   SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSWWWWWWWWWWWWWDDDDDDDDDDDDDDDDDDDD
+  ahead SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+Alerts:
+  25.025 s  predicted  level 2
+  28.428 s  current  level 1
+  31.031 s  current  level 2
 
-imgsz 640: people found per frame: mean 8.9, most 16; processing 46.38 s for a 44 s clip
-  now   SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSWDDDDDDDDDDDDDDDDDDDDDDDDDDWWSSSSSSSSDDDDDDWWWWWWWWDDDDDDDDDDDDDDDDDDDWWWWDDDDDDDDDDDDDDDDDDDDDDDDDDDSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSWWWWWSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
-  ahead SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSDDDDDDDDDDDDDDDDDDDDDDDDDDDDDSSSSSSSWDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDWSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSDDDDDSSSSSSSSSSSSSSSWWDDDDDDWSSSSSSSSSSS
-  first alert at 8.208 s
+Count shown against people counted by eye in the picture (rough, one person counting, people overlap):
+  normal picture (0:14)    shown 21, by eye about 25
+  abnormal picture (0:30)  shown 24, by eye about 30 (one person has two boxes)
 
-imgsz 1280: people found per frame: mean 18.1, most 38; processing 79.79 s for a 44 s clip
-  now   SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSWDDDDDDDDWWWWWWWDDDDDDDDDWSSSSSSSSSWWWWWSSSSWWWWWDDDDDDDDDSSSSSSSSSSSSSSWWDDDDDDDDDWWWDDDDDDDDDDDDWSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
-  ahead SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSWDDDDDDDDDDDDDDDDDDDDDDDDDDWSSSSSSSSDDDDDDDDDDDDDDDDDDDDDDDSSSSSSSSSSSSSWDDDDDDDDDDDDDDDDDDDDDDDDDDDWSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSDDDDDDSSSSSSSSSSSS
-  first alert at 8.609 s
-
-What this shows: calm part Safe, Warning/Dangerous after people start to run (running is visible at about 7.6 s).
-What it does NOT show: a warning before the running started, and it is one clip, not an accuracy measurement.
-The level also falls back to Safe for some seconds while people are still running (for example around 15 s).
+LIMITS
+- The website's model was TRAINED on this video (all 31 MED videos were used), so these pictures are an illustration, not a test.
+- A check model trained without video 3 was tried twice and stopped both times: not enough free memory. No result.
+- The independent figures are the 5-fold test on unseen videos: evidence/M8_cv_panic_only_summary.txt.
