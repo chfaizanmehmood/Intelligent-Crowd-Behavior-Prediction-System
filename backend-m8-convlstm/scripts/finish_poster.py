@@ -1,62 +1,75 @@
-"""Poster v6: takes the hand-formatted poster (…_final.pptx), writes the introduction as a paragraph, and adds the
+"""Poster v7: takes the hand-formatted poster (…_final.pptx), writes the introduction as a paragraph, and adds the
 project logo and two pictures of the website. The input file is never changed.
 
   D:\\ICBPS\\tmp\\posterenv\\Scripts\\python.exe backend-m8-convlstm\\scripts\\finish_poster.py
 """
-import copy
 import math
 from pathlib import Path
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
+from pptx.enum.dml import MSO_THEME_COLOR
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
-from pptx.util import Emu, Inches, Pt
+from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC, OUT = ROOT / "report" / "ICBPS_Open_House_Poster_final.pptx", ROOT / "report" / "ICBPS_Open_House_Poster_v6.pptx"
+SRC, OUT = ROOT / "report" / "ICBPS_Open_House_Poster_final.pptx", ROOT / "report" / "ICBPS_Open_House_Poster_v7.pptx"
 ASSETS = ROOT / "report" / "poster_assets"
-NAVY, BLUE, SKY, WHITE = "14213D", "2F5BEA", "38BDF8", "FFFFFF"
+NAVY, WHITE = "14213D", "FFFFFF"
 
 INTRO = ("Crowd surveillance today is mostly reactive: an operator has to notice trouble while watching many screens, yet panic or "
          "crushing can develop within seconds. ICBPS gives operators an automatic, group-level view of the crowd and an early "
          "warning when a situation starts to become risky. It looks for signs such as sudden acceleration, stop-and-go movement, "
          "opposing flows and density build-up. Operators upload recorded video, review the results and receive alerts through a web "
          "dashboard, while administrators manage user access and review the activity log.")
-RESULTS = ("For every analysed video the operator sees the number of people (Figure 2), a density heatmap, the movement of the crowd and a crowd "
-           "level for each moment, with an alert whenever the level rises. The dashboard also shows the level expected a "
-           "few seconds ahead (Figure 3).")
-CAP2 = "The ICBPS website: the sign-in page (left) and the analysis result with the number of people over time (right)."
+RESULTS = ("For every analysed video the operator sees the people found, a density heatmap, the movement of the crowd and the crowd level: "
+           "the level now and the level coming up. When the level rises, an alert is raised and the website shows what staff can do "
+           "(Figure 2).")
+CAP2 = ("The ICBPS website on one camera: people sit and stroll, so the level is Safe (left); people suddenly run, so the level is "
+        "Warning now and Dangerous next (right). Footage: EarthCam.")
 
-# ---------------------------------------------------------------- logo, drawn in a 100 x 100 square
-def person(cx, top, w, h):
-    """Shoulders: a half ellipse on top, straight sides, flat bottom."""
-    r = h * 0.72
-    arc = [(cx - w / 2 * math.cos(a), top + r - r * math.sin(a)) for a in (math.pi * k / 40 for k in range(41))]
-    return arc + [(cx + w / 2, top + h), (cx - w / 2, top + h)]
-
-
-def rise(x):          # the crowd level: calm, then going up
-    return 38 - 15 / (1 + math.exp(-(x - 46) / 5.5))
+# ---------------------------------------------------------------- logo, drawn in a 100 x 100 square, in ONE colour
+def person(cx, base, w, down=0):
+    """Head and shoulders standing on `base`: returns the head (x, y, r) and the outline of the shoulders (`down`: hidden behind the next row)."""
+    h, r = w * 0.60, w / 2
+    arc = [(cx - r * math.cos(a), base - h * math.sin(a)) for a in (math.pi * k / 36 for k in range(37))]
+    if down: arc += [(cx + r, base + down), (cx - r, base + down)]
+    return (cx, base - h - w * 0.25, w * 0.255), arc
 
 
-LOGO = [("dot", 50, 50, 50, WHITE), ("ring", 50, 50, 46.5, BLUE, 1.4),
-        ("dot", 29, 51, 5.4, NAVY), ("area", person(29, 58, 20, 13), NAVY), ("dot", 71, 51, 5.4, NAVY), ("area", person(71, 58, 20, 13), NAVY),
-        ("area", person(50, 54.5, 28, 18.5), WHITE), ("dot", 50, 46.5, 8.2, WHITE), ("dot", 50, 46.5, 6.6, BLUE), ("area", person(50, 56, 25, 15), BLUE),
-        ("line", [(x, rise(x)) for x in range(19, 57)], BLUE, 3), ("dot", 61.5, 22.4, 1.7, SKY), ("dot", 67, 21.4, 1.7, SKY),
-        ("dot", 75, 20.4, 4.4, SKY), ("dot", 75, 20.4, 2, WHITE)]
+def turned(pts, cx, cy, deg):
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    return [(cx + x * c - y * s, cy + x * s + y * c) for x, y in pts]
 
 
-def logo_svg():
+def rounded(x0, y0, x1, y1, r):
+    out = []
+    for cx, cy, a0 in ((x1 - r, y0 + r, -90), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, 90), (x0 + r, y0 + r, 180)):
+        out += [(cx + r * math.cos(math.radians(a0 + 9 * k)), cy + r * math.sin(math.radians(a0 + 9 * k))) for k in range(11)]
+    return out
+
+
+CAM = (36, 19, 25)          # centre and tilt of the camera
+LOGO = [("beam", [(56.5, 23.5), (86, 64), (18, 64), (50.5, 34.5)])]                          # what the camera sees
+LOGO += [("area", rounded(4, 4, 10, 33, 1.6)), ("area", [(9, 15), (20, 15), (20, 21), (9, 21)])]   # wall plate and arm
+LOGO += [("area", turned(rounded(-21, -10.5, 15, 10.5, 4), *CAM)), ("area", turned(rounded(17.5, -8, 24, 8, 1.8), *CAM))]   # body, lens
+for base, w, xs, down in ((75, 17, (24, 41.3, 58.7, 76), 7), (90, 21, (12, 31, 50, 69, 88), 0)):         # the crowd, back row first
+    for x in xs:
+        LOGO += [("person", *person(x, base, w, down))]
+
+
+def logo_svg(ink, paper):
+    pts = lambda p: " ".join(f"{x:.2f},{y:.2f}" for x, y in p)
     out = []
     for kind, *a in LOGO:
-        if kind == "dot": out.append(f'<circle cx="{a[0]}" cy="{a[1]}" r="{a[2]}" fill="#{a[3]}"/>')
-        if kind == "ring": out.append(f'<circle cx="{a[0]}" cy="{a[1]}" r="{a[2]}" fill="none" stroke="#{a[3]}" stroke-width="{a[4]}"/>')
-        if kind == "area": out.append(f'<polygon points="{" ".join(f"{x:.2f},{y:.2f}" for x, y in a[0])}" fill="#{a[1]}"/>')
-        if kind == "line": out.append(f'<polyline points="{" ".join(f"{x:.2f},{y:.2f}" for x, y in a[0])}" fill="none" stroke="#{a[1]}" stroke-width="{a[2]}" stroke-linecap="round" stroke-linejoin="round"/>')
-    out.append(f'<text x="50" y="87" text-anchor="middle" font-family="Calibri" font-weight="700" font-size="17" letter-spacing="0.6" fill="#{NAVY}">ICBPS</text>')
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' + "".join(out) + "</svg>"
+        if kind == "beam": out.append(f'<polygon points="{pts(a[0])}" fill="{ink}" opacity="0.28"/>')
+        if kind == "area": out.append(f'<polygon points="{pts(a[0])}" fill="{ink}"/>')
+        if kind == "person":
+            (x, y, r), body = a
+            out.append(f'<g fill="{ink}" stroke="{paper}" stroke-width="1.6"><polygon points="{pts(body)}"/><circle cx="{x}" cy="{y:.2f}" r="{r:.2f}"/></g>')
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 94">' + "".join(out) + "</svg>"
 
 
 def rgb(h): return RGBColor.from_string(h)
@@ -70,23 +83,34 @@ def paint(shape, fill=None, line=None, width=0.0):
     else: shape.line.fill.background()
 
 
-def draw_logo(slide, left, top, size):
+def draw_logo(slide, left, top, width):
+    """White on the poster's own blue header. Everything is a normal shape, so it can be edited or recoloured."""
     group = slide.shapes.add_group_shape(); group.name = "ICBPS logo"
-    u = size / 100
+    u = width / 100
     at = lambda x, y: (Inches(left + x * u), Inches(top + y * u))
+
+    def finish(s, paper):
+        paint(s, WHITE)
+        if paper:                    # a thin line in the header colour keeps the people apart
+            s.line.color.theme_color, s.line.color.brightness, s.line.width = MSO_THEME_COLOR.ACCENT_1, -0.25, Pt(1.6 * u * 72)
+        return s
+
+    def outline(pts, paper=False):
+        p = [at(x, y) for x, y in pts]
+        b = group.shapes.build_freeform(*p[0], scale=1.0); b.add_line_segments(p[1:], close=True)
+        return finish(b.convert_to_shape(), paper)
+
     for kind, *a in LOGO:
-        if kind in ("dot", "ring"):
-            s = group.shapes.add_shape(MSO_SHAPE.OVAL, *at(a[0] - a[2], a[1] - a[2]), Inches(2 * a[2] * u), Inches(2 * a[2] * u))
-            paint(s, a[3]) if kind == "dot" else paint(s, None, a[3], a[4] * u * 72)
-        else:
-            pts = [at(x, y) for x, y in a[0]]
-            b = group.shapes.build_freeform(*pts[0], scale=1.0); b.add_line_segments(pts[1:], close=kind == "area"); s = b.convert_to_shape()
-            if kind == "area": paint(s, a[1])
-            else: paint(s, None, a[1], a[2] * u * 72); s.line._get_or_add_ln().set("cap", "rnd")
-    t = group.shapes.add_textbox(*at(15, 72), Inches(70 * u), Inches(18 * u)); f = t.text_frame
+        s = outline(a[-1], kind == "person")
+        if kind == "beam":
+            c = s.fill._xPr.find(qn("a:solidFill"))[0]; c.append(c.makeelement(qn("a:alpha"), {"val": "28000"}))
+        if kind == "person":
+            x, y, r = a[0]
+            finish(group.shapes.add_shape(MSO_SHAPE.OVAL, *at(x - r, y - r), Inches(2 * r * u), Inches(2 * r * u)), True)
+    t = group.shapes.add_textbox(*at(0, 93), Inches(100 * u), Inches(27 * u)); t.name = "ICBPS"; f = t.text_frame
     f.margin_left = f.margin_right = f.margin_top = f.margin_bottom = 0; f.vertical_anchor = MSO_ANCHOR.MIDDLE; f.word_wrap = False
     p = f.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; r = p.add_run(); r.text = "ICBPS"
-    r.font.size, r.font.bold, r.font.name, r.font.color.rgb = Pt(round(17 * u * 72)), True, "Calibri", rgb(NAVY)
+    r.font.size, r.font.bold, r.font.name, r.font.color.rgb = Pt(26), True, "Calibri", rgb(WHITE); r._r.get_or_add_rPr().set("spc", "300")
 
 
 def one_paragraph(shape, text):
@@ -109,7 +133,7 @@ def main():
     find = lambda start: next(s for s in S if s.has_text_frame and s.text_frame.text.startswith(start))
     # ---- header: the title keeps its two lines, the logo mirrors the university logo on the right
     find("Intelligent Crowd").width = Inches(6.45)
-    draw_logo(slide, 9.52, 0.415, 1.85)
+    draw_logo(slide, 9.62, 0.33, 1.78)
     # ---- text
     intro = find("Problem."); one_paragraph(intro, INTRO)
     results = find("What ICBPS delivers"); one_paragraph(results, RESULTS)
@@ -125,46 +149,24 @@ def main():
         elif row2[0] <= y < row2[1]:
             put(s, y - 1.09 - (0.06 if "Left Arrow" in s.name else 0), 1.08 if s.name.startswith("Rounded") else None)
     fig1 = find("Figure 1."); put(fig1, 15.17)
-    put(find("Results"), 15.70); put(results, 16.17)
-    # ---- the three label boxes make room for two pictures of the website
-    for s in S:
-        if 18.8 <= inch(s.top) <= 18.95 and not s.name.startswith("CustomShape"): s._element.getparent().remove(s._element)
-    w, h, top = 5.11, 5.11 / 1.7, 17.41
-    for left, name, alt in ((0.78, "screen_sign_in.png", "Sign-in page of the ICBPS website"), (6.11, "screen_analysis.png", "Analysis result: people over time")):
-        pic = slide.shapes.add_picture(str(ASSETS / name), Inches(left), Inches(top), Inches(w), Inches(h))
-        pic.name = alt; pic._element.nvPicPr.cNvPr.set("descr", alt); pic.line.color.rgb = rgb("8FA3C8"); pic.line.width = Pt(1)
+    put(find("Results"), 15.76); put(results, 16.23)
+    # ---- the three label boxes and the drawn timeline make room for two real moments on the website
     old = find("Figure 2.")
-    new = copy.deepcopy(old._element); old._element.addnext(new)
-    cap2 = next(s for s in slide.shapes if s._element is new); cap2.text_frame.paragraphs[0].runs[-1].text = CAP2; put(cap2, top + h + 0.05)
-    new.nvSpPr.cNvPr.set("id", str(max(int(e.get("id")) for e in slide.shapes._spTree.iter(qn("p:cNvPr"))) + 1))
-    old.text_frame.paragraphs[0].runs[0].text = "Figure 3. "
-    # ---- the timeline: lower, and the names of the levels stand beside the bands so the curve does not cross them
-    T0, T1 = 19.79, 20.92
-    def fy(y):
-        if y <= 19.99: return T1 + (y - T0) * 0.75
-        if y <= 21.69: return T1 + 0.15 + (y - 19.99) * 0.68
-        return T1 + 0.15 + 1.156 + (y - 21.69) * 0.93
-    fx = lambda x: 2.15 + (x - 1.33) * (10.87 - 2.15) / 9.54
     for s in S:
-        if s._element.getparent() is None or s.name.startswith("CustomShape"): continue
-        l, t, wd, ht = (inch(v) for v in (s.left, s.top, s.width, s.height))
-        if not 19.7 <= t < 22.5: continue
-        text = s.text_frame.text if s.has_text_frame else ""
-        if s.name.startswith("Rounded"): put(s, T1, 2.08)
-        elif text in ("Safe", "Warning", "Dangerous"):
-            band = {"Dangerous": (19.99, 20.67), "Warning": (20.67, 21.18), "Safe": (21.18, 21.69)}[text]
-            s.left, s.width = Inches(0.88), Inches(1.2); put(s, (fy(band[0]) + fy(band[1])) / 2 - ht / 2); s.text_frame.paragraphs[0].alignment = PP_ALIGN.RIGHT
-        elif t >= 21.75 or text == "" and s.name.startswith("TextBox"):       # captions under the plot
-            if "alert" in text: s.left = Inches(fx(l + wd / 2) - wd / 2)
-            elif text == "Time": s.left = Inches(2.15)
-            put(s, fy(t))
-        elif s.name.startswith("Oval"):
-            s.left = Inches(fx(l + wd / 2) - wd / 2); put(s, fy(t + ht / 2) - ht / 2)
-        else:
-            s.left, s.width = Inches(fx(l)), Inches(fx(l + wd) - fx(l)); b = fy(t + ht); put(s, fy(t), b - fy(t))
-    put(old, 23.05)
-    for name in ("Discussion", "Conclusion"): put(find(name), 23.56)
-    for name in ("Privacy by design", "ICBPS brings"): put(find(name), 24.03, 3.24)
+        if 18.7 <= inch(s.top) < 22.68 and not s.name.startswith("CustomShape") and s is not old: s._element.getparent().remove(s._element)
+    top, w = 17.52, 5.1
+    for left, name, title, colour in ((0.78, "screen_normal.png", "Normal crowd", "0D8A60"), (6.12, "screen_abnormal.png", "Abnormal movement", "C26504")):
+        bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(left), Inches(top), Inches(w), Inches(0.36)); paint(bar, colour); bar.name = title
+        f = bar.text_frame; f.margin_top = f.margin_bottom = 0; f.vertical_anchor = MSO_ANCHOR.MIDDLE
+        p = f.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; r = p.add_run(); r.text = title
+        r.font.size, r.font.bold, r.font.name, r.font.color.rgb = Pt(16), True, "Calibri", rgb(WHITE)
+        pic = slide.shapes.add_picture(str(ASSETS / name), Inches(left), Inches(top + 0.36), width=Inches(w))
+        pic.name = "Website: " + title; pic._element.nvPicPr.cNvPr.set("descr", "Risk and alerts screen: " + title); pic.line.color.rgb = rgb(colour); pic.line.width = Pt(1.5)
+        end = top + 0.36 + inch(pic.height)
+    old.text_frame.paragraphs[0].runs[-1].text = CAP2; put(old, end + 0.06, 0.48)
+    print("figure 2 ends at", round(end, 2))
+    for name in ("Discussion", "Conclusion"): put(find(name), 23.47)
+    for name in ("Privacy by design", "ICBPS brings"): put(find(name), 23.94, 3.26)
     # ---- references: smaller, so that they end on the page
     put(find("References"), 27.50)
     for start in ("[1]", "[4]"):
@@ -172,7 +174,8 @@ def main():
         for p in s.text_frame.paragraphs:
             for r in p.runs: r.font.size = Pt(14)
     prs.save(OUT)
-    (ASSETS / "icbps_logo.svg").write_text(logo_svg(), encoding="utf-8")
+    for name, ink, paper in (("icbps_logo_navy.svg", "#" + NAVY, "#FFFFFF"), ("icbps_logo_white.svg", "#FFFFFF", "#2E75B6")):
+        (ASSETS / name).write_text(logo_svg(ink, paper), encoding="utf-8")
     print("saved", OUT)
 
 

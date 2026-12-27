@@ -1,0 +1,22 @@
+Poster figure 2: how the two pictures were made (27 Dec 2026)
+
+Clip: data/crowd_multiview/city-square.mp4 = one uncut camera view (48.05 s to 92.45 s) of data/crowd_multiview/avi/Footage.avi, 1280x720, EarthCam.
+Real footage, not synthetic. No frame labels exist: 'calm' and 'running' were judged by looking at the frames.
+Model: convlstm_h32-32_s0.pt, thresholds 0.30 / 0.60, not changed. The clip was not used for training (trained on MED).
+Picture: detector frame size imgsz=1280 on a throwaway demo backend. The normal website uses 640.
+
+S = Safe, W = Warning, D = Dangerous, one letter per analysis step (0.2 s), first step at 1.6 s
+
+imgsz 640: people found per frame: mean 8.9, most 16; processing 46.38 s for a 44 s clip
+  now   SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSWDDDDDDDDDDDDDDDDDDDDDDDDDDWWSSSSSSSSDDDDDDWWWWWWWWDDDDDDDDDDDDDDDDDDDWWWWDDDDDDDDDDDDDDDDDDDDDDDDDDDSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSWWWWWSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+  ahead SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSDDDDDDDDDDDDDDDDDDDDDDDDDDDDDSSSSSSSWDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDWSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSDDDDDSSSSSSSSSSSSSSSWWDDDDDDWSSSSSSSSSSS
+  first alert at 8.208 s
+
+imgsz 1280: people found per frame: mean 18.1, most 38; processing 79.79 s for a 44 s clip
+  now   SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSWDDDDDDDDWWWWWWWDDDDDDDDDWSSSSSSSSSWWWWWSSSSWWWWWDDDDDDDDDSSSSSSSSSSSSSSWWDDDDDDDDDWWWDDDDDDDDDDDDWSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+  ahead SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSWDDDDDDDDDDDDDDDDDDDDDDDDDDWSSSSSSSSDDDDDDDDDDDDDDDDDDDDDDDSSSSSSSSSSSSSWDDDDDDDDDDDDDDDDDDDDDDDDDDDWSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSDDDDDDSSSSSSSSSSSS
+  first alert at 8.609 s
+
+What this shows: calm part Safe, Warning/Dangerous after people start to run (running is visible at about 7.6 s).
+What it does NOT show: a warning before the running started, and it is one clip, not an accuracy measurement.
+The level also falls back to Safe for some seconds while people are still running (for example around 15 s).
