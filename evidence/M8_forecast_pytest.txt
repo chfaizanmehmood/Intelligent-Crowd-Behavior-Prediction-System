@@ -1,0 +1,9 @@
+............                                                             [100%]
+============================== warnings summary ===============================
+tests/test_forecast.py::test_model_can_learn_a_small_example
+  D:\ICBPS\backend-m8-convlstm\tests\test_forecast.py:86: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+    assert float(loss) < first / 3
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 1 warning in 28.71s
