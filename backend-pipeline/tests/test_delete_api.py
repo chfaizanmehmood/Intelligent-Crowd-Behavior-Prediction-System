@@ -11,9 +11,16 @@ from icbps_pipeline import live_api
 
 from tests.test_accounts_api import api, auth, factory  # noqa: F401
 from tests.test_pipeline_api import client, detector, settings, video_id  # noqa: F401
+from tests.test_risk_api import model_file  # noqa: F401
 
 TABLES = (dbm.Video, dbm.CrowdMetric, dbm.Prediction, dbm.Alert, dbm.AlertResponse, dbm.BehaviourEvent)
 OTHER = "f" * 32
+
+
+@pytest.fixture(autouse=True)
+def small_model(model_file, monkeypatch):
+    """The trained model is not in Git, so these tests use a tiny random one (its output is not looked at)."""
+    monkeypatch.setattr(live_api, "DEFAULT_MODEL", model_file)
 
 
 def admin(api):
