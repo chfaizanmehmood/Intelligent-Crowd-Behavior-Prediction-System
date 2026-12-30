@@ -1,0 +1,36 @@
+People-counting accuracy of M3 on the Mall dataset (real pictures, 640x480, one human-marked point per person). 2026-12-31
+Dataset: Chen, Loy, Gong and Xiang, BMVC 2012. One camera in one shopping mall: other places can give other errors. Nothing was trained or tuned on it.
+Command: python backend-m3-yolo/scripts/mall_counting.py run --mall data/real/mall/mall_dataset --imgsz <size> --every 10|20
+
+=== Size used by the website (640), 200 pictures
+YOLOv8n, imgsz 640, confidence 0.25: every 10th picture, 200 pictures, 6269 marked people
+  mean people per picture: marked 31.3, found 17.6 (56%)
+  mean absolute error 13.78 people, RMSE 14.37, bias -13.78, correlation 0.82
+  marked people with a box 54% (recall); boxes on a marked person 97% (precision)
+  least crowded third: marked 24.0, found 13.4, mean absolute error 10.64
+  middle crowded third: marked 31.2, found 17.7, mean absolute error 13.48
+  most crowded third: marked 39.0, found 21.7, mean absolute error 17.27
+  time per picture (median): 105 ms
+
+=== Size comparison on the same 100 pictures (runs shared the processor: do not compare the times)
+YOLOv8n, imgsz 640, confidence 0.25: every 20th picture, 100 pictures, 3155 marked people
+  mean people per picture: marked 31.6, found 17.8 (56%)
+  mean absolute error 13.76 people, RMSE 14.32, bias -13.76, correlation 0.84
+  marked people with a box 54% (recall); boxes on a marked person 96% (precision)
+  least crowded third: marked 24.5, found 14.1, mean absolute error 10.38
+  middle crowded third: marked 31.5, found 17.9, mean absolute error 13.61
+  most crowded third: marked 38.9, found 21.5, mean absolute error 17.39
+YOLOv8n, imgsz 960, confidence 0.25: every 20th picture, 100 pictures, 3155 marked people
+  mean people per picture: marked 31.6, found 20.6 (65%)
+  mean absolute error 10.90 people, RMSE 11.49, bias -10.90, correlation 0.85
+  marked people with a box 61% (recall); boxes on a marked person 93% (precision)
+  least crowded third: marked 24.5, found 16.2, mean absolute error 8.26
+  middle crowded third: marked 31.5, found 20.7, mean absolute error 10.79
+  most crowded third: marked 38.9, found 25.2, mean absolute error 13.73
+YOLOv8n, imgsz 1280, confidence 0.25: every 20th picture, 100 pictures, 3155 marked people
+  mean people per picture: marked 31.6, found 21.6 (68%)
+  mean absolute error 9.96 people, RMSE 10.47, bias -9.96, correlation 0.89
+  marked people with a box 63% (recall); boxes on a marked person 92% (precision)
+  least crowded third: marked 24.5, found 16.9, mean absolute error 7.59
+  middle crowded third: marked 31.5, found 21.3, mean absolute error 10.21
+  most crowded third: marked 38.9, found 26.7, mean absolute error 12.15
