@@ -1,0 +1,47 @@
+Crowding forecast on REAL people, 2026-12-31. Commands: forecast_real.py prepare; train --fold 0..3 --minutes 4 (with and without --scratch); report
+Dataset: Yi, Li, Wang, CVPR 2015 (Grand Central Station walking paths). One seed per model.
+
+REAL people, HUMAN-MARKED positions (not YOLO), one camera, Grand Central Station.
+4072 seconds, 120 people on average, busiest area 28.4 on average; 'busy' = 38.5 or more people in it (busiest 10 %, own definition, not a danger)
+
+A. Error in the busiest area (people), by seconds ahead; last column: error of the whole map (people per cell)
+ConvLSTM simulated only    17.54  14.92  13.48  11.91  11.14  10.77    0.8680
+ConvLSTM sim. + real        3.14   4.09   4.88   5.50   6.01   6.41    0.3963
+ConvLSTM real only          3.43   4.58   5.24   5.80   6.29   6.66    0.4032
+no change                   3.18   3.98   4.58   5.14   5.63   6.13    0.4396
+straight line               4.47   6.18   8.15  10.39  12.94  15.69    0.7445
+fade to usual               4.29   4.88   5.27   5.66   5.96   6.17    0.4117
+
+B. Warning before the busiest area holds 39 people (busiest 10 % of the time). The alarm level of each part is chosen on the OTHER parts (alarm wrongly on in at most 10 % of the quiet time).
+method                    starts  >=5 s  >=10 s  >=20 s  typical  wrongly on
+ConvLSTM simulated only        9    33%     33%     11%      2 s          9%
+ConvLSTM sim. + real           9    33%     22%     22%      1 s          9%
+ConvLSTM real only             9     0%      0%      0%      0 s          3%
+no change                      9    44%     22%     22%      3 s         12%
+straight line                  9     0%      0%      0%      0 s          3%
+fade to usual                  9    33%     22%     22%      2 s          9%
+
+B. Warning before the busiest area holds 34 people (busiest 20 % of the time). The alarm level of each part is chosen on the OTHER parts (alarm wrongly on in at most 10 % of the quiet time).
+method                    starts  >=5 s  >=10 s  >=20 s  typical  wrongly on
+ConvLSTM simulated only       15    53%     27%     13%      5 s         10%
+ConvLSTM sim. + real          15    13%      7%      7%      0 s          9%
+ConvLSTM real only            15    13%      7%      7%      0 s         12%
+no change                     15    40%     13%     13%      2 s          8%
+straight line                 15     7%      7%      0%      0 s          7%
+fade to usual                 15    40%     20%     13%      3 s          7%
+
+scratch_0: 288 steps, best at step 200, stop-part squared error 0.2473 (no change 0.3237)
+tuned_0: 287 steps, best at step 200, stop-part squared error 0.2518 (no change 0.3237)
+scratch_1: 328 steps, best at step 200, stop-part squared error 0.4267 (no change 0.5919)
+tuned_1: 331 steps, best at step 100, stop-part squared error 0.4414 (no change 0.5919)
+scratch_2: 329 steps, best at step 150, stop-part squared error 0.4088 (no change 0.5404)
+tuned_2: 331 steps, best at step 150, stop-part squared error 0.4174 (no change 0.5404)
+scratch_3: 315 steps, best at step 150, stop-part squared error 0.2544 (no change 0.3416)
+tuned_3: 318 steps, best at step 250, stop-part squared error 0.2635 (no change 0.3416)
+
+Reading
+- Whole map: the ConvLSTM trained on real people has about 10 % less error than "no change" (0.396 against 0.440) and 4 % less than "fade to usual".
+- Busiest area: it is not better than "no change" (from 20 s on it is worse).
+- Early warning: NO method gives a useful warning. Only 9 and 15 starts, so the percentages are rough; differences between methods are not proven.
+- A first version of the score counted alarms instead of wrong alarm seconds and gave the simulated-only model "100 % warned", because its alarm
+  hardly ever stopped. That score was wrong, was corrected before the final report, and a test now covers it.

@@ -1,0 +1,19 @@
+Each fault was put in a temporary copy; the tests must fail. First line: unchanged copy, must pass.
+no fault -> 11 passed in 4.72s
+training may see the test part -> FAILED tests/test_forecast_real.py::test_no_test_second_is_seen_in_training[0]
+training may see the test part -> FAILED tests/test_forecast_real.py::test_no_test_second_is_seen_in_training[1]
+training may see the test part -> FAILED tests/test_forecast_real.py::test_no_test_second_is_seen_in_training[2]
+training may see the test part -> FAILED tests/test_forecast_real.py::test_no_test_second_is_seen_in_training[3]
+training may see the test part -> 4 failed, 7 passed in 3.90s
+windows run past their part -> FAILED tests/test_forecast_real.py::test_no_test_second_is_seen_in_training[0]
+windows run past their part -> FAILED tests/test_forecast_real.py::test_no_test_second_is_seen_in_training[1]
+windows run past their part -> FAILED tests/test_forecast_real.py::test_no_test_second_is_seen_in_training[2]
+windows run past their part -> FAILED tests/test_forecast_real.py::test_no_test_second_is_seen_in_training[3]
+windows run past their part -> 4 failed, 7 passed in 3.87s
+movement looks into the future -> FAILED tests/test_forecast_real.py::test_one_walking_person_stays_one_person_and_moves_right
+movement looks into the future -> 1 failed, 10 passed in 4.18s
+always-on alarm not punished -> FAILED tests/test_forecast_real.py::test_warning_time_and_false_alarm - asser...
+always-on alarm not punished -> FAILED tests/test_forecast_real.py::test_an_alarm_that_never_stops_is_wrong_all_the_quiet_time
+always-on alarm not punished -> 2 failed, 9 passed in 3.86s
+alarm that stopped still counts -> FAILED tests/test_forecast_real.py::test_an_alarm_that_stopped_before_the_start_does_not_count
+alarm that stopped still counts -> 1 failed, 10 passed in 3.89s
