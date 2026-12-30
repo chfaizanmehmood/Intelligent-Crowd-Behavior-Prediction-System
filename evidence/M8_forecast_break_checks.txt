@@ -13,3 +13,6 @@ FAILED tests/test_forecast.py::test_windows_never_reach_outside_the_run - ass...
 FAULT f4_detector_never_misses
 FAILED tests/test_forecast.py::test_noisy_render_misses_people_but_never_the_truth
 1 failed, 9 passed, 2 deselected in 5.82s
+FAULT f5: alarms after the danger count as warnings
+FAILED tests/test_forecast_lead_time.py::test_alarm_after_the_danger_does_not_count
+1 failed, 4 passed in 4.43s
