@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-m10-alerts
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_alerts.py::test_current_alert_when_level_rises_and_cleared_when_back_to_safe PASSED [ 12%]
+tests/test_alerts.py::test_no_alert_when_everything_is_safe PASSED       [ 25%]
+tests/test_alerts.py::test_predicted_alert_comes_before_the_current_one PASSED [ 37%]
+tests/test_alerts.py::test_cooldown_blocks_repeat_but_escalation_passes PASSED [ 62%]
+tests/test_alerts.py::test_alert_after_cooldown_has_passed PASSED        [ 75%]
+tests/test_alerts.py::test_bad_inputs PASSED                             [ 87%]
+tests/test_alerts.py::test_a_held_level_gives_only_one_current_alert PASSED [100%]
+
+============================== 8 passed in 0.52s ==============================
