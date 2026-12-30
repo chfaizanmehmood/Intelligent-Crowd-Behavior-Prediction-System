@@ -1,0 +1,19 @@
+Each fault was put in a temporary copy; the tests must fail. First line: unchanged copy, must pass.
+no fault -> 12 passed, 1 warning in 22.03s
+a Warning alert can be sent -> FAILED tests/test_phone_api.py::test_an_operator_sends_a_dangerous_alert_once
+a Warning alert can be sent -> FAILED tests/test_phone_api.py::test_only_a_real_dangerous_alert_can_be_sent[5.0-current]
+a Warning alert can be sent -> 5 failed, 7 passed, 1 warning in 21.79s
+'expected soon' alerts can be sent -> FAILED tests/test_phone_api.py::test_only_a_real_dangerous_alert_can_be_sent[9.0-predicted]
+'expected soon' alerts can be sent -> 1 failed, 11 passed, 1 warning in 22.07s
+the same alert can be sent twice -> FAILED tests/test_phone_api.py::test_an_operator_sends_a_dangerous_alert_once
+the same alert can be sent twice -> 1 failed, 11 passed, 1 warning in 23.14s
+no internet is reported as sent -> FAILED tests/test_phone_api.py::test_without_internet_the_operator_is_told_and_can_try_again
+no internet is reported as sent -> 1 failed, 11 passed, 1 warning in 23.13s
+operators see the channel name -> FAILED tests/test_phone_api.py::test_operators_and_the_settings_page_never_see_the_channel_name
+operators see the channel name -> 1 failed, 11 passed, 1 warning in 22.80s
+operators can turn it on -> FAILED tests/test_phone_api.py::test_off_by_default_and_only_administrators_change_it
+operators can turn it on -> 1 failed, 11 passed, 1 warning in 23.67s
+channel name leaks in settings -> FAILED tests/test_phone_api.py::test_operators_and_the_settings_page_never_see_the_channel_name
+channel name leaks in settings -> 1 failed, 11 passed, 1 warning in 23.43s
+deleting a video leaves its phone messages -> FAILED tests/test_delete_api.py::test_deleting_removes_the_files_and_every_row_of_that_video_only
+deleting a video leaves its phone messages -> 1 failed, 11 passed, 1 warning in 23.29s

@@ -45,10 +45,11 @@ def original_filename(video_path: Path) -> str:
 
 
 def create_live_router(settings: Settings, detector=None, model_path: Path | None = None,
-                       config_provider=None, window: int = WINDOW, session_factory=None) -> APIRouter:
+                       config_provider=None, window: int = WINDOW, session_factory=None,
+                       jobs: dict[str, LiveAnalysis] | None = None) -> APIRouter:
     router = APIRouter(prefix="/api", tags=["Live analysis"])
     path = Path(model_path) if model_path else DEFAULT_MODEL
-    jobs: dict[str, LiveAnalysis] = {}
+    jobs = {} if jobs is None else jobs                       # shared with the phone alerts
     guard = threading.Lock()
     cache: dict = {}
 

@@ -127,7 +127,7 @@ def create_app(settings: Settings | None = None, detector=None, accounts=None) -
 
     # Pipeline: POST /api/analyze-video/{video_id}, GET /api/results/{video_id}
     app.include_router(create_pipeline_router(settings, detector))
-    provider = None
+    provider, live_jobs = None, {}
     if accounts:
         from icbps_pipeline import db as dbm
         from icbps_pipeline.accounts_api import create_accounts_router, install_access_control
@@ -145,10 +145,12 @@ def create_app(settings: Settings | None = None, detector=None, accounts=None) -
         app.include_router(create_accounts_router(settings, session_factory, secret))
         from icbps_pipeline.reports_api import create_reports_router
         app.include_router(create_reports_router(settings, session_factory))
+        from icbps_pipeline.phone_api import create_phone_router
+        app.include_router(create_phone_router(settings, session_factory, live_jobs))
     app.include_router(create_risk_router(settings, config_provider=provider))
     app.include_router(create_playback_router(settings))
     app.include_router(create_live_router(settings, detector, config_provider=provider,
-                                          session_factory=accounts[0] if accounts else None))
+                                          session_factory=accounts[0] if accounts else None, jobs=live_jobs))
 
     # Lets the React dev server (Vite, port 5173) call this API from the browser.
     # Added last = outermost, so refusals (401, 403) also carry the headers the browser needs to read them.

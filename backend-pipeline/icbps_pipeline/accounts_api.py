@@ -48,8 +48,8 @@ PUBLIC = {"/api/health", "/api/login", "/api/register"}
 # every /api/users call is for administrators, except reading a profile picture
 ADMIN_ONLY = [("GET", re.compile(r"^/api/activity-log")), ("PUT", re.compile(r"^/api/settings")),
               ("GET", re.compile(r"^/api/users/?$")), ("POST", re.compile(r"^/api/users")),
-              ("PUT", re.compile(r"^/api/users")), ("PATCH", re.compile(r"^/api/users")),
-              ("DELETE", re.compile(r"^/api/(users|videos|activity-log)"))]
+              ("PUT", re.compile(r"^/api/users")), ("POST", re.compile(r"^/api/phone-alerts")), ("PATCH", re.compile(r"^/api/users")),
+              ("DELETE", re.compile(r"^/api/(users|videos|activity-log|phone-alerts)"))]
 USERNAME = re.compile(r"^[A-Za-z0-9._-]{3,30}$")
 MAX_PHOTO_BYTES, PHOTO_SIDE = 5 * 1024 * 1024, 256
 # (method, path pattern, action name) recorded in the activity log when the request succeeds
@@ -59,6 +59,9 @@ LOGGED = [("POST", re.compile(r"^/api/upload-video$"), "upload-video"),
           ("POST", re.compile(r"^/api/predict-risk/([^/]+)$"), "predict-risk"),
           ("POST", re.compile(r"^/api/generate-alert/([^/]+)$"), "generate-alert"),
           ("POST", re.compile(r"^/api/alerts/([^/]+)/respond$"), "answer-alert"),
+          ("POST", re.compile(r"^/api/alerts/([^/]+)/phone$"), "phone-alert"),
+          ("POST", re.compile(r"^/api/phone-alerts"), "phone-setup"),
+          ("DELETE", re.compile(r"^/api/phone-alerts"), "phone-setup"),
           ("PUT", re.compile(r"^/api/videos/([^/]+)/details$"), "video-details"),
           ("PUT", re.compile(r"^/api/settings$"), "change-settings"),
           ("POST", re.compile(r"^/api/users$"), "create-user"),

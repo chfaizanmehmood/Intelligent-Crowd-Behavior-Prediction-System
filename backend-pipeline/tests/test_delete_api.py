@@ -13,7 +13,7 @@ from tests.test_accounts_api import api, auth, factory  # noqa: F401
 from tests.test_pipeline_api import client, detector, settings, video_id  # noqa: F401
 from tests.test_risk_api import model_file  # noqa: F401
 
-TABLES = (dbm.Video, dbm.CrowdMetric, dbm.Prediction, dbm.Alert, dbm.AlertResponse, dbm.BehaviourEvent)
+TABLES = (dbm.Video, dbm.CrowdMetric, dbm.Prediction, dbm.Alert, dbm.AlertResponse, dbm.BehaviourEvent, dbm.PhoneMessage)
 OTHER = "f" * 32
 
 
@@ -34,6 +34,7 @@ def fill(db, name):
     db.add_all([dbm.CrowdMetric(video_id=name, time_s=0, people_count=1, mean_speed=0), dbm.Prediction(video_id=name, time_s=0, score_now=0, level_now="Safe"),
                 dbm.Alert(video_id=name, time_s=0, kind="current", level="Warning", message="x"),
                 dbm.AlertResponse(video_id=name, time_s=0, kind="current", action="checked", username="op1"),
+                dbm.PhoneMessage(video_id=name, time_s=0, kind="current", username="op1"),
                 dbm.BehaviourEvent(video_id=name, indicator="stop_and_go", start_s=0, end_s=1)])
     db.commit()
 
@@ -53,7 +54,7 @@ def test_deleting_removes_the_files_and_every_row_of_that_video_only(api, factor
         dbm.log_activity(db, "op1", "analyze-video", video_id)
     r = api.delete(f"/api/videos/{video_id}", headers=admin(api))
     assert r.status_code == 200, r.text
-    assert left(factory, video_id) == [0] * 6 and left(factory, OTHER) == [1] * 6
+    assert left(factory, video_id) == [0] * 7 and left(factory, OTHER) == [1] * 7
     assert not folder(settings, video_id).exists() and list((settings.storage_dir / "videos").glob("*.deleted")) == []
     with factory() as db:
         log = [(e.username, e.action, e.detail) for e in db.scalars(select(dbm.ActivityLog)) if e.action != "login"]
@@ -67,7 +68,7 @@ def test_an_operator_can_delete_nothing(api, factory, settings, video_id):
     assert api.delete(f"/api/videos/{video_id}", headers=auth(api)).status_code == 403
     assert api.delete("/api/activity-log?older_than_days=0", headers=auth(api)).status_code == 403
     assert api.delete(f"/api/videos/{video_id}").status_code == 401
-    assert left(factory, video_id) == [1] * 6 and folder(settings, video_id).exists()
+    assert left(factory, video_id) == [1] * 7 and folder(settings, video_id).exists()
 
 
 def test_without_accounts_nobody_can_delete(client, settings, video_id):
@@ -78,7 +79,7 @@ def test_a_listed_video_whose_files_are_gone_can_be_removed(api, factory):
     with factory() as db:
         fill(db, OTHER)
     assert api.delete(f"/api/videos/{OTHER}", headers=admin(api)).status_code == 200
-    assert left(factory, OTHER) == [0] * 6
+    assert left(factory, OTHER) == [0] * 7
 
 
 @pytest.mark.parametrize("bad", ["..%2F..%2Fsecret", "zz", "e" * 32])
@@ -106,7 +107,7 @@ def test_when_the_database_fails_the_files_come_back(api, factory, settings, vid
     monkeypatch.setattr(dbm, "delete_video_rows", broken)
     with pytest.raises(SQLAlchemyError):
         api.delete(f"/api/videos/{video_id}", headers=admin(api))
-    assert folder(settings, video_id).exists() and left(factory, video_id) == [1] * 6
+    assert folder(settings, video_id).exists() and left(factory, video_id) == [1] * 7
 
 
 def test_clearing_old_activity_keeps_the_rest_and_records_who_did_it(api, factory):

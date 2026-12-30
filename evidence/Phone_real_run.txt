@@ -1,0 +1,5 @@
+Real run of the phone alert, 2026-12-31, local demo copy (SQLite, test accounts), real ntfy.sh. Read back from the channel (name hidden):
+{"id":"9CekCmwJvmNg","time":1798668045,"expires":1798711245,"event":"message","topic":"CHANNEL","title":"ICBPS test message","message":"This phone receives crowd alerts. This is only a test.","priority":3,"tags":["white_check_mark"]}
+{"id":"67c98ZzdcVXX","time":1798668229,"expires":1798711429,"event":"message","topic":"CHANNEL","title":"DANGEROUS crowd movement: camera without a name","message":"Place: camera without a name. Seen at 0:18 in the video. Please go and check, and report back to the control room.","priority":5,"tags":["rotating_light"]}
+
+Sending time from this laptop: 61 s before the IPv4-first fix; 0.93 to 0.96 s after it (3 messages). NOT tested: a real phone, and the PostgreSQL database.

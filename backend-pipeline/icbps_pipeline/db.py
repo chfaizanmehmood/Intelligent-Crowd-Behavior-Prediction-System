@@ -105,6 +105,17 @@ class AlertResponse(Base):
     at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
+class PhoneMessage(Base):
+    """One alert that a person sent to the phones of field staff."""
+    __tablename__ = "phone_messages"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    video_id: Mapped[str] = mapped_column(ForeignKey("videos.video_id"), index=True)
+    time_s: Mapped[float] = mapped_column(Float)
+    kind: Mapped[str] = mapped_column(String(10))
+    username: Mapped[str] = mapped_column(String(50))
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
 class BehaviourEvent(Base):
     """One event found by the behaviour rules (M6)."""
     __tablename__ = "behaviour_events"
@@ -181,7 +192,7 @@ def make_session_factory(url: str) -> sessionmaker:
 
 
 def get_settings(db: Session) -> dict:
-    stored = {row.key: json.loads(row.value) for row in db.scalars(select(Setting))}
+    stored = {row.key: json.loads(row.value) for row in db.scalars(select(Setting)) if row.key in DEFAULT_SETTINGS}
     return {**DEFAULT_SETTINGS, **stored}
 
 
@@ -262,7 +273,7 @@ def save_analysis(db: Session, video_id: str, filename: str, result: dict, only_
 def delete_video_rows(db: Session, video_id: str, filename: str) -> None:
     """Remove a video and everything stored about it (the caller commits). The activity log keeps its lines; they get
     the file name in place of the id, which would mean nothing once the video is gone."""
-    for table in (CrowdMetric, Prediction, Alert, AlertResponse, BehaviourEvent):
+    for table in (CrowdMetric, Prediction, Alert, AlertResponse, PhoneMessage, BehaviourEvent):
         db.execute(delete(table).where(table.video_id == video_id))
     db.execute(delete(Video).where(Video.video_id == video_id))
     db.execute(update(ActivityLog).where(ActivityLog.detail == video_id).values(detail=filename[:500]))
