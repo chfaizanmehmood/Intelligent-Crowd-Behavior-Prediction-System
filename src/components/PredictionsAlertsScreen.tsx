@@ -97,7 +97,7 @@ export const PredictionsAlertsScreen: React.FC<PredictionsAlertsScreenProps> = (
 
   // Autoplay simulation timer
   useEffect(() => {
-    let playInterval: NodeJS.Timeout | null = null;
+    let playInterval: ReturnType<typeof setInterval> | null = null;
     if (isPlaying) {
       playInterval = setInterval(() => {
         setForecastOffset((prev) => {

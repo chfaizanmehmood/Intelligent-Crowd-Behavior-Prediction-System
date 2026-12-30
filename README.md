@@ -24,16 +24,21 @@ npm run build
 
 ## Login
 
-Use any username + any password to log in (demo/prototype — no backend auth).
+The dashboard needs the backend (see the `main` branch) running on http://127.0.0.1:8000. Sign in with an account from
+the database, or sign up and wait for an administrator to approve you.
 
-## Features
+## Screens
 
-- **Dashboard** — Real-time crowd density metrics & chart
-- **Media Ingestion** — Upload or select preset surveillance video
-- **Telemetry Analysis** — Canvas-based animated crowd simulation with HUD overlays
-- **Behavior Forecasts** — Interactive Markov flow simulator with sliders
-- **Operation Logs** — Searchable/filterable audit log with pagination
-- **System Settings** — Alert thresholds, model parameters, display preferences
+- **Dashboard**: overview of the analysed videos and latest alerts
+- **Video upload**: upload a recorded crowd video
+- **Analysis result**: people count, density and movement, step by step
+- **Risk and alerts**: Safe / Warning / Dangerous levels and answering an alert
+- **Reports**: patterns over several days
+- **Activity log, Users, System settings**: for administrators
+- **My profile**: name, picture and password
+
+Recorded videos only: there is no live camera feed. The first prototype screens (mock data) are still in
+`src/components` and are not used.
 
 ## Academic Project
 
