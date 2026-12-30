@@ -1,0 +1,31 @@
+Early warning of CROWDING, 10 s ahead: feasibility check (27 Dec 2026)
+Real people, measured positions (not our detector), 14 Juelich runs. Simple logistic test, not ConvLSTM. Thresholds are our own operational values.
+Result: in these runs the crowd is already dense 0 to 11 s after the start, so NO run leaves room for a 10 s warning.
+The AUC values cannot be read as a 10 s lead time. Our YOLOv8n found only 0 to 3 people in these overhead videos, so the videos themselves are unusable for the pipeline.
+
+a\030 - 64.8 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 4.5 10.3 9.2 8.8 8.7 6.8 6.0 3.0 0.0
+a\040 - 66.4 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 4.7 8.6 7.6 8.1 6.6 6.2 5.2 2.7 0.0
+a\050 - 37.8 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 2.9 7.9 7.7 6.9 7.1 5.5 3.7 3.1 0.0
+a\060 - 40.6 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 3.4 3.8 4.1 3.9 3.7 4.2 2.5 2.3 0.0
+a\110 - 53.2 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 4.2 5.5 6.4 6.8 6.0 5.9 4.2 2.1 0.0
+a\120 - 65.0 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 5.5 5.8 3.5 3.3 3.7 2.6 2.4 1.2 0.0
+a\150 - 57.6 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 3.7 8.4 7.5 6.3 6.5 6.1 3.2 2.7 0.0
+a\160 - 55.8 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 3.7 5.0 4.9 5.1 4.3 3.3 1.9 2.0 0.0
+a\230 - 32.2 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 4.4 6.2 7.6 7.0 7.0 6.2 4.5 2.3 0.0
+a\240 - 38.4 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 5.0 4.6 4.8 5.6 4.5 4.0 3.2 2.4 0.0
+a\250 - 33.2 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 3.5 8.2 7.6 6.8 4.6 3.8 2.6 1.8 0.0
+a\260 - 39.0 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 4.3 5.0 4.8 4.3 4.5 3.0 1.8 2.9 0.0
+a\270 - 59.2 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 4.6 7.3 7.4 6.7 6.0 5.1 4.5 2.3 0.0
+a\280 - 67.6 s  crowding (mean of 10 most crowded, people/m2) every ~1/8: 4.3 5.1 5.0 4.5 5.0 4.2 3.6 1.9 0.0
+
+danger = 5/m2: onsets at s [1.6, 1.4, 2.6, None, 6.0, 0.0, 2.8, 8.6, 2.0, 1.4, 2.0, None, 2.4, 10.6]; 0 runs leave room for 10 s warning; calm windows 1113, danger within 10 s in 14%; AUC 0.91
+  alarm at 0.5: precision 0.67, recall 0.61; first alarm before onset, s: []
+  alarm at 0.7: precision 0.64, recall 0.26; first alarm before onset, s: []
+
+danger = 6/m2: onsets at s [2.0, 3.0, 3.2, None, 10.6, None, 3.2, None, 4.6, None, 2.4, None, 2.8, None]; 0 runs leave room for 10 s warning; calm windows 1527, danger within 10 s in 7%; AUC 0.94
+  alarm at 0.5: precision 0.49, recall 0.31; first alarm before onset, s: []
+  alarm at 0.7: precision 0.77, recall 0.16; first alarm before onset, s: []
+
+danger = 7/m2: onsets at s [2.2, 3.8, 4.0, None, None, None, 3.6, None, 5.0, None, 3.0, None, 3.6, None]; 0 runs leave room for 10 s warning; calm windows 1921, danger within 10 s in 7%; AUC 0.98
+  alarm at 0.5: precision 0.83, recall 0.63; first alarm before onset, s: []
+  alarm at 0.7: precision 0.86, recall 0.47; first alarm before onset, s: []

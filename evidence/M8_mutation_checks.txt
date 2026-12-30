@@ -1,0 +1,32 @@
+M8 mutation checks: break the code on purpose, confirm tests fail, restore, confirm they pass.
+
+=== MUTATION (a) future target looks at the CURRENT step instead of h steps ahead ===
+file: m8_convlstm/data.py
+pytest exit code: 1 (tests FAILED, as required)
+FAILED tests/test_labels_data.py::test_window_targets_look_exactly_h_steps_ahead
+FAILED tests/test_labels_data.py::test_future_target_never_uses_the_current_or_earlier_step
+2 failed, 25 passed in 15.64s
+--- restored (identical to original: True) ---
+pytest exit code: 0
+27 passed in 18.38s
+
+=== MUTATION (b) panic_only scheme maps panic to Safe ===
+file: m8_convlstm/labels.py
+pytest exit code: 1 (tests FAILED, as required)
+FAILED tests/test_labels_data.py::test_panic_only_scheme_keeps_only_panic_as_dangerous_and_ignores_fights
+1 failed, 26 passed in 19.47s
+--- restored (identical to original: True) ---
+pytest exit code: 0
+27 passed in 20.17s
+
+=== MUTATION (c) onset needs no quiet stretch before it ===
+file: m8_convlstm/metrics.py
+pytest exit code: 1 (tests FAILED, as required)
+FAILED tests/test_metrics_model.py::test_onsets_need_a_quiet_stretch_first - ...
+FAILED tests/test_metrics_model.py::test_early_warning_lead_time_and_miss - a...
+FAILED tests/test_metrics_model.py::test_detection_delay_after_onset_is_measured_even_when_not_warned_early
+3 failed, 24 passed in 18.10s
+--- restored (identical to original: True) ---
+pytest exit code: 0
+27 passed in 18.71s
+

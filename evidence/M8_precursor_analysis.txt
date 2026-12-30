@@ -1,0 +1,20 @@
+Warning signs before onset: last 5 s versus the 5 s that ended 5 s earlier (ratio > 1 = rising).
+If events are no more often above the calm 90th percentile than chance, there is no usable signal 5 s ahead.
+
+MED (acted, panic onsets)
+  flow speed (mean)                  events  11: median ratio  1.04 (calm moments  1.02); events above the calm 90th percentile: 1/11 (chance would be about 1.1)
+  flow speed (peak cell)             events  11: median ratio  0.99 (calm moments  0.99); events above the calm 90th percentile: 1/11 (chance would be about 1.1)
+  people density (total)             events  11: median ratio  0.98 (calm moments  1.00); events above the calm 90th percentile: 0/11 (chance would be about 1.1)
+  density concentration (max cell)   events  11: median ratio  1.01 (calm moments  0.99); events above the calm 90th percentile: 1/11 (chance would be about 1.1)
+
+PSCS-I (simulated, abnormal onsets)
+  flow speed (mean)                  events  24: median ratio  1.36 (calm moments  1.01); events above the calm 90th percentile: 10/24 (chance would be about 2.4)
+  flow speed (peak cell)             events  24: median ratio  1.26 (calm moments  0.99); events above the calm 90th percentile: 6/24 (chance would be about 2.4)
+  people density (total)             events  24: median ratio  0.90 (calm moments  1.00); events above the calm 90th percentile: 4/24 (chance would be about 2.4)
+  density concentration (max cell)   events  24: median ratio  0.96 (calm moments  1.00); events above the calm 90th percentile: 3/24 (chance would be about 2.4)
+
+UMN (real, 11 events)
+  flow speed (mean)                  events  11: median ratio  1.55 (calm moments  1.02); events above the calm 90th percentile: 3/11 (chance would be about 1.1)
+  flow speed (peak cell)             events  11: median ratio  1.43 (calm moments  0.97); events above the calm 90th percentile: 7/11 (chance would be about 1.1)
+  people density (total)             events  11: median ratio  0.94 (calm moments  1.01); events above the calm 90th percentile: 0/11 (chance would be about 1.1)
+  density concentration (max cell)   events  11: median ratio  0.96 (calm moments  0.98); events above the calm 90th percentile: 0/11 (chance would be about 1.1)

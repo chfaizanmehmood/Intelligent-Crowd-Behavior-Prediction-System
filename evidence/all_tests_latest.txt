@@ -1,4 +1,4 @@
-﻿ICBPS full test run, 2026-12-01 19:15:10 (machine clock)
+﻿ICBPS full test run, 2026-12-25 15:26:46 (machine clock)
 
 ===== M1/M2 (icbps-backend-m1-m2) =====
 ============================= test session starts =============================
@@ -41,7 +41,7 @@ tests/test_video_validation.py::test_missing_file_is_unreadable PASSED   [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 25 passed, 1 warning in 2.23s ========================
+======================== 25 passed, 1 warning in 2.41s ========================
 exit code: 0
 
 ===== M3 (backend-m3-yolo) =====
@@ -80,7 +80,7 @@ tests/test_yolo_pipeline.py::test_unreadable_video_raises_and_writes_no_report P
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 20 passed, 1 warning in 1.90s ========================
+======================== 20 passed, 1 warning in 1.73s ========================
 exit code: 0
 
 ===== M4 (backend-m4-density) =====
@@ -183,7 +183,7 @@ tests/test_report_validation.py::test_missing_and_corrupt_report_files PASSED [1
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 84 passed, 1 warning in 2.64s ========================
+======================== 84 passed, 1 warning in 2.31s ========================
 exit code: 0
 
 ===== M5 (backend-m5-flow) =====
@@ -276,7 +276,7 @@ tests/test_real_video.py::test_real_video_has_68_flow_steps PASSED       [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 74 passed, 1 warning in 9.55s ========================
+======================== 74 passed, 1 warning in 9.45s ========================
 exit code: 0
 
 ===== M6 (backend-m6-abnormal) =====
@@ -368,7 +368,7 @@ tests/test_rules.py::test_impossible_config_is_refused[bad3] PASSED      [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 73 passed, 1 warning in 12.15s ========================
+======================= 73 passed, 1 warning in 10.12s ========================
 exit code: 0
 
 ===== M7 (backend-m7-features) =====
@@ -430,7 +430,47 @@ tests/test_real_video.py::test_real_stack_and_manifest_are_consistent PASSED [10
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 43 passed, 1 warning in 5.53s ========================
+======================== 43 passed, 1 warning in 5.25s ========================
+exit code: 0
+
+===== M8 (backend-m8-convlstm) =====
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-m8-convlstm
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 27 items
+
+tests/test_labels_data.py::test_parse_follows_matlab_rules_overwrite_end_and_comments PASSED [  3%]
+tests/test_labels_data.py::test_range_outside_the_video_is_an_error PASSED [  7%]
+tests/test_labels_data.py::test_behaviour_to_level_mapping PASSED        [ 11%]
+tests/test_labels_data.py::test_panic_only_scheme_keeps_only_panic_as_dangerous_and_ignores_fights PASSED [ 14%]
+tests/test_labels_data.py::test_step_levels_uses_the_steps_source_frame_and_clips_at_the_end PASSED [ 18%]
+tests/test_labels_data.py::test_window_targets_look_exactly_h_steps_ahead PASSED [ 22%]
+tests/test_labels_data.py::test_future_target_never_uses_the_current_or_earlier_step PASSED [ 25%]
+tests/test_labels_data.py::test_ignored_steps_stay_ignored_in_targets PASSED [ 29%]
+tests/test_labels_data.py::test_short_video_gives_no_windows PASSED      [ 33%]
+tests/test_labels_data.py::test_folds_are_disjoint_cover_every_video_and_mix_the_kinds PASSED [ 37%]
+tests/test_labels_data.py::test_real_label_file_has_31_videos_and_every_frame_labelled_in_range PASSED [ 40%]
+tests/test_labels_data.py::test_runs_from_flags_keep_only_long_runs PASSED [ 44%]
+tests/test_labels_data.py::test_overlay_detection_on_a_synthetic_video PASSED [ 48%]
+tests/test_labels_data.py::test_red_text_needs_enough_red_pixels PASSED  [ 51%]
+tests/test_metrics_model.py::test_confusion_and_scores_by_hand PASSED    [ 55%]
+tests/test_metrics_model.py::test_scores_skip_classes_without_examples PASSED [ 59%]
+tests/test_metrics_model.py::test_onsets_need_a_quiet_stretch_first PASSED [ 62%]
+tests/test_metrics_model.py::test_early_warning_lead_time_and_miss PASSED [ 66%]
+tests/test_metrics_model.py::test_detection_delay_after_onset_is_measured_even_when_not_warned_early PASSED [ 70%]
+tests/test_metrics_model.py::test_false_alarm_episodes_count_runs_with_no_event_nearby PASSED [ 74%]
+tests/test_metrics_model.py::test_alarm_shortly_before_a_real_event_is_not_false PASSED [ 77%]
+tests/test_metrics_model.py::test_convlstm_output_shape_and_parameter_count_is_small PASSED [ 81%]
+tests/test_metrics_model.py::test_baseline_shapes PASSED                 [ 85%]
+tests/test_metrics_model.py::test_loss_ignores_minus_one_targets_and_weights_rare_classes PASSED [ 88%]
+tests/test_metrics_model.py::test_convlstm_can_learn_a_simple_synthetic_rule PASSED [ 92%]
+tests/test_metrics_model.py::test_save_load_roundtrip_gives_identical_predictions PASSED [ 96%]
+tests/test_metrics_model.py::test_short_video_gives_no_windows_for_prediction PASSED [100%]
+
+============================= 27 passed in 16.25s =============================
 exit code: 0
 
 ===== Pipeline (backend-pipeline) =====
@@ -472,7 +512,7 @@ tests/test_pipeline_api.py::test_damaged_report_names_the_stage_and_is_not_overw
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 23 passed, 1 warning in 6.71s ========================
+======================== 23 passed, 1 warning in 6.02s ========================
 exit code: 0
 
 ===== TOTALS =====
@@ -485,5 +525,6 @@ M4           84      0      0       0 OK
 M5           74      0      0       0 OK    
 M6           73      0      0       0 OK    
 M7           43      0      0       0 OK    
+M8           27      0      0       0 OK    
 Pipeline     23      0      0       0 OK    
-TOTAL       342      0      0       0 OK
+TOTAL       369      0      0       0 OK

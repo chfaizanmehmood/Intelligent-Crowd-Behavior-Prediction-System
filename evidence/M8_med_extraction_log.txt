@@ -1,0 +1,35 @@
+﻿part 0/2: videos [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]
+video 1 (0c4f9f5f0ccd4484b3d1a63af2c68e13): m3=done, m4=done, m5=done, m6=done, m7=done; 93 s
+video 3 (7c8348a3553247738ad3a686544e1887): m3=done, m4=done, m5=done, m6=done, m7=done; 54 s
+video 5 (80fcf1fd75044190a9ca54ab76eda254): m3=done, m4=done, m5=done, m6=done, m7=done; 72 s
+video 7 (fed4fb6b5ed049cbbf8c64bfa75898e8): m3=done, m4=done, m5=done, m6=done, m7=done; 76 s
+video 9 (787c9fcf40a3406a8002c61322c68cd3): m3=done, m4=done, m5=done, m6=done, m7=done; 66 s
+video 11 (0894dd9c57a447e7b075d1f75b296843): m3=done, m4=done, m5=done, m6=done, m7=done; 163 s
+video 13 (85d26b54c14d4ac1bc2226d7e8507d3c): m3=done, m4=done, m5=done, m6=done, m7=done; 33 s
+video 15 (5ae7394c7b0c4e16af5fb2f3d20ac5de): m3=done, m4=done, m5=done, m6=done, m7=done; 71 s
+video 17 (918ca23daae44209b1728328978f35c3): m3=done, m4=done, m5=done, m6=done, m7=done; 86 s
+video 19 (606333d407104b359985d536ecdc55dc): m3=done, m4=done, m5=done, m6=done, m7=done; 82 s
+video 21 (94e74abd1781428ba3bc34b57f76b259): m3=done, m4=done, m5=done, m6=done, m7=done; 68 s
+video 23 (a3949476a6cd404aa5f2850b330b5f0e): m3=done, m4=done, m5=done, m6=done, m7=done; 60 s
+video 25 (30ba998dc4d64d2f972d5ed64f7bc5ef): m3=done, m4=done, m5=done, m6=done, m7=done; 48 s
+video 27 (7da4a4599bd84d6ca9c659cdf4eed35a): m3=done, m4=done, m5=done, m6=done, m7=done; 75 s
+video 29 (89051bbfed4f45aeb93e27b8fcae9e4b): m3=done, m4=done, m5=done, m6=done, m7=done; 57 s
+video 31 (bc0203e3bdb34cdda5095fbb348c1479): m3=done, m4=done, m5=done, m6=done, m7=done; 43 s
+part finished
+part 1/2: videos [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]
+video 2 (f868520378fa4a0199e5d545e2cfea6e): m3=done, m4=done, m5=done, m6=done, m7=done; 73 s
+video 4 (1aa276e826414b21a5d690fc5a978a49): m3=done, m4=done, m5=done, m6=done, m7=done; 52 s
+video 6 (ab016411facd4e439989544df2b6cd64): m3=done, m4=done, m5=done, m6=done, m7=done; 66 s
+video 8 (b1f8787eff454d1eaf35a1421b786130): m3=done, m4=done, m5=done, m6=done, m7=done; 61 s
+video 10 (c7d10dddd15c4b6c90c5fcea4c85f189): m3=done, m4=done, m5=done, m6=done, m7=done; 167 s
+video 12 (6e16343a4a084743bb2a01361a8822e9): m3=done, m4=done, m5=done, m6=done, m7=done; 65 s
+video 14 (eefff25ba0bb4d41b2e328bf438018ed): m3=done, m4=done, m5=done, m6=done, m7=done; 68 s
+video 16 (5631242c635f4a62bae38e1576491c9f): m3=done, m4=done, m5=done, m6=done, m7=done; 90 s
+video 18 (07f85ccb29054c3896c46e9c420cf2ad): m3=done, m4=done, m5=done, m6=done, m7=done; 48 s
+video 20 (fef2e784394f4760b53d201b9070d8e7): m3=done, m4=done, m5=done, m6=done, m7=done; 94 s
+video 22 (34acdd6d6a014173ac300d2377878e5f): m3=done, m4=done, m5=done, m6=done, m7=done; 73 s
+video 24 (eb9bc4e01b9f434e910c708fc1be0697): m3=done, m4=done, m5=done, m6=done, m7=done; 52 s
+video 26 (841a62a1621346eebfd67ddfcaa36524): m3=done, m4=done, m5=done, m6=done, m7=done; 64 s
+video 28 (041ec67eb38b403b98c43943c1f13c46): m3=done, m4=done, m5=done, m6=done, m7=done; 45 s
+video 30 (ed913e9fce854eb0bac555eac2c73818): m3=done, m4=done, m5=done, m6=done, m7=done; 123 s
+part finished

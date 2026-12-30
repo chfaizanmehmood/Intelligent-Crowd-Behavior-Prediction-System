@@ -1,0 +1,7 @@
+M9 break checks (each change is made on purpose, tests must FAIL, then the file is restored)
+1 threshold >= changed to >: 1 failed, 7 passed in 0.48s
+2 rise goes to the highest recent level instead of the lowest: 1 failed, 7 passed in 0.48s
+3 Warning ignored in score: 1 failed, 7 passed in 0.47s
+4 fall goes to the lowest recent level instead of the highest: 1 failed, 7 passed in 0.49s
+restored: 8 passed in 0.25s
+identical

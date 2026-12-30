@@ -1,0 +1,46 @@
+PSCS-I experiment (SIMULATED data), hidden (32, 32), seed 0
+videos: train 12, validation 6, test 6; labels Normal=Safe, Abnormal=Dangerous (no Warning)
+
+Validation: 6 videos, 8952 windows
+  majority               now: macroF1 0.49 (Dangerous recall 0.00 precision nan) | +1 s: macroF1 0.49 (Dangerous recall 0.00 precision nan) | +3 s: macroF1 0.49 (Dangerous recall 0.00 precision nan) | +5 s: macroF1 0.49 (Dangerous recall 0.00 precision nan)
+  persistence_reference  now: macroF1 1.00 (Dangerous recall 1.00 precision 1.00) | +1 s: macroF1 0.97 (Dangerous recall 0.94 precision 0.94) | +3 s: macroF1 0.91 (Dangerous recall 0.82 precision 0.82) | +5 s: macroF1 0.84 (Dangerous recall 0.70 precision 0.70)
+  baseline_pscs          now: macroF1 0.55 (Dangerous recall 0.44 precision 0.13) | +1 s: macroF1 0.53 (Dangerous recall 0.46 precision 0.12) | +3 s: macroF1 0.54 (Dangerous recall 0.45 precision 0.13) | +5 s: macroF1 0.53 (Dangerous recall 0.46 precision 0.12)
+  convlstm_pscs          now: macroF1 0.68 (Dangerous recall 0.35 precision 0.47) | +1 s: macroF1 0.69 (Dangerous recall 0.35 precision 0.48) | +3 s: macroF1 0.68 (Dangerous recall 0.36 precision 0.44) | +5 s: macroF1 0.67 (Dangerous recall 0.38 precision 0.38)
+  convlstm_MED_only      now: macroF1 0.55 (Dangerous recall 0.37 precision 0.14) | +1 s: macroF1 0.54 (Dangerous recall 0.39 precision 0.12) | +3 s: macroF1 0.50 (Dangerous recall 0.41 precision 0.10) | +5 s: macroF1 0.46 (Dangerous recall 0.44 precision 0.08)
+  baseline_pscs          Dangerous found now, by kind: Evacuation 0.32, Fighting 0.23, Mixed_Running 0.74
+  convlstm_pscs          Dangerous found now, by kind: Evacuation 0.24, Fighting 0.48, Mixed_Running 0.30
+  convlstm_MED_only      Dangerous found now, by kind: Evacuation 0.42, Fighting 0.05, Mixed_Running 0.65
+  baseline_pscs          now   onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 11.66
+  baseline_pscs          +1 s  onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 13.14
+  baseline_pscs          +3 s  onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 12.00
+  baseline_pscs          +5 s  onsets 6, alarm within 10 s after onset 5/6, false-alarm episodes/min 11.29
+  convlstm_pscs          now   onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 2.41
+  convlstm_pscs          +1 s  onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 2.35
+  convlstm_pscs          +3 s  onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 2.71
+  convlstm_pscs          +5 s  onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 3.15
+  convlstm_MED_only      now   onsets 6, alarm within 10 s after onset 5/6, false-alarm episodes/min 6.90
+  convlstm_MED_only      +1 s  onsets 6, alarm within 10 s after onset 5/6, false-alarm episodes/min 7.74
+  convlstm_MED_only      +3 s  onsets 6, alarm within 10 s after onset 5/6, false-alarm episodes/min 9.72
+  convlstm_MED_only      +5 s  onsets 6, alarm within 10 s after onset 5/6, false-alarm episodes/min 10.69
+
+Test: 6 videos, 8952 windows
+  majority               now: macroF1 0.49 (Dangerous recall 0.00 precision nan) | +1 s: macroF1 0.49 (Dangerous recall 0.00 precision nan) | +3 s: macroF1 0.49 (Dangerous recall 0.00 precision nan) | +5 s: macroF1 0.49 (Dangerous recall 0.00 precision nan)
+  persistence_reference  now: macroF1 1.00 (Dangerous recall 1.00 precision 1.00) | +1 s: macroF1 0.97 (Dangerous recall 0.94 precision 0.94) | +3 s: macroF1 0.90 (Dangerous recall 0.82 precision 0.82) | +5 s: macroF1 0.84 (Dangerous recall 0.70 precision 0.70)
+  baseline_pscs          now: macroF1 0.55 (Dangerous recall 0.34 precision 0.13) | +1 s: macroF1 0.53 (Dangerous recall 0.40 precision 0.11) | +3 s: macroF1 0.54 (Dangerous recall 0.35 precision 0.12) | +5 s: macroF1 0.53 (Dangerous recall 0.32 precision 0.11)
+  convlstm_pscs          now: macroF1 0.60 (Dangerous recall 0.43 precision 0.20) | +1 s: macroF1 0.61 (Dangerous recall 0.42 precision 0.21) | +3 s: macroF1 0.62 (Dangerous recall 0.43 precision 0.22) | +5 s: macroF1 0.63 (Dangerous recall 0.46 precision 0.24)
+  convlstm_MED_only      now: macroF1 0.57 (Dangerous recall 0.25 precision 0.17) | +1 s: macroF1 0.57 (Dangerous recall 0.28 precision 0.17) | +3 s: macroF1 0.56 (Dangerous recall 0.32 precision 0.15) | +5 s: macroF1 0.54 (Dangerous recall 0.34 precision 0.13)
+  baseline_pscs          Dangerous found now, by kind: Evacuation 0.43, Fighting 0.15, Mixed_Running 0.49
+  convlstm_pscs          Dangerous found now, by kind: Evacuation 0.31, Fighting 0.35, Mixed_Running 0.57
+  convlstm_MED_only      Dangerous found now, by kind: Evacuation 0.27, Fighting 0.05, Mixed_Running 0.45
+  baseline_pscs          now   onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 11.23
+  baseline_pscs          +1 s  onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 12.30
+  baseline_pscs          +3 s  onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 10.19
+  baseline_pscs          +5 s  onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 8.51
+  convlstm_pscs          now   onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 9.32
+  convlstm_pscs          +1 s  onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 8.65
+  convlstm_pscs          +3 s  onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 8.21
+  convlstm_pscs          +5 s  onsets 6, alarm within 10 s after onset 6/6, false-alarm episodes/min 7.71
+  convlstm_MED_only      now   onsets 6, alarm within 10 s after onset 4/6, false-alarm episodes/min 4.32
+  convlstm_MED_only      +1 s  onsets 6, alarm within 10 s after onset 4/6, false-alarm episodes/min 4.42
+  convlstm_MED_only      +3 s  onsets 6, alarm within 10 s after onset 4/6, false-alarm episodes/min 4.29
+  convlstm_MED_only      +5 s  onsets 6, alarm within 10 s after onset 5/6, false-alarm episodes/min 5.46

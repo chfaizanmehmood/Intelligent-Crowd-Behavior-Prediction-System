@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-pipeline
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+tests/test_playback_api.py::test_unknown_video_is_404 PASSED             [ 16%]
+tests/test_playback_api.py::test_playback_needs_analysis_first PASSED    [ 33%]
+tests/test_playback_api.py::test_playback_contract PASSED                [ 50%]
+tests/test_playback_api.py::test_boxes_are_scaled_by_frame_size PASSED   [ 66%]
+tests/test_playback_api.py::test_frame_is_a_jpeg_of_the_right_size PASSED [ 83%]
+tests/test_playback_api.py::test_bad_frame_requests PASSED               [100%]
+..\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1
