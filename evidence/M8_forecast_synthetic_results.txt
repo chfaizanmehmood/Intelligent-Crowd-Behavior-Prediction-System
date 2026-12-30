@@ -1,0 +1,40 @@
+M8 crowding forecast, first model (24 hidden, 20 min CPU training). ALL SYNTHETIC (JuPedSim).
+
+A. Window by window, 45 unseen runs
+SYNTHETIC crowds only: nothing here says how well it works on real video.
+Test: 45 runs never used in training, 1575 windows. Danger = 4 or more people per m2.
+
+Warnings BEFORE the danger: only windows that are not yet dangerous now. Alarm level chosen on other runs (best F1).
+method         ahead  dangers  found  alarms right    F1  map error  crowding error
+ConvLSTM         10s       31    90%           45%  0.60     0.2339            0.26
+ConvLSTM         20s       65    75%           79%  0.77     0.2886            0.43
+ConvLSTM         30s       98    79%           71%  0.74     0.3445            0.63
+ConvLSTM         40s      130    82%           66%  0.73     0.4110            0.84
+ConvLSTM         50s      162    71%           77%  0.74     0.4866            1.04
+ConvLSTM         60s      196    61%           81%  0.70     0.5746            1.21
+no change        10s       31    77%           55%  0.64     0.2309            0.32
+no change        20s       65    55%           82%  0.66     0.2627            0.43
+no change        30s       98    70%           73%  0.72     0.2995            0.55
+no change        40s      130    56%           70%  0.62     0.3379            0.67
+no change        50s      162    48%           64%  0.55     0.3750            0.80
+no change        60s      196    52%           58%  0.55     0.4126            0.93
+straight line    10s       31    74%           49%  0.59     0.2683            0.39
+straight line    20s       65    57%           73%  0.64     0.3359            0.54
+straight line    30s       98    59%           72%  0.65     0.4109            0.71
+straight line    40s      130    58%           75%  0.66     0.4887            0.92
+straight line    50s      162    62%           66%  0.64     0.5730            1.14
+straight line    60s      196    55%           66%  0.60     0.6626            1.39
+
+B. Warning time, the same 45 runs
+SYNTHETIC crowds only: nothing here says how well it works on real video.
+method         level  dangers  warned  >=10 s  >=20 s  >=30 s  typical lead  false/10 min  range for >=20 s (95 %)
+ConvLSTM         4.6       19     84%     79%     74%     68%          42 s           0.5   53% to 95%
+no change        2.3       19    100%    100%     84%     53%          31 s           0.6   63% to 100%
+straight line    5.4       19    100%    100%     79%     53%          30 s           1.0   58% to 95%
+
+C. Warning time, 200 further runs, model and alarm levels unchanged
+200 test runs. SYNTHETIC crowds only: nothing here says how well it works on real video.
+method         level  dangers  warned  >=10 s  >=20 s  >=30 s  typical lead  false/10 min  range for >=20 s (95 %)
+ConvLSTM         4.6      102     89%     85%     78%     66%          42 s           0.7   71% to 86%
+no change        2.3      102    100%     98%     73%     52%          30 s           0.6   65% to 81%
+straight line    5.4      102    100%     99%     75%     54%          31 s           0.8   67% to 83%

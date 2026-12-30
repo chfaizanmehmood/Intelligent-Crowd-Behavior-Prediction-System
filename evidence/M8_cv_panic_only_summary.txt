@@ -1,0 +1,65 @@
+ConvLSTM vs baselines on MED, 5-fold cross-validation over whole videos, label scheme: panic_only
+epochs 20, seeds [0, 1], 2680 s
+
+Pooled over all test videos (each video is tested once). Macro-F1 averages the F1 of the classes
+that occur; recall per class = share of that class found. 'n' = test windows with a known label.
+
+[majority]
+  now   macro-F1 0.485   recall: Safe 1.00, Warning n/a, Dangerous 0.00   n=5693
+  +1 s  macro-F1 0.484   recall: Safe 1.00, Warning n/a, Dangerous 0.00   n=5538
+  +3 s  macro-F1 0.484   recall: Safe 1.00, Warning n/a, Dangerous 0.00   n=5232
+  +5 s  macro-F1 0.482   recall: Safe 1.00, Warning n/a, Dangerous 0.00   n=4932
+
+[persistence_reference]
+  now   macro-F1 1.000   recall: Safe 1.00, Warning n/a, Dangerous 1.00   n=5693
+  +1 s  macro-F1 0.953   recall: Safe 1.00, Warning n/a, Dangerous 0.84   n=5538
+  +3 s  macro-F1 0.829   recall: Safe 1.00, Warning n/a, Dangerous 0.51   n=5232
+  +5 s  macro-F1 0.690   recall: Safe 1.00, Warning n/a, Dangerous 0.25   n=4932
+
+[baseline]  (2 seeds, mean of seeds)
+  now   macro-F1 0.890 (std 0.004)   recall: Safe 0.98, Warning n/a, Dangerous 0.86   n=5693
+  +1 s  macro-F1 0.806 (std 0.001)   recall: Safe 0.97, Warning n/a, Dangerous 0.72   n=5538
+  +3 s  macro-F1 0.605 (std 0.003)   recall: Safe 0.85, Warning n/a, Dangerous 0.59   n=5232
+  +5 s  macro-F1 0.529 (std 0.004)   recall: Safe 0.76, Warning n/a, Dangerous 0.52   n=4932
+
+[convlstm]  (2 seeds, mean of seeds)
+  now   macro-F1 0.835 (std 0.017)   recall: Safe 0.97, Warning n/a, Dangerous 0.78   n=5693
+  +1 s  macro-F1 0.764 (std 0.021)   recall: Safe 0.96, Warning n/a, Dangerous 0.66   n=5538
+  +3 s  macro-F1 0.658 (std 0.007)   recall: Safe 0.93, Warning n/a, Dangerous 0.47   n=5232
+  +5 s  macro-F1 0.600 (std 0.005)   recall: Safe 0.90, Warning n/a, Dangerous 0.39   n=4932
+
+Early warning, pooled over all test videos. 'caught' = an alarm was raised within 10 s before the onset;
+lead = seconds between the earliest such alarm and the onset (median over caught onsets);
+false alarm episodes are runs of alarms with no event in the next 10 s, per minute of test video.
+
+[baseline]  (seed 0 shown first; all seeds averaged)
+  now|level>=1     onsets  11  caught   2.0  median lead  5.4 s  false alarm episodes/min 0.95  | alarm after onset in 11/11, median delay 0.4 s
+  now|level>=2     onsets  11  caught   2.0  median lead  5.4 s  false alarm episodes/min 0.95  | alarm after onset in 11/11, median delay 0.4 s
+  +1 s|level>=1    onsets  11  caught   3.5  median lead  3.9 s  false alarm episodes/min 2.17  | alarm after onset in 11/11, median delay 0.4 s
+  +1 s|level>=2    onsets  11  caught   3.5  median lead  3.9 s  false alarm episodes/min 2.17  | alarm after onset in 11/11, median delay 0.4 s
+  +3 s|level>=1    onsets  11  caught   9.0  median lead  8.4 s  false alarm episodes/min 6.48  | alarm after onset in 11/11, median delay 0.4 s
+  +3 s|level>=2    onsets  11  caught   9.0  median lead  8.4 s  false alarm episodes/min 6.48  | alarm after onset in 11/11, median delay 0.4 s
+  +5 s|level>=1    onsets  11  caught  10.5  median lead  9.5 s  false alarm episodes/min 8.21  | alarm after onset in 11/11, median delay 0.4 s
+  +5 s|level>=2    onsets  11  caught  10.5  median lead  9.5 s  false alarm episodes/min 8.21  | alarm after onset in 11/11, median delay 0.4 s
+
+[convlstm]  (seed 0 shown first; all seeds averaged)
+  now|level>=1     onsets  11  caught   4.5  median lead  5.1 s  false alarm episodes/min 0.76  | alarm after onset in 11/11, median delay 1.2 s
+  now|level>=2     onsets  11  caught   4.5  median lead  5.1 s  false alarm episodes/min 0.76  | alarm after onset in 11/11, median delay 1.2 s
+  +1 s|level>=1    onsets  11  caught   5.5  median lead  6.8 s  false alarm episodes/min 1.22  | alarm after onset in 11/11, median delay 1.2 s
+  +1 s|level>=2    onsets  11  caught   5.5  median lead  6.8 s  false alarm episodes/min 1.22  | alarm after onset in 11/11, median delay 1.2 s
+  +3 s|level>=1    onsets  11  caught   6.0  median lead  8.1 s  false alarm episodes/min 2.26  | alarm after onset in 11/11, median delay 1.0 s
+  +3 s|level>=2    onsets  11  caught   6.0  median lead  8.1 s  false alarm episodes/min 2.26  | alarm after onset in 11/11, median delay 1.0 s
+  +5 s|level>=1    onsets  11  caught   7.5  median lead  9.5 s  false alarm episodes/min 3.21  | alarm after onset in 11/11, median delay 0.8 s
+  +5 s|level>=2    onsets  11  caught   7.5  median lead  9.5 s  false alarm episodes/min 3.21  | alarm after onset in 11/11, median delay 0.8 s
+
+Confusion matrix, baseline_s0, now:
+true \ predicted       Safe    Warning  Dangerous
+            Safe       5264          0         95
+         Warning          0          0          0
+       Dangerous         47          0        287
+
+Confusion matrix, baseline_s0, +3 s:
+true \ predicted       Safe    Warning  Dangerous
+            Safe       4144          0        754
+         Warning          0          0          0
+       Dangerous        140          0        194

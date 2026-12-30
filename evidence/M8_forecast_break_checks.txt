@@ -1,0 +1,18 @@
+Crowding forecast: deliberate faults, 2026-12-29 01:49
+FAULT f1_area_ignored
+E         comparison failed
+FAILED tests/test_forecast.py::test_crowding_is_people_per_square_metre - ass...
+1 failed, 9 passed, 2 deselected in 8.00s
+FAULT f2_flow_reversed
+E         comparison failed
+FAILED tests/test_forecast.py::test_flow_points_to_the_right_for_people_walking_right
+1 failed, 9 passed, 2 deselected in 8.54s
+FAULT f3_window_past_the_end
+FAILED tests/test_forecast.py::test_windows_never_reach_outside_the_run - ass...
+1 failed, 9 passed, 2 deselected in 8.08s
+FAULT f4_detector_never_misses
+FAILED tests/test_forecast.py::test_noisy_render_misses_people_but_never_the_truth
+1 failed, 9 passed, 2 deselected in 5.82s
+FAULT f5: alarms after the danger count as warnings
+FAILED tests/test_forecast_lead_time.py::test_alarm_after_the_danger_does_not_count
+1 failed, 4 passed in 4.43s
