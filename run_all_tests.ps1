@@ -14,6 +14,7 @@ $suites = [ordered]@{
     'M5'       = 'backend-m5-flow'
     'M6'       = 'backend-m6-abnormal'
     'M7'       = 'backend-m7-features'
+    'M8'       = 'backend-m8-convlstm'
     'Pipeline' = 'backend-pipeline'
 }
 
