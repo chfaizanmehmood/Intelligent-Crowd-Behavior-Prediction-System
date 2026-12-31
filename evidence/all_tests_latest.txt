@@ -1,6 +1,6 @@
-﻿ICBPS full test run, 2026-12-25 15:26:46 (machine clock)
+ICBPS full test run, 2026-12-26 23:28:07 (machine clock). Suites run in three parallel groups.
 
-===== M1/M2 (icbps-backend-m1-m2) =====
+===== icbps-backend-m1-m2 =====
 ============================= test session starts =============================
 platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
 rootdir: D:\ICBPS\icbps-backend-m1-m2
@@ -41,10 +41,11 @@ tests/test_video_validation.py::test_missing_file_is_unreadable PASSED   [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 25 passed, 1 warning in 2.41s ========================
-exit code: 0
+======================== 25 passed, 1 warning in 7.13s ========================
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000021b1cd1bdc0] moov atom not found
+exit code 0
 
-===== M3 (backend-m3-yolo) =====
+===== backend-m3-yolo =====
 ============================= test session starts =============================
 platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
 rootdir: D:\ICBPS\backend-m3-yolo
@@ -80,10 +81,10 @@ tests/test_yolo_pipeline.py::test_unreadable_video_raises_and_writes_no_report P
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 20 passed, 1 warning in 1.73s ========================
-exit code: 0
+======================== 20 passed, 1 warning in 7.01s ========================
+exit code 0
 
-===== M4 (backend-m4-density) =====
+===== backend-m4-density =====
 ============================= test session starts =============================
 platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
 rootdir: D:\ICBPS\backend-m4-density
@@ -183,10 +184,10 @@ tests/test_report_validation.py::test_missing_and_corrupt_report_files PASSED [1
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 84 passed, 1 warning in 2.31s ========================
-exit code: 0
+======================== 84 passed, 1 warning in 6.76s ========================
+exit code 0
 
-===== M5 (backend-m5-flow) =====
+===== backend-m5-flow =====
 ============================= test session starts =============================
 platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
 rootdir: D:\ICBPS\backend-m5-flow
@@ -276,10 +277,10 @@ tests/test_real_video.py::test_real_video_has_68_flow_steps PASSED       [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 74 passed, 1 warning in 9.45s ========================
-exit code: 0
+======================= 74 passed, 1 warning in 24.69s ========================
+exit code 0
 
-===== M6 (backend-m6-abnormal) =====
+===== backend-m6-abnormal =====
 ============================= test session starts =============================
 platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
 rootdir: D:\ICBPS\backend-m6-abnormal
@@ -368,10 +369,10 @@ tests/test_rules.py::test_impossible_config_is_refused[bad3] PASSED      [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 73 passed, 1 warning in 10.12s ========================
-exit code: 0
+======================= 73 passed, 1 warning in 23.13s ========================
+exit code 0
 
-===== M7 (backend-m7-features) =====
+===== backend-m7-features =====
 ============================= test session starts =============================
 platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
 rootdir: D:\ICBPS\backend-m7-features
@@ -430,101 +431,206 @@ tests/test_real_video.py::test_real_stack_and_manifest_are_consistent PASSED [10
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 43 passed, 1 warning in 5.25s ========================
-exit code: 0
+======================= 43 passed, 1 warning in 11.69s ========================
+exit code 0
 
-===== M8 (backend-m8-convlstm) =====
+===== backend-m8-convlstm =====
 ============================= test session starts =============================
 platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
 rootdir: D:\ICBPS\backend-m8-convlstm
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.16.0
-collecting ... collected 27 items
+collecting ... collected 45 items
 
-tests/test_labels_data.py::test_parse_follows_matlab_rules_overwrite_end_and_comments PASSED [  3%]
-tests/test_labels_data.py::test_range_outside_the_video_is_an_error PASSED [  7%]
-tests/test_labels_data.py::test_behaviour_to_level_mapping PASSED        [ 11%]
-tests/test_labels_data.py::test_panic_only_scheme_keeps_only_panic_as_dangerous_and_ignores_fights PASSED [ 14%]
-tests/test_labels_data.py::test_step_levels_uses_the_steps_source_frame_and_clips_at_the_end PASSED [ 18%]
-tests/test_labels_data.py::test_window_targets_look_exactly_h_steps_ahead PASSED [ 22%]
-tests/test_labels_data.py::test_future_target_never_uses_the_current_or_earlier_step PASSED [ 25%]
-tests/test_labels_data.py::test_ignored_steps_stay_ignored_in_targets PASSED [ 29%]
-tests/test_labels_data.py::test_short_video_gives_no_windows PASSED      [ 33%]
-tests/test_labels_data.py::test_folds_are_disjoint_cover_every_video_and_mix_the_kinds PASSED [ 37%]
-tests/test_labels_data.py::test_real_label_file_has_31_videos_and_every_frame_labelled_in_range PASSED [ 40%]
-tests/test_labels_data.py::test_runs_from_flags_keep_only_long_runs PASSED [ 44%]
-tests/test_labels_data.py::test_overlay_detection_on_a_synthetic_video PASSED [ 48%]
-tests/test_labels_data.py::test_red_text_needs_enough_red_pixels PASSED  [ 51%]
-tests/test_metrics_model.py::test_confusion_and_scores_by_hand PASSED    [ 55%]
-tests/test_metrics_model.py::test_scores_skip_classes_without_examples PASSED [ 59%]
-tests/test_metrics_model.py::test_onsets_need_a_quiet_stretch_first PASSED [ 62%]
-tests/test_metrics_model.py::test_early_warning_lead_time_and_miss PASSED [ 66%]
-tests/test_metrics_model.py::test_detection_delay_after_onset_is_measured_even_when_not_warned_early PASSED [ 70%]
-tests/test_metrics_model.py::test_false_alarm_episodes_count_runs_with_no_event_nearby PASSED [ 74%]
-tests/test_metrics_model.py::test_alarm_shortly_before_a_real_event_is_not_false PASSED [ 77%]
-tests/test_metrics_model.py::test_convlstm_output_shape_and_parameter_count_is_small PASSED [ 81%]
-tests/test_metrics_model.py::test_baseline_shapes PASSED                 [ 85%]
-tests/test_metrics_model.py::test_loss_ignores_minus_one_targets_and_weights_rare_classes PASSED [ 88%]
-tests/test_metrics_model.py::test_convlstm_can_learn_a_simple_synthetic_rule PASSED [ 92%]
-tests/test_metrics_model.py::test_save_load_roundtrip_gives_identical_predictions PASSED [ 96%]
-tests/test_metrics_model.py::test_short_video_gives_no_windows_for_prediction PASSED [100%]
+tests/test_labels_data.py::test_parse_follows_matlab_rules_overwrite_end_and_comments PASSED [  2%]
+tests/test_labels_data.py::test_range_outside_the_video_is_an_error PASSED [  4%]
+tests/test_labels_data.py::test_behaviour_to_level_mapping PASSED        [  6%]
+tests/test_labels_data.py::test_panic_only_scheme_keeps_only_panic_as_dangerous_and_ignores_fights PASSED [  8%]
+tests/test_labels_data.py::test_step_levels_uses_the_steps_source_frame_and_clips_at_the_end PASSED [ 11%]
+tests/test_labels_data.py::test_window_targets_look_exactly_h_steps_ahead PASSED [ 13%]
+tests/test_labels_data.py::test_future_target_never_uses_the_current_or_earlier_step PASSED [ 15%]
+tests/test_labels_data.py::test_ignored_steps_stay_ignored_in_targets PASSED [ 17%]
+tests/test_labels_data.py::test_short_video_gives_no_windows PASSED      [ 20%]
+tests/test_labels_data.py::test_folds_are_disjoint_cover_every_video_and_mix_the_kinds PASSED [ 22%]
+tests/test_labels_data.py::test_real_label_file_has_31_videos_and_every_frame_labelled_in_range PASSED [ 24%]
+tests/test_labels_data.py::test_runs_from_flags_keep_only_long_runs PASSED [ 26%]
+tests/test_labels_data.py::test_overlay_detection_on_a_synthetic_video PASSED [ 28%]
+tests/test_labels_data.py::test_red_text_needs_enough_red_pixels PASSED  [ 31%]
+tests/test_metrics_model.py::test_confusion_and_scores_by_hand PASSED    [ 33%]
+tests/test_metrics_model.py::test_scores_skip_classes_without_examples PASSED [ 35%]
+tests/test_metrics_model.py::test_onsets_need_a_quiet_stretch_first PASSED [ 37%]
+tests/test_metrics_model.py::test_early_warning_lead_time_and_miss PASSED [ 40%]
+tests/test_metrics_model.py::test_detection_delay_after_onset_is_measured_even_when_not_warned_early PASSED [ 42%]
+tests/test_metrics_model.py::test_false_alarm_episodes_count_runs_with_no_event_nearby PASSED [ 44%]
+tests/test_metrics_model.py::test_alarm_shortly_before_a_real_event_is_not_false PASSED [ 46%]
+tests/test_metrics_model.py::test_convlstm_output_shape_and_parameter_count_is_small PASSED [ 48%]
+tests/test_metrics_model.py::test_baseline_shapes PASSED                 [ 51%]
+tests/test_metrics_model.py::test_loss_ignores_minus_one_targets_and_weights_rare_classes PASSED [ 53%]
+tests/test_metrics_model.py::test_convlstm_can_learn_a_simple_synthetic_rule PASSED [ 55%]
+tests/test_metrics_model.py::test_save_load_roundtrip_gives_identical_predictions PASSED [ 57%]
+tests/test_metrics_model.py::test_short_video_gives_no_windows_for_prediction PASSED [ 60%]
+tests/test_pscs.py::test_levels_are_one_based_and_inclusive PASSED       [ 62%]
+tests/test_pscs.py::test_gap_is_ignored PASSED                           [ 64%]
+tests/test_pscs.py::test_overlap_and_unknown_class_are_rejected PASSED   [ 66%]
+tests/test_pscs.py::test_step_levels_use_the_source_frame PASSED         [ 68%]
+tests/test_remote_zip.py::test_directory_is_read_without_the_whole_file PASSED [ 71%]
+tests/test_remote_zip.py::test_download_gives_identical_bytes_and_skips_other_files PASSED [ 73%]
+tests/test_remote_zip.py::test_corrupted_download_is_rejected_and_not_kept PASSED [ 75%]
+tests/test_remote_zip.py::test_unsafe_names_are_refused[../evil.txt] PASSED [ 77%]
+tests/test_remote_zip.py::test_unsafe_names_are_refused[/abs/path.txt] PASSED [ 80%]
+tests/test_remote_zip.py::test_unsafe_names_are_refused[a/../../b.txt] PASSED [ 82%]
+tests/test_remote_zip.py::test_unsafe_names_are_refused[C:/windows/x.txt] PASSED [ 84%]
+tests/test_remote_zip.py::test_safe_names_stay_inside_the_folder PASSED  [ 86%]
+tests/test_remote_zip.py::test_server_without_range_support_gives_a_clear_error PASSED [ 88%]
+tests/test_remote_zip.py::test_not_a_zip_and_unreachable_server PASSED   [ 91%]
+tests/test_remote_zip.py::test_command_line_plan_does_not_download_unless_asked PASSED [ 93%]
+tests/test_remote_zip.py::test_command_line_refuses_too_big_a_plan_and_unsafe_entries PASSED [ 95%]
+tests/test_remote_zip.py::test_list_filters_by_name PASSED               [ 97%]
+tests/test_remote_zip.py::test_summary_groups_files_by_folder PASSED     [100%]
 
-============================= 27 passed in 16.25s =============================
-exit code: 0
+============================= 45 passed in 32.39s =============================
+exit code 0
 
-===== Pipeline (backend-pipeline) =====
+===== backend-m9-risk =====
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-m9-risk
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_risk.py::test_score_formula PASSED                            [ 12%]
+tests/test_risk.py::test_raw_level_boundaries_are_inclusive PASSED       [ 25%]
+tests/test_risk.py::test_bad_probabilities_rejected PASSED               [ 37%]
+tests/test_risk.py::test_bad_config_rejected PASSED                      [ 50%]
+tests/test_risk.py::test_single_spike_is_removed_and_sustained_rise_is_kept PASSED [ 62%]
+tests/test_risk.py::test_fall_needs_to_hold_and_goes_to_the_highest_recent_level PASSED [ 75%]
+tests/test_risk.py::test_assess_shapes_and_future_horizons_independent PASSED [ 87%]
+tests/test_risk.py::test_rise_goes_to_the_lowest_level_that_held PASSED  [100%]
+
+============================== 8 passed in 0.29s ==============================
+exit code 0
+
+===== backend-m10-alerts =====
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-m10-alerts
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_alerts.py::test_current_alert_when_level_rises_and_cleared_when_back_to_safe PASSED [ 12%]
+tests/test_alerts.py::test_no_alert_when_everything_is_safe PASSED       [ 25%]
+tests/test_alerts.py::test_predicted_alert_comes_before_the_current_one PASSED [ 37%]
+tests/test_alerts.py::test_predicted_alert_is_not_repeated_while_the_warning_stays_open PASSED [ 50%]
+tests/test_alerts.py::test_cooldown_blocks_repeat_but_escalation_passes PASSED [ 62%]
+tests/test_alerts.py::test_alert_after_cooldown_has_passed PASSED        [ 75%]
+tests/test_alerts.py::test_bad_inputs PASSED                             [ 87%]
+tests/test_alerts.py::test_a_held_level_gives_only_one_current_alert PASSED [100%]
+
+============================== 8 passed in 0.26s ==============================
+exit code 0
+
+===== backend-pipeline =====
 ============================= test session starts =============================
 platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
 rootdir: D:\ICBPS\backend-pipeline
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.16.0
-collecting ... collected 23 items
+collecting ... collected 78 items
 
-tests/test_orchestrator.py::test_stage_order PASSED                      [  4%]
-tests/test_orchestrator.py::test_current_results_are_skipped PASSED      [  8%]
-tests/test_orchestrator.py::test_force_recomputes_everything PASSED      [ 13%]
-tests/test_orchestrator.py::test_a_recomputed_stage_recomputes_everything_after_it[missing] PASSED [ 17%]
-tests/test_orchestrator.py::test_a_recomputed_stage_recomputes_everything_after_it[stale] PASSED [ 21%]
-tests/test_orchestrator.py::test_failure_stops_names_the_stage_and_keeps_earlier_results PASSED [ 26%]
-tests/test_orchestrator.py::test_lock_allows_one_run_per_video_and_releases_after_errors PASSED [ 30%]
-tests/test_orchestrator.py::test_second_parallel_request_gets_409 PASSED [ 34%]
+tests/test_accounts_api.py::test_health_and_login_are_open_but_everything_else_needs_a_token PASSED [  1%]
+tests/test_accounts_api.py::test_login_gives_a_token_and_wrong_password_is_refused_and_logged PASSED [  2%]
+tests/test_accounts_api.py::test_forged_expired_and_wrong_secret_tokens_are_refused PASSED [  3%]
+tests/test_accounts_api.py::test_token_in_the_query_is_accepted_for_image_tags PASSED [  5%]
+tests/test_accounts_api.py::test_passwords_are_stored_hashed PASSED      [  6%]
+tests/test_accounts_api.py::test_only_an_admin_reaches_the_log_users_and_settings_changes PASSED [  7%]
+tests/test_accounts_api.py::test_settings_are_validated_and_saved PASSED [  8%]
+tests/test_accounts_api.py::test_creating_users PASSED                   [ 10%]
+tests/test_accounts_api.py::test_actions_are_written_to_the_activity_log PASSED [ 11%]
+tests/test_accounts_api.py::test_generate_alert_needs_the_risk_result_first PASSED [ 12%]
+tests/test_accounts_api.py::test_alerts_are_stored_replaced_not_duplicated_and_follow_the_saved_cooldown PASSED [ 14%]
+tests/test_live_api.py::test_unknown_video_and_not_started PASSED        [ 15%]
+tests/test_live_api.py::test_live_features_are_identical_to_the_batch_pipeline PASSED [ 16%]
+tests/test_live_api.py::test_whole_flow_through_the_api_and_the_files_it_saves PASSED [ 17%]
+tests/test_live_api.py::test_starting_again_does_not_recompute_unless_forced PASSED [ 19%]
+tests/test_live_api.py::test_a_second_video_cannot_start_while_one_is_running PASSED [ 20%]
+tests/test_live_api.py::test_a_detector_failure_is_reported_not_lost PASSED [ 21%]
+tests/test_live_api.py::test_step_count_helper_matches_the_video PASSED  [ 23%]
+tests/test_live_api.py::test_the_model_always_sees_the_newest_window PASSED [ 24%]
+tests/test_live_api.py::test_behaviour_rules_equal_the_batch_result_and_yolo_runs_once PASSED [ 25%]
+tests/test_live_api.py::test_a_result_from_before_the_rules_is_analysed_again PASSED [ 26%]
+tests/test_live_api.py::test_rules_give_the_same_answer_with_reused_flow PASSED [ 28%]
+tests/test_orchestrator.py::test_stage_order PASSED                      [ 29%]
+tests/test_orchestrator.py::test_current_results_are_skipped PASSED      [ 30%]
+tests/test_orchestrator.py::test_force_recomputes_everything PASSED      [ 32%]
+tests/test_orchestrator.py::test_a_recomputed_stage_recomputes_everything_after_it[missing] PASSED [ 33%]
+tests/test_orchestrator.py::test_a_recomputed_stage_recomputes_everything_after_it[stale] PASSED [ 34%]
+tests/test_orchestrator.py::test_failure_stops_names_the_stage_and_keeps_earlier_results PASSED [ 35%]
+tests/test_orchestrator.py::test_lock_allows_one_run_per_video_and_releases_after_errors PASSED [ 37%]
+tests/test_orchestrator.py::test_second_parallel_request_gets_409 PASSED [ 38%]
 tests/test_orchestrator.py::test_api_failure_body_names_the_stage[error0-500-unexpected_error] PASSED [ 39%]
-tests/test_orchestrator.py::test_api_failure_body_names_the_stage[error1-503-detector_unavailable] PASSED [ 43%]
-tests/test_orchestrator.py::test_force_query_parameter_is_passed_on PASSED [ 47%]
-tests/test_pipeline_api.py::test_unknown_video[00000000000000000000000000000000-post-/api/analyze-video/] PASSED [ 52%]
-tests/test_pipeline_api.py::test_unknown_video[00000000000000000000000000000000-get-/api/results/] PASSED [ 56%]
-tests/test_pipeline_api.py::test_unknown_video[not-an-id-post-/api/analyze-video/] PASSED [ 60%]
-tests/test_pipeline_api.py::test_unknown_video[not-an-id-get-/api/results/] PASSED [ 65%]
-tests/test_pipeline_api.py::test_results_shape_before_anything_has_run PASSED [ 69%]
-tests/test_pipeline_api.py::test_full_run_then_skip_then_force PASSED    [ 73%]
-tests/test_pipeline_api.py::test_combined_results_shape PASSED           [ 78%]
-tests/test_pipeline_api.py::test_missing_later_stage_is_recomputed_without_yolo PASSED [ 82%]
-tests/test_pipeline_api.py::test_stale_results_are_detected_and_rebuilt PASSED [ 86%]
-tests/test_pipeline_api.py::test_new_detection_report_makes_everything_after_it_stale PASSED [ 91%]
-tests/test_pipeline_api.py::test_detector_failure_names_m3 PASSED        [ 95%]
-tests/test_pipeline_api.py::test_damaged_report_names_the_stage_and_is_not_overwritten PASSED [100%]
+tests/test_orchestrator.py::test_api_failure_body_names_the_stage[error1-503-detector_unavailable] PASSED [ 41%]
+tests/test_orchestrator.py::test_force_query_parameter_is_passed_on PASSED [ 42%]
+tests/test_pipeline_api.py::test_unknown_video[00000000000000000000000000000000-post-/api/analyze-video/] PASSED [ 43%]
+tests/test_pipeline_api.py::test_unknown_video[00000000000000000000000000000000-get-/api/results/] PASSED [ 44%]
+tests/test_pipeline_api.py::test_unknown_video[not-an-id-post-/api/analyze-video/] PASSED [ 46%]
+tests/test_pipeline_api.py::test_unknown_video[not-an-id-get-/api/results/] PASSED [ 47%]
+tests/test_pipeline_api.py::test_results_shape_before_anything_has_run PASSED [ 48%]
+tests/test_pipeline_api.py::test_full_run_then_skip_then_force PASSED    [ 50%]
+tests/test_pipeline_api.py::test_combined_results_shape PASSED           [ 51%]
+tests/test_pipeline_api.py::test_missing_later_stage_is_recomputed_without_yolo PASSED [ 52%]
+tests/test_pipeline_api.py::test_stale_results_are_detected_and_rebuilt PASSED [ 53%]
+tests/test_pipeline_api.py::test_new_detection_report_makes_everything_after_it_stale PASSED [ 55%]
+tests/test_pipeline_api.py::test_detector_failure_names_m3 PASSED        [ 56%]
+tests/test_pipeline_api.py::test_damaged_report_names_the_stage_and_is_not_overwritten PASSED [ 57%]
+tests/test_playback_api.py::test_unknown_video_is_404 PASSED             [ 58%]
+tests/test_playback_api.py::test_playback_needs_analysis_first PASSED    [ 60%]
+tests/test_playback_api.py::test_playback_contract PASSED                [ 61%]
+tests/test_playback_api.py::test_boxes_are_scaled_by_frame_size PASSED   [ 62%]
+tests/test_playback_api.py::test_frame_is_a_jpeg_of_the_right_size PASSED [ 64%]
+tests/test_playback_api.py::test_bad_frame_requests PASSED               [ 65%]
+tests/test_risk_api.py::test_unknown_video_is_404 PASSED                 [ 66%]
+tests/test_risk_api.py::test_features_must_exist_first PASSED            [ 67%]
+tests/test_risk_api.py::test_get_before_predict_is_404 PASSED            [ 69%]
+tests/test_risk_api.py::test_missing_model_file_gives_503 PASSED         [ 70%]
+tests/test_risk_api.py::test_full_contract_and_saved_result PASSED       [ 71%]
+tests/test_risk_api.py::test_main_app_serves_the_risk_routes PASSED      [ 73%]
+tests/test_users_api.py::test_sign_up_waits_for_approval_and_can_never_make_an_admin PASSED [ 74%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change0-bad_username] PASSED [ 75%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change1-bad_username] PASSED [ 76%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change2-bad_username] PASSED [ 78%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change3-bad_password] PASSED [ 79%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change4-bad_password] PASSED [ 80%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change5-bad_name] PASSED [ 82%]
+tests/test_users_api.py::test_bad_sign_ups_are_refused[change6-user_exists] PASSED [ 83%]
+tests/test_users_api.py::test_the_role_chosen_on_the_sign_in_page_must_match PASSED [ 84%]
+tests/test_users_api.py::test_disabled_removed_and_demoted_users_lose_access_at_once PASSED [ 85%]
+tests/test_users_api.py::test_operators_cannot_manage_users_and_an_admin_cannot_lock_themselves_out PASSED [ 87%]
+tests/test_users_api.py::test_admin_can_reset_a_password PASSED          [ 88%]
+tests/test_users_api.py::test_changing_my_own_name_and_password PASSED   [ 89%]
+tests/test_users_api.py::test_profile_picture_is_cropped_and_can_be_seen_by_others PASSED [ 91%]
+tests/test_users_api.py::test_activity_of_one_user PASSED                [ 92%]
+tests/test_users_api.py::test_a_finished_analysis_is_stored_once_and_listed PASSED [ 93%]
+tests/test_users_api.py::test_removing_a_user_keeps_the_videos_and_the_log PASSED [ 94%]
+tests/test_users_api.py::test_an_older_database_gets_the_new_columns_and_keeps_its_users PASSED [ 96%]
+tests/test_users_api.py::test_live_analysis_stores_its_numbers_for_the_user_who_started_it PASSED [ 97%]
+tests/test_users_api.py::test_the_browser_can_read_a_refusal PASSED      [ 98%]
+tests/test_users_api.py::test_the_log_shows_file_names_instead_of_video_ids PASSED [100%]
 
 ============================== warnings summary ===============================
 ..\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1
   D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
+tests/test_accounts_api.py::test_forged_expired_and_wrong_secret_tokens_are_refused
+  D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 14 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 23 passed, 1 warning in 6.02s ========================
-exit code: 0
-
-===== TOTALS =====
-
-Suite    Passed Failed Errors Skipped Result
------    ------ ------ ------ ------- ------
-M1/M2        25      0      0       0 OK    
-M3           20      0      0       0 OK    
-M4           84      0      0       0 OK    
-M5           74      0      0       0 OK    
-M6           73      0      0       0 OK    
-M7           43      0      0       0 OK    
-M8           27      0      0       0 OK    
-Pipeline     23      0      0       0 OK    
-TOTAL       369      0      0       0 OK
+================== 78 passed, 2 warnings in 85.43s (0:01:25) ==================
+exit code 0

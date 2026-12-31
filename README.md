@@ -32,7 +32,6 @@ upload and check -> sample frames -> find people (YOLOv8n) -> density map and co
 
 ## What is not done yet, and limits
 
-- The database, login, activity log and the connection between the dashboard and the backend.
 - **Early prediction is not achieved.** The ConvLSTM detects panic-like movement shortly after it starts, in staged
   videos. A simple baseline is similar or better at this, and results are lower in places the model has not seen.
 - The longer crowding forecast is an experiment on **simulated** crowds only.
@@ -49,6 +48,13 @@ cd icbps-backend-m1-m2
 py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+```
+
+Create the PostgreSQL database once. The script asks for your PostgreSQL password and writes a private `.env` file
+that must never be uploaded:
+
+```powershell
+python ..\backend-pipeline\scripts\setup_database.py
 ```
 
 The YOLOv8n weights file is downloaded automatically the first time real detection runs.
@@ -75,5 +81,7 @@ not included in this repository.
 ## Notes
 
 - Every module is developed and tested on a CPU; no graphics card is needed.
-- Results are saved as files under `icbps-backend-m1-m2/storage/`, which is not tracked by Git.
+- Videos and arrays are saved under `icbps-backend-m1-m2/storage/`, which is not tracked by Git. Users, results,
+  predictions, alerts and the activity log are stored in PostgreSQL.
+- The dashboard is on the `frontend` branch.
 - No physical units (metres, km/h) are used because the cameras are not calibrated.

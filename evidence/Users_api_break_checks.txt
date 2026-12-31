@@ -1,0 +1,11 @@
+caught     | sign-up is active without approval | FAILED tests/test_users_api.py::test_sign_up_waits_for_approval_and_can_never_make_an_admin
+caught     | role choice is not checked | FAILED tests/test_users_api.py::test_the_role_chosen_on_the_sign_in_page_must_match
+caught     | disabled users keep their session | FAILED tests/test_users_api.py::test_disabled_removed_and_demoted_users_lose_access_at_once
+caught     | role is read from the old token | FAILED tests/test_users_api.py::test_disabled_removed_and_demoted_users_lose_access_at_once
+caught     | operators may change users | FAILED tests/test_users_api.py::test_operators_cannot_manage_users_and_an_admin_cannot_lock_themselves_out
+caught     | operators may remove users | FAILED tests/test_users_api.py::test_operators_cannot_manage_users_and_an_admin_cannot_lock_themselves_out
+caught     | current password is not checked | FAILED tests/test_users_api.py::test_changing_my_own_name_and_password - KeyE...
+caught     | an admin can remove their own account | FAILED tests/test_users_api.py::test_operators_cannot_manage_users_and_an_admin_cannot_lock_themselves_out
+caught     | results are doubled on a second run | FAILED tests/test_users_api.py::test_a_finished_analysis_is_stored_once_and_listed
+caught     | YOLO runs twice | FAILED tests/test_live_api.py::test_behaviour_rules_equal_the_batch_result_and_yolo_runs_once
+10 of 10 deliberate faults caught

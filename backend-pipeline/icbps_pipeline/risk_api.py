@@ -39,7 +39,8 @@ def risk_dir(video_path: Path) -> Path:
     return features_dir(video_path).parent / "risk"
 
 
-def create_risk_router(settings: Settings, model_path: Path | None = None) -> APIRouter:
+def create_risk_router(settings: Settings, model_path: Path | None = None, config_provider=None) -> APIRouter:
+    """config_provider() -> (RiskConfig, AlertConfig) lets the saved System Settings change the thresholds."""
     router = APIRouter(prefix="/api", tags=["Risk"])
     path = Path(model_path) if model_path else DEFAULT_MODEL
     loaded: dict = {}
@@ -73,15 +74,16 @@ def create_risk_router(settings: Settings, model_path: Path | None = None) -> AP
         if len(ends) == 0:
             raise HTTPException(422, detail={"error": "video_too_short",
                                              "message": f"need at least {WINDOW} analysed steps"})
-        result = assess(probs, RiskConfig())
+        risk_config, alert_config = config_provider() if config_provider else (RiskConfig(), AlertConfig())
+        result = assess(probs, risk_config)
         horizons_s = [h / FPS for h in HORIZONS]
         times = np.asarray(manifest["steps"]["time_s"], dtype=float)[ends]
-        alerts = generate_alerts(times, result["level"], horizons_s, AlertConfig())
+        alerts = generate_alerts(times, result["level"], horizons_s, alert_config)
         now = result["level"][:, 0]
         out = {
             "videoId": video_id, "model": path.name, "horizonsS": horizons_s,
-            "levelNames": list(LEVEL_NAMES), "riskConfig": asdict(RiskConfig()),
-            "alertConfig": asdict(AlertConfig()),
+            "levelNames": list(LEVEL_NAMES), "riskConfig": asdict(risk_config),
+            "alertConfig": asdict(alert_config),
             "timeS": [round(float(t), 3) for t in times],
             "score": np.round(result["score"], 4).tolist(), "level": result["level"].tolist(),
             "summary": {"windows": int(len(ends)),

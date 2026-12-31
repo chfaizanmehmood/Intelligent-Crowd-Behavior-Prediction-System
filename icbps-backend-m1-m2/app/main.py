@@ -55,6 +55,7 @@ for _name in ("backend-m8-convlstm", "backend-m9-risk", "backend-m10-alerts"):
         sys.path.append(str(_dir))
 from icbps_pipeline.risk_api import create_risk_router  # noqa: E402
 from icbps_pipeline.playback_api import create_playback_router  # noqa: E402
+from icbps_pipeline.live_api import create_live_router  # noqa: E402
 from app.services.video_storage import store_video
 from app.services.video_validation import (
     EmptyFileError,
@@ -71,20 +72,15 @@ _STATUS_BY_ERROR = {
 }
 
 
-def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
+def create_app(settings: Settings | None = None, detector=None, accounts=None) -> FastAPI:
     """Build the app. Tests pass their own Settings (temporary storage, tiny limits)
-    and, for M3, a mocked person detector."""
+    and, for M3, a mocked person detector.
+
+    accounts = (session_factory, secret) switches on login, access control, the activity log and the stored
+    alerts/settings (database). Without it the API is open, as in the module tests."""
     settings = settings or Settings()
     app = FastAPI(title="ICBPS Backend", version="0.1.0")
     app.state.settings = settings
-
-    # Lets the React dev server (Vite, port 5173) call this API from the browser.
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
 
     @app.get("/api/health")
     def health() -> dict:
@@ -131,10 +127,53 @@ def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
 
     # Pipeline: POST /api/analyze-video/{video_id}, GET /api/results/{video_id}
     app.include_router(create_pipeline_router(settings, detector))
-    app.include_router(create_risk_router(settings))
+    provider = None
+    if accounts:
+        from icbps_pipeline import db as dbm
+        from icbps_pipeline.accounts_api import create_accounts_router, install_access_control
+        from m9_risk.risk import RiskConfig
+        from m10_alerts.alerts import AlertConfig
+        session_factory, secret = accounts
+
+        def provider():
+            with session_factory() as db:
+                s = dbm.get_settings(db)
+            return (RiskConfig(warning_threshold=s["warning_threshold"], danger_threshold=s["danger_threshold"]),
+                    AlertConfig(cooldown_s=s["cooldown_s"], min_predicted_level=int(s["min_predicted_level"])))
+
+        install_access_control(app, session_factory, secret)
+        app.include_router(create_accounts_router(settings, session_factory, secret))
+        from icbps_pipeline.reports_api import create_reports_router
+        app.include_router(create_reports_router(settings, session_factory))
+    app.include_router(create_risk_router(settings, config_provider=provider))
     app.include_router(create_playback_router(settings))
+    app.include_router(create_live_router(settings, detector, config_provider=provider,
+                                          session_factory=accounts[0] if accounts else None))
+
+    # Lets the React dev server (Vite, port 5173) call this API from the browser.
+    # Added last = outermost, so refusals (401, 403) also carry the headers the browser needs to read them.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
     return app
 
 
-app = create_app()
+
+def _accounts_from_environment():
+    """Login and database are on when ICBPS_DATABASE_URL is configured (see scripts/setup_database.py)."""
+    from icbps_pipeline import db as dbm
+    try:
+        url = dbm.database_url()
+    except RuntimeError:
+        print("WARNING: no database configured: the API runs WITHOUT login. Run scripts/setup_database.py.")
+        return None
+    import os
+    secret = os.environ.get("ICBPS_JWT_SECRET") or dbm.jwt_secret()
+    return dbm.make_session_factory(url), secret
+
+
+app = create_app(accounts=_accounts_from_environment())

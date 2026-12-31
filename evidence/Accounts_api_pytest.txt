@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-pipeline
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 11 items
+
+tests/test_accounts_api.py::test_health_and_login_are_open_but_everything_else_needs_a_token PASSED [  9%]
+tests/test_accounts_api.py::test_login_gives_a_token_and_wrong_password_is_refused_and_logged PASSED [ 18%]
+tests/test_accounts_api.py::test_forged_expired_and_wrong_secret_tokens_are_refused PASSED [ 27%]
+tests/test_accounts_api.py::test_token_in_the_query_is_accepted_for_image_tags PASSED [ 36%]
+tests/test_accounts_api.py::test_passwords_are_stored_hashed PASSED      [ 45%]
+tests/test_accounts_api.py::test_only_an_admin_reaches_the_log_users_and_settings_changes PASSED [ 54%]
+tests/test_accounts_api.py::test_settings_are_validated_and_saved PASSED [ 63%]
+tests/test_accounts_api.py::test_creating_users PASSED                   [ 72%]
+tests/test_accounts_api.py::test_actions_are_written_to_the_activity_log PASSED [ 81%]
+tests/test_accounts_api.py::test_generate_alert_needs_the_risk_result_first PASSED [ 90%]
+tests/test_accounts_api.py::test_alerts_are_stored_replaced_not_duplicated_and_follow_the_saved_cooldown PASSED [100%]
+
+============================== warnings summary ===============================
+..\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_accounts_api.py::test_forged_expired_and_wrong_secret_tokens_are_refused
+  D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 14 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 11 passed, 2 warnings in 21.74s =======================
