@@ -1,0 +1,66 @@
+REAL people in STAGED experiments (Juelich), 29 runs, 60 minutes, every run tested by a model that never saw it.
+Positions come from the archive, not from YOLO. '44 % missed' removes 44 % of the people at random (simulated misses).
+
+CONGESTION: areas where it is NOT happening now; will it be on in 3 / 5 / 10 s?   AUC (0.5 = guessing) | average precision
+  every area, also empty floor (easy)
+                          share that turn on: 1.9%  2.6%  3.7%
+ConvLSTM                    0.964   0.965   0.969   |   0.277   0.352   0.469
+simple (12 numbers)         0.948   0.947   0.950   |   0.234   0.308   0.422
+crowded now                 0.921   0.923   0.927   |   0.137   0.182   0.251
+ConvLSTM, 44 % missed       0.956   0.957   0.959   |   0.260   0.328   0.416
+
+OPPOSING FLOW: areas where it is NOT happening now; will it be on in 3 / 5 / 10 s?   AUC (0.5 = guessing) | average precision
+  every area, also empty floor (easy)
+                          share that turn on: 3.0%  3.5%  4.0%
+ConvLSTM                    0.923   0.922   0.922   |   0.241   0.265   0.295
+simple (12 numbers)         0.889   0.888   0.887   |   0.196   0.217   0.238
+crowded now                 0.800   0.808   0.817   |   0.079   0.095   0.114
+ConvLSTM, 44 % missed       0.916   0.915   0.915   |   0.221   0.247   0.275
+
+STANDSTILL: areas where it is NOT happening now; will it be on in 3 / 5 / 10 s?   AUC (0.5 = guessing) | average precision
+  every area, also empty floor (easy)
+                          share that turn on: 1.8%  2.2%  2.6%
+ConvLSTM                    0.929   0.930   0.928   |   0.234   0.281   0.318
+simple (12 numbers)         0.857   0.852   0.844   |   0.088   0.100   0.112
+crowded now                 0.634   0.638   0.643   |   0.024   0.030   0.037
+ConvLSTM, 44 % missed       0.937   0.936   0.933   |   0.266   0.312   0.350
+
+CONGESTION: areas where it is NOT happening now; will it be on in 3 / 5 / 10 s?   AUC (0.5 = guessing) | average precision
+  only areas that already hold 5 or more people (the fair test)
+                          share that turn on: 6.5%  8.7%  12.5%
+ConvLSTM                    0.878   0.880   0.889   |   0.280   0.356   0.474
+simple (12 numbers)         0.844   0.842   0.852   |   0.241   0.318   0.441
+crowded now                 0.720   0.724   0.736   |   0.138   0.182   0.252
+ConvLSTM, 44 % missed       0.851   0.850   0.853   |   0.261   0.330   0.419
+
+OPPOSING FLOW: areas where it is NOT happening now; will it be on in 3 / 5 / 10 s?   AUC (0.5 = guessing) | average precision
+  only areas that already hold 5 or more people (the fair test)
+                          share that turn on: 6.5%  7.7%  8.9%
+ConvLSTM                    0.833   0.830   0.829   |   0.248   0.276   0.310
+simple (12 numbers)         0.780   0.773   0.768   |   0.205   0.228   0.252
+crowded now                 0.603   0.611   0.620   |   0.083   0.100   0.119
+ConvLSTM, 44 % missed       0.832   0.827   0.822   |   0.230   0.258   0.288
+
+STANDSTILL: areas where it is NOT happening now; will it be on in 3 / 5 / 10 s?   AUC (0.5 = guessing) | average precision
+  only areas that already hold 5 or more people (the fair test)
+                          share that turn on: 2.6%  3.2%  4.0%
+ConvLSTM                    0.909   0.908   0.903   |   0.221   0.270   0.313
+simple (12 numbers)         0.863   0.857   0.847   |   0.104   0.119   0.134
+crowded now                 0.367   0.377   0.387   |   0.022   0.028   0.036
+ConvLSTM, 44 % missed       0.921   0.920   0.915   |   0.283   0.338   0.381
+
+CONGESTION, whole scene: warning before it first appears anywhere. 13 runs where it starts later, 5 runs where it never starts.
+The alarm level for each run is chosen on the OTHER runs (wrongly on in at most 10 % of their quiet time).
+method (looks ahead)               >=3 s  >=5 s  >=10 s  typical  wrongly on   each run (s)
+ConvLSTM (3 s)                       62%    46%     23%    4.5 s         10%   11 2 4 8 9 2 0 2 32 14 8 4 2
+ConvLSTM (5 s)                       62%    46%     23%    4.5 s         10%   15 2 4 8 9 2 0 2 32 14 8 4 2
+ConvLSTM (10 s)                      62%    54%     23%    5.5 s          9%   16 2 4 8 9 2 0 2 34 14 8 6 0
+simple (12 numbers) (3 s)            69%    62%     31%    7.5 s         10%   16 2 4 8 9 2 24 2 25 15 8 8 2
+simple (12 numbers) (5 s)            62%    54%     23%    7.5 s          8%   16 2 4 8 9 2 0 2 24 14 8 8 2
+simple (12 numbers) (10 s)           62%    62%     23%    7.5 s          9%   16 2 5 8 9 2 0 2 31 14 8 8 2
+crowded now (3 s)                    62%    62%     31%    8.0 s         11%   19 2 10 8 9 2 0 2 26 38 7 18 0
+crowded now (5 s)                    62%    62%     31%    8.0 s         11%   19 2 10 8 9 2 0 2 26 38 7 18 0
+crowded now (10 s)                   62%    62%     31%    8.0 s         11%   19 2 10 8 9 2 0 2 26 38 7 18 0
+ConvLSTM, 44 % missed (3 s)          62%    54%     23%    5.0 s         11%   16 2 3 8 9 2 0 1 32 14 8 5 0
+ConvLSTM, 44 % missed (5 s)          62%    46%     23%    4.5 s         11%   16 2 3 8 9 2 0 2 32 14 8 4 0
+ConvLSTM, 44 % missed (10 s)         54%    46%     23%    4.0 s          8%   16 2 0 8 9 2 0 2 33 14 8 4 0

@@ -1,0 +1,28 @@
+bi_corr_400_a_01   real   55.7  found   62.1  heads found 99%  detections that are right 89%
+bi_corr_400_a_02   real   89.5  found   92.5  heads found 99%  detections that are right 96%
+bi_corr_400_a_04   real  109.8  found  113.4  heads found 99%  detections that are right 96%
+bi_corr_400_b_01   real   12.6  found   16.9  heads found 99%  detections that are right 74%
+bi_corr_400_b_02   real   20.7  found   22.6  heads found 99%  detections that are right 90%
+bi_corr_400_b_03   real   33.9  found   38.9  heads found 100%  detections that are right 87%
+bi_corr_400_b_04   real   77.9  found   82.5  heads found 99%  detections that are right 94%
+bi_corr_400_b_05   real   86.3  found   91.0  heads found 99%  detections that are right 94%
+bi_corr_400_b_06   real  104.4  found  108.1  heads found 99%  detections that are right 96%
+bi_corr_400_b_07   real  108.1  found  109.7  heads found 99%  detections that are right 97%
+bi_corr_400_b_08   real  124.4  found  125.9  heads found 99%  detections that are right 97%
+bi_corr_400_b_10   real   82.6  found   89.0  heads found 99%  detections that are right 92%
+UNSEEN videos, straight-down camera, people wear light caps: 12 runs, 32 minutes. One detection per head, at most 25 cm away.
+heads found 99.1%, detections that are right 94.8%; people per picture: real 84.9, found 88.7, average counting error 4.0
+
+Will an area that is still calm (5 or more people in it) turn on in 3 / 5 / 10 s?   AUC (0.5 = guessing) | average precision
+CONGESTION
+  ConvLSTM, exact positions      0.836   0.832   0.833   |   0.284   0.358   0.471
+  ConvLSTM, VIDEO ONLY           0.790   0.788   0.792   |   0.239   0.306   0.407
+  simple method, VIDEO ONLY      0.757   0.755   0.766   |   0.209   0.278   0.398
+OPPOSING FLOW
+  ConvLSTM, exact positions      0.706   0.698   0.693   |   0.270   0.301   0.337
+  ConvLSTM, VIDEO ONLY           0.696   0.689   0.678   |   0.256   0.285   0.316
+  simple method, VIDEO ONLY      0.680   0.676   0.671   |   0.248   0.280   0.314
+STANDSTILL
+  ConvLSTM, exact positions      0.825   0.817   0.803   |   0.046   0.048   0.054
+  ConvLSTM, VIDEO ONLY           0.812   0.799   0.784   |   0.046   0.046   0.050
+  simple method, VIDEO ONLY      0.800   0.787   0.771   |   0.042   0.043   0.048

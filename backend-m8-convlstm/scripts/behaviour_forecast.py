@@ -1,10 +1,11 @@
-"""Can a ConvLSTM say 3, 5 and 10 s EARLY where congestion and opposing flow will be? Real people, Juelich experiments.
+"""Can a ConvLSTM say 3, 5 and 10 s EARLY where congestion, opposing flow and standstill will be? Real people, Juelich experiments.
 
   python behaviour_forecast.py prepare            position files -> maps and labels (data/juelich/behaviour.npz)
   python behaviour_forecast.py train --fold 0     trains without the runs of that fold
   python behaviour_forecast.py report             scores on the held-back runs, against simple methods
 
 Input: 8 s of the pipeline's three maps. Output: per 3x3 block of cells, the chance that the behaviour is on in 3, 5, 10 s.
+Version 2: the ConvLSTM starts from the answer of the simple method and learns only the correction.
 LIMITS: staged experiments, filmed from above, positions measured by the archive (not YOLO), test runs are in the same halls.
 """
 from __future__ import annotations
@@ -23,6 +24,7 @@ from m8_convlstm import behaviour as bh  # noqa: E402
 
 SETS, STORE, OUT = ROOT / "data/juelich/sets/traj", ROOT / "data/juelich/behaviour.npz", ROOT / "data/models/behaviour"
 MEMORY, HORIZONS, FOLDS, FLOW = 16, (3, 5, 10), 5, 100.0      # memory in steps (8 s), horizons in seconds
+KINDS = len(bh.BEHAVIOURS)
 MISS = 0.44                                                   # share of people our YOLO missed on the Mall pictures
 
 
@@ -32,7 +34,7 @@ def one_run(job):
 
 
 def prepare():
-    jobs = [(p, 16. if "2009" in str(p) else 25., "2009" in str(p)) for p in sorted(SETS.rglob("*.txt")) if "singlefile" not in str(p)]
+    jobs = [(p, 16. if "2009" in str(p) or "ring_" in p.name else 25., "2009" in str(p)) for p in sorted(SETS.rglob("*.txt")) if "PHASE" not in p.name or "ring_" in p.name]
     with Pool(4) as pool: done = pool.map(one_run, jobs, chunksize=1)
     out = {"names": np.array([j[0].stem for j in jobs])}
     for i, (m, s, y) in enumerate(done): out |= {f"maps{i}": m, f"missed{i}": s, f"labels{i}": y}
@@ -65,19 +67,21 @@ def make_net():
     class Net(nn.Module):
         def __init__(self, hidden=16):
             super().__init__(); self.a, self.b = ConvLSTMCell(3, hidden), ConvLSTMCell(hidden, hidden)
-            self.out = nn.Sequential(nn.Conv2d(hidden + 3, 32, 3), nn.ReLU(), nn.Dropout2d(.1), nn.Conv2d(32, 2 * len(HORIZONS), 1))   # 9x16 -> 7x14 blocks
+            self.out = nn.Sequential(nn.Conv2d(hidden + 3, 32, 3), nn.ReLU(), nn.Dropout2d(.1), nn.Conv2d(32, KINDS * len(HORIZONS), 1))   # 9x16 -> 7x14 blocks
 
-        def forward(self, x):
+            nn.init.zeros_(self.out[-1].weight); nn.init.zeros_(self.out[-1].bias)      # start exactly at the simple method
+
+        def forward(self, x, simple):
             x = torch.cat([x[:, :, :1], x[:, :, 1:] * FLOW], 2); z = x.new_zeros(len(x), self.a.hidden, *x.shape[-2:]); s, q = (z, z), (z, z)
             for t in range(x.shape[1]): s = self.a(x[:, t], s); q = self.b(s[0], q)
-            return self.out(torch.cat([q[0], x[:, -1]], 1)).view(len(x), len(HORIZONS), 2, 7, 14)
+            return self.out(torch.cat([q[0], x[:, -1]], 1)).view(len(x), len(HORIZONS), KINDS, 7, 14) + simple
     return Net()
 
 
-def predict(net, x):
+def predict(net, x, line):
     import torch
     net.eval()
-    with torch.no_grad(): return np.concatenate([torch.sigmoid(net(torch.from_numpy(x[i:i + 64]))).numpy() for i in range(0, len(x), 64)])
+    with torch.no_grad(): return np.concatenate([torch.sigmoid(net(torch.from_numpy(x[i:i + 64]), line(x[i:i + 64]))).numpy() for i in range(0, len(x), 64)])
 
 
 def train(fold, steps):
@@ -85,16 +89,17 @@ def train(fold, steps):
     torch.set_flush_denormal(True)      # near-zero map values make a CPU many times slower
     torch.set_num_threads(1); torch.manual_seed(fold); rng = np.random.default_rng(fold); names, maps, y = load(); f = fold_of(names)
     parts = [cut(maps[i], y[i], ends(len(maps[i]))) for i in range(len(names)) if f[i] != fold]; x, t = (np.concatenate(p) for p in zip(*parts))
-    net = make_net(); opt = torch.optim.Adam(net.parameters(), 2e-3, weight_decay=1e-5); start = time.time(); losses = []
+    calm = 1 - .8 * np.stack([y_now for i in range(len(names)) if f[i] != fold for y_now in y[i][ends(len(maps[i]))]])     # areas already 'on' count less
+    line = fit_simple(names, maps, y, fold); net = make_net(); opt = torch.optim.Adam(net.parameters(), 2e-3, weight_decay=1e-5); start = time.time(); losses = []
     for s in range(steps):
         for g in opt.param_groups: g["lr"] = 2e-3 * (.03 + .97 * (1 + np.cos(np.pi * s / steps)) / 2)
-        i = rng.integers(len(x), size=24); a, b = x[i].copy(), t[i]
-        if rng.random() < .5: a, b = a[..., ::-1].copy(), b[..., ::-1].copy(); a[:, :, 1] *= -1
-        if rng.random() < .5: a, b = a[..., ::-1, :].copy(), b[..., ::-1, :].copy(); a[:, :, 2] *= -1
+        i = rng.integers(len(x), size=24); a, b, w = x[i].copy(), t[i], calm[i]
+        if rng.random() < .5: a, b = a[..., ::-1].copy(), b[..., ::-1].copy(); w = w[..., ::-1].copy(); a[:, :, 1] *= -1
+        if rng.random() < .5: a, b = a[..., ::-1, :].copy(), b[..., ::-1, :].copy(); w = w[..., ::-1, :].copy(); a[:, :, 2] *= -1
         if rng.random() < .5: a[:, :, 0] *= rng.uniform(.5, 1)               # a detector that misses people
-        net.train(); loss = torch.nn.functional.binary_cross_entropy_with_logits(net(torch.from_numpy(a)), torch.from_numpy(b))
+        net.train(); loss = torch.nn.functional.binary_cross_entropy_with_logits(net(torch.from_numpy(a), line(a)), torch.from_numpy(b), weight=torch.from_numpy(w[:, None]).float())
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.); opt.step(); losses.append(loss.item())
-    OUT.mkdir(parents=True, exist_ok=True); torch.save(net.state_dict(), OUT / f"fold{fold}.pt")
+    OUT.mkdir(parents=True, exist_ok=True); torch.save(net.state_dict(), OUT / f"v2_fold{fold}.pt")
     print(f"fold {fold}: {len(x)} windows, {steps} steps, {time.time() - start:.0f} s, loss {np.mean(losses[:50]):.3f} -> {np.mean(losses[-50:]):.3f}", flush=True)
 
 
@@ -113,12 +118,12 @@ def fit_simple(names, maps, y, fold):
     """Logistic regression on the numbers above, one per horizon and behaviour (trained on the same runs)."""
     import torch
     torch.manual_seed(0); f = fold_of(names); p = [cut(maps[i], y[i], ends(len(maps[i]))[::3]) for i in range(len(names)) if f[i] != fold]; x, t = (np.concatenate(q) for q in zip(*p))
-    a = simple_numbers(x).reshape(-1, 12); m, s = a.mean(0), a.std(0) + 1e-6; a = torch.from_numpy((a - m) / s).float(); t = torch.from_numpy(t.transpose(0, 3, 4, 1, 2).reshape(-1, 6))
-    line = torch.nn.Linear(12, 6); opt = torch.optim.LBFGS(line.parameters(), max_iter=80)
+    a = simple_numbers(x).reshape(-1, 12); m, s = a.mean(0), a.std(0) + 1e-6; a = torch.from_numpy((a - m) / s).float(); t = torch.from_numpy(t.transpose(0, 3, 4, 1, 2).reshape(-1, KINDS * len(HORIZONS)))
+    line = torch.nn.Linear(12, KINDS * len(HORIZONS)); opt = torch.optim.LBFGS(line.parameters(), max_iter=80)
     def step(): opt.zero_grad(); l = torch.nn.functional.binary_cross_entropy_with_logits(line(a), t); l.backward(); return l
     opt.step(step)
     def use(q):
-        with torch.no_grad(): return torch.sigmoid(line(torch.from_numpy((simple_numbers(q) - m) / s).float())).numpy().reshape(len(q), 7, 14, 3, 2).transpose(0, 3, 4, 1, 2)
+        with torch.no_grad(): return line(torch.from_numpy((simple_numbers(q) - m) / s).float()).view(len(q), 7, 14, len(HORIZONS), KINDS).permute(0, 3, 4, 1, 2)     # logits
     return use
 
 
@@ -152,12 +157,12 @@ def warning(score, e, start, level):
 
 def report():
     import torch
-    torch.set_flush_denormal(True); torch.set_num_threads(4); names, maps, y = load(); _, missed, _ = load("missed"); f = fold_of(names); methods = {"ConvLSTM": [], "simple (12 numbers)": [], "crowded now": [], "ConvLSTM, 44 % missed": []}; T, E, calm = [], [], []
+    torch.set_flush_denormal(True); torch.set_num_threads(2); names, maps, y = load(); _, missed, _ = load("missed"); f = fold_of(names); methods = {"ConvLSTM": [], "simple (12 numbers)": [], "crowded now": [], "ConvLSTM, 44 % missed": []}; T, E, calm = [], [], []
     for k in range(FOLDS):
-        net = make_net(); net.load_state_dict(torch.load(OUT / f"fold{k}.pt", weights_only=True)); line = fit_simple(names, maps, y, k)
+        net = make_net(); net.load_state_dict(torch.load(OUT / f"v2_fold{k}.pt", weights_only=True)); line = fit_simple(names, maps, y, k)
         for i in np.flatnonzero(f == k):
             e = ends(len(maps[i])); x, t = cut(maps[i], y[i], e); q, _ = cut(missed[i], y[i], e); n = simple_numbers(x)[..., 0]
-            methods["ConvLSTM"].append(predict(net, x)); methods["simple (12 numbers)"].append(line(x)); methods["crowded now"].append(np.broadcast_to(n[:, None, None], t.shape)); methods["ConvLSTM, 44 % missed"].append(predict(net, q))
+            methods["ConvLSTM"].append(predict(net, x, line)); methods["simple (12 numbers)"].append(torch.sigmoid(line(x)).numpy()); methods["crowded now"].append(np.broadcast_to(n[:, None, None], t.shape)); methods["ConvLSTM, 44 % missed"].append(predict(net, q, line))
             T.append(t > .5); E.append((i, e)); calm.append(~(y[i][e] | y[i][e - 1])[:, None].repeat(3, 1))
     print(f"REAL people in STAGED experiments (Juelich), {len(names)} runs, {sum(map(len, maps)) / bh.RATE / 60:.0f} minutes, every run tested by a model that never saw it.\nPositions come from the archive, not from YOLO. '44 % missed' removes 44 % of the people at random (simulated misses).")
     t, c = np.concatenate(T), np.concatenate(calm)
@@ -179,9 +184,29 @@ def report():
                 l, w, q = R[a][max(good)[1]]; F += w; Q += q
                 if l is not None: L.append(l)
             L = np.array(L); print(f"{m + f' ({HORIZONS[h]} s)':33}{(L >= 3).mean():>7.0%}{(L >= 5).mean():>7.0%}{(L >= 10).mean():>8.0%}{np.median(L):>7.1f} s{F / Q:>12.0%}   " + " ".join(f"{v:.0f}" for v in L))
-    np.savez_compressed(OUT / "tested.npz", **{f"p{E[j][0]}": methods["ConvLSTM"][j] for j in range(len(E))})
+    short = dict(zip(methods, ("net", "simple", "crowded", "missed")))
+    np.savez_compressed(OUT / "tested.npz", **{f"{short[m]}{E[j][0]}": v[j].astype(np.float32) for m, v in methods.items() for j in range(len(E))}, **{f"truth{E[j][0]}": T[j] for j in range(len(E))}, **{f"calm{E[j][0]}": calm[j] for j in range(len(E))})
+
+
+def draw_again(a, b, truth, rng, times=300):
+    """a, b, truth: lists with one array per RUN. Draws whole runs again and again. -> 95 % range of AUC(a) - AUC(b), share of draws where a wins"""
+    d = []
+    while len(d) < times:
+        i = rng.integers(len(a), size=len(a)); t = np.concatenate([truth[k] for k in i])
+        if t.any() and not t.all(): d.append(auc(np.concatenate([a[k] for k in i]), t) - auc(np.concatenate([b[k] for k in i]), t))
+    return np.percentile(d, [2.5, 97.5]), np.mean(np.array(d) > 0)
+
+
+def luck():
+    """Is ConvLSTM > simple method just luck of these runs? Areas with 5 or more people, calm now."""
+    z = np.load(OUT / "tested.npz"); n = sum(k.startswith("truth") for k in z.files); rng = np.random.default_rng(0); keep = [z[f"calm{i}"] & (z[f"crowded{i}"] >= 5) for i in range(n)]
+    print("ConvLSTM minus simple method (AUC). Whole runs are drawn again 300 times; a range above 0 means: not explained by the luck of which runs we have.")
+    for b, name in enumerate(bh.BEHAVIOURS):
+        for h, sec in enumerate(HORIZONS):
+            pick = lambda k: [z[f"{k}{i}"][:, h, b][keep[i][:, h, b]] for i in range(n)]; a, c, t = pick("net"), pick("simple"), pick("truth"); r, w = draw_again(a, c, t, rng)
+            print(f"{name:14}{sec:>3} s   {auc(np.concatenate(a), np.concatenate(t)) - auc(np.concatenate(c), np.concatenate(t)):+.3f}   range {r[0]:+.3f} to {r[1]:+.3f}   better in {w:.0%} of the draws", flush=True)
 
 
 if __name__ == "__main__":
-    q = argparse.ArgumentParser(); q.add_argument("what", choices=["prepare", "train", "report"]); q.add_argument("--fold", type=int, default=0); q.add_argument("--steps", type=int, default=900); a = q.parse_args()
-    prepare() if a.what == "prepare" else train(a.fold, a.steps) if a.what == "train" else report()
+    q = argparse.ArgumentParser(); q.add_argument("what", choices=["prepare", "train", "report", "luck"]); q.add_argument("--fold", type=int, default=0); q.add_argument("--steps", type=int, default=1200); a = q.parse_args()
+    prepare() if a.what == "prepare" else train(a.fold, a.steps) if a.what == "train" else luck() if a.what == "luck" else report()

@@ -1,0 +1,11 @@
+unchanged copy (must pass)                     passed   20 passed in 8.40s
+eye: picture not mirrored                      CAUGHT   2 failed, 18 passed in 8.40s
+eye: lens curve ignored                        CAUGHT   2 failed, 18 passed in 8.37s
+eye: one detection counts for many heads       CAUGHT   1 failed, 19 passed in 7.75s
+eye: movement direction reversed               CAUGHT   1 failed, 19 passed in 7.89s
+eye: speed ignores the time between pictures   CAUGHT   1 failed, 19 passed in 7.98s
+eye: trains on its test runs                   CAUGHT   1 failed, 19 passed in 7.83s
+standstill ignores speed                       CAUGHT   1 failed, 19 passed in 7.78s
+standstill counts one person                   CAUGHT   1 failed, 19 passed in 7.78s
+luck check draws single runs only once         CAUGHT   1 failed, 19 passed in 7.24s
+version 2 forgets the simple method            CAUGHT   1 failed, 19 passed in 7.33s

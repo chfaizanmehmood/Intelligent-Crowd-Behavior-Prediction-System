@@ -27,6 +27,10 @@ def test_congestion_needs_many_people_and_slow_walking():
     assert not happening(crowd(6, .2), 0)        # slow but few
 
 
+def test_standstill_needs_a_stopped_group():
+    assert happening(crowd(5, .05), 2) and not happening(crowd(5, .5), 2) and not happening(crowd(2, .0), 2)
+
+
 def test_opposing_flow_needs_two_real_directions():
     both = np.where(np.arange(20) % 2, 1., -1.)
     assert happening(crowd(20, both), 1)
@@ -82,4 +86,9 @@ def test_warning_time_and_wrong_alarms():
 
 def test_network_gives_one_answer_per_block():
     import torch
-    assert bf.make_net()(torch.zeros(2, bf.MEMORY, 3, 9, 16)).shape == (2, 3, 2, 7, 14)
+    assert bf.make_net()(torch.zeros(2, bf.MEMORY, 3, 9, 16), 0).shape == (2, 3, 3, 7, 14)
+
+
+def test_untrained_network_repeats_the_simple_method():
+    import torch
+    simple = torch.randn(2, 3, 3, 7, 14); assert torch.allclose(bf.make_net().eval()(torch.rand(2, bf.MEMORY, 3, 9, 16), simple), simple)

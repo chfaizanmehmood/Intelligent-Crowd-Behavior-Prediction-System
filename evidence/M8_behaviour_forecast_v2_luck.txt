@@ -1,0 +1,10 @@
+ConvLSTM minus simple method (AUC). Whole runs are drawn again 300 times; a range above 0 means: not explained by the luck of which runs we have.
+congestion      3 s   +0.035   range +0.017 to +0.048   better in 100% of the draws
+congestion      5 s   +0.038   range +0.024 to +0.051   better in 100% of the draws
+congestion     10 s   +0.037   range +0.020 to +0.052   better in 100% of the draws
+opposing flow   3 s   +0.054   range +0.024 to +0.098   better in 100% of the draws
+opposing flow   5 s   +0.057   range +0.025 to +0.110   better in 100% of the draws
+opposing flow  10 s   +0.061   range +0.023 to +0.116   better in 100% of the draws
+standstill      3 s   +0.046   range +0.029 to +0.064   better in 100% of the draws
+standstill      5 s   +0.051   range +0.029 to +0.070   better in 100% of the draws
+standstill     10 s   +0.056   range +0.035 to +0.080   better in 100% of the draws

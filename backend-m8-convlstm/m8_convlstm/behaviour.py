@@ -1,4 +1,4 @@
-"""Labels for behaviours that BUILD UP: congestion and opposing flow, from recorded positions of real people.
+"""Labels for behaviours that BUILD UP or SPREAD: congestion, opposing flow and standstill, from recorded positions of real people.
 
 Data: Juelich pedestrian experiments (staged, filmed from above, every person's position is known, CC BY 4.0).
 From the positions we make the same three maps the pipeline makes (density, flow-x, flow-y) on the pooled 9x16 grid,
@@ -17,11 +17,12 @@ from m8_convlstm.forecast import GRID, pool_sum, splat
 RATE = 2                    # maps per second
 VIEW = (16.0, 9.0)          # metres seen by the picture (one pooled cell = 1 m)
 BLOCK = 3                   # a block is 3x3 pooled cells
-BEHAVIOURS = ("congestion", "opposing flow")
+BEHAVIOURS = ("congestion", "opposing flow", "standstill")
 MIN_PEOPLE = 9.0            # congestion: at least this many people in the block ...
 SLOW = 0.45                 # ... moving on average at most this fast (m/s). Free walking is about 1.3 m/s.
 OPP_PEOPLE = 5.0            # opposing flow: at least this many moving people in the block (as in M6) ...
 OPP_SHARE = 0.25            # ... with each direction holding at least a quarter of them (as in M6)
+STILL_PEOPLE, STILL = 3.0, 0.15   # standstill (the "stop" of stop-and-go): 3 or more people, on average at most 0.15 m/s
 MOVING = 0.2                # m/s: below this a person counts as standing
 HOLD = 2                    # steps in a row (1 s) before it counts, so one odd moment is no event
 
@@ -95,7 +96,8 @@ def held(on: np.ndarray, steps: int = HOLD) -> np.ndarray:
 
 
 def labels(num: dict) -> np.ndarray:
-    """-> (steps, 2 behaviours, 7, 14) True where it is happening."""
+    """-> (steps, 3 behaviours, 7, 14) True where it is happening."""
     congestion = (num["people"] >= MIN_PEOPLE) & (num["speed"] <= SLOW)
     opposing = (num["moving"] >= OPP_PEOPLE) & (num["share"] >= OPP_SHARE)
-    return np.stack([held(congestion), held(opposing)], 1)
+    still = (num["people"] >= STILL_PEOPLE) & (num["speed"] <= STILL)
+    return np.stack([held(congestion), held(opposing), held(still)], 1)

@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-m8-convlstm
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_behaviour_forecast.py::test_congestion_needs_many_people_and_slow_walking PASSED [  5%]
+tests/test_behaviour_forecast.py::test_standstill_needs_a_stopped_group PASSED [ 10%]
+tests/test_behaviour_forecast.py::test_opposing_flow_needs_two_real_directions PASSED [ 15%]
+tests/test_behaviour_forecast.py::test_one_odd_moment_is_not_an_event PASSED [ 20%]
+tests/test_behaviour_forecast.py::test_input_never_uses_the_future PASSED [ 25%]
+tests/test_behaviour_forecast.py::test_maps_keep_people_and_direction PASSED [ 30%]
+tests/test_behaviour_forecast.py::test_target_is_exactly_h_seconds_later PASSED [ 35%]
+tests/test_behaviour_forecast.py::test_no_run_is_in_training_and_test PASSED [ 40%]
+tests/test_behaviour_forecast.py::test_auc_and_precision PASSED          [ 45%]
+tests/test_behaviour_forecast.py::test_first_start PASSED                [ 50%]
+tests/test_behaviour_forecast.py::test_warning_time_and_wrong_alarms PASSED [ 55%]
+tests/test_behaviour_forecast.py::test_network_gives_one_answer_per_block PASSED [ 60%]
+tests/test_behaviour_forecast.py::test_untrained_network_repeats_the_simple_method PASSED [ 65%]
+tests/test_overhead_eye.py::test_floor_to_picture_and_back PASSED        [ 70%]
+tests/test_overhead_eye.py::test_picture_is_mirrored_and_curved PASSED   [ 75%]
+tests/test_overhead_eye.py::test_heads_come_back_from_their_heat_map PASSED [ 80%]
+tests/test_overhead_eye.py::test_one_detection_cannot_count_for_two_heads PASSED [ 85%]
+tests/test_overhead_eye.py::test_movement_has_the_right_direction_and_size PASSED [ 90%]
+tests/test_overhead_eye.py::test_eye_never_trains_on_its_test_runs PASSED [ 95%]
+tests/test_overhead_eye.py::test_luck_check_knows_a_tie_from_a_win PASSED [100%]
+
+============================= 20 passed in 5.31s ==============================
