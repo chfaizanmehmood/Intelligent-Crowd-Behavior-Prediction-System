@@ -1,0 +1,17 @@
+Reports: deliberate faults, 2026-12-27 00:40
+FAULT: two days are enough for a pattern
+FAILED tests/test_reports_api.py::test_two_days_are_not_enough_to_call_it_a_pattern
+1 failed, 6 passed, 1 warning in 11.44s
+FAULT: the time zone is ignored
+FAILED tests/test_reports_api.py::test_an_hour_that_is_unsafe_on_most_days_is_reported_as_a_pattern
+FAILED tests/test_reports_api.py::test_a_single_weekday_can_be_a_pattern_when_the_hour_in_general_is_calm
+FAILED tests/test_reports_api.py::test_the_recording_time_decides_not_the_upload_time_and_hours_follow_the_time_zone
+3 failed, 4 passed, 1 warning in 11.73s
+FAULT: days counted per video instead of per date
+FAILED tests/test_reports_api.py::test_two_days_are_not_enough_to_call_it_a_pattern
+1 failed, 6 passed, 1 warning in 13.20s
+FAULT: answers matched without the kind of alert
+FAILED tests/test_reports_api.py::test_an_answer_to_an_alert_survives_a_new_analysis_and_can_be_changed
+1 failed, 6 passed, 1 warning in 11.37s
+RESTORED
+7 passed, 1 warning in 11.44s
