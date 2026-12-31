@@ -1,0 +1,9 @@
+unchanged copy (must pass)                     passed   11 passed in 16.13s
+congestion ignores speed                       CAUGHT   1 failed, 10 passed in 15.64s
+congestion ignores the number of people        CAUGHT   1 failed, 10 passed in 15.99s
+opposing flow accepts one direction            CAUGHT   1 failed, 10 passed in 16.18s
+one odd moment counts as event                 CAUGHT   1 failed, 10 passed in 16.52s
+input looks into the future                    CAUGHT   1 failed, 10 passed in 16.60s
+target 1 step too early                        CAUGHT   1 failed, 10 passed in 13.99s
+a gap in the alarm still counts as warning     CAUGHT   1 failed, 10 passed in 13.80s
+a run can be in training and test              CAUGHT   1 failed, 10 passed in 13.87s

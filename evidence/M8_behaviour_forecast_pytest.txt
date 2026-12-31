@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\ICBPS\icbps-backend-m1-m2\.venv\Scripts\python.exe
+rootdir: D:\ICBPS\backend-m8-convlstm
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 11 items
+
+tests/test_behaviour_forecast.py::test_congestion_needs_many_people_and_slow_walking PASSED [  9%]
+tests/test_behaviour_forecast.py::test_opposing_flow_needs_two_real_directions PASSED [ 18%]
+tests/test_behaviour_forecast.py::test_one_odd_moment_is_not_an_event PASSED [ 27%]
+tests/test_behaviour_forecast.py::test_input_never_uses_the_future PASSED [ 36%]
+tests/test_behaviour_forecast.py::test_maps_keep_people_and_direction PASSED [ 45%]
+tests/test_behaviour_forecast.py::test_target_is_exactly_h_seconds_later PASSED [ 54%]
+tests/test_behaviour_forecast.py::test_no_run_is_in_training_and_test PASSED [ 63%]
+tests/test_behaviour_forecast.py::test_auc_and_precision PASSED          [ 72%]
+tests/test_behaviour_forecast.py::test_first_start PASSED                [ 81%]
+tests/test_behaviour_forecast.py::test_warning_time_and_wrong_alarms PASSED [ 90%]
+tests/test_behaviour_forecast.py::test_network_gives_one_answer_per_block PASSED [100%]
+
+============================= 11 passed in 5.01s ==============================
