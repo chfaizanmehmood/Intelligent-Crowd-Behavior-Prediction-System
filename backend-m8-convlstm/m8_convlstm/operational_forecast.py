@@ -12,7 +12,8 @@ from .forecast import GRID, POOL, STEPS_PER_SECOND, pool_sum
 
 # Only these four behaviours had coverage in every validation split.
 SUPPORTED = ALL[:4]
-MIN_COUNT = 5
+MIN_COUNT = 5  # original evaluation threshold
+PREVIEW_COUNT = 3  # provisional display only
 DEFAULT_BUNDLE = Path(__file__).resolve().parents[2] / "data/models/recovered/large_8s_real_corridor.pt"
 
 
@@ -48,9 +49,9 @@ def load_forecast(path=DEFAULT_BUNDLE):
     return Predictor(torch.load(path, map_location="cpu", weights_only=True))
 
 
-def peaks(scores, counts):
+def peaks(scores, counts, minimum=None):
     """Highest score per horizon and behaviour among blocks with enough observations."""
-    eligible = counts >= MIN_COUNT
+    eligible = counts >= (MIN_COUNT if minimum is None else minimum)
     if not eligible.any():
         return []
     rows = []
@@ -101,10 +102,13 @@ class Stream:
         if len(self.window) < self.model.memory:
             return None
         scores, counts = self.model.predict(np.stack(self.window)[None])
-        return {"timeS": round(float(seconds), 3), "peaks": peaks(scores[0], counts[0])}
+        maximum = float(counts[0].max())
+        minimum = MIN_COUNT if maximum >= MIN_COUNT else PREVIEW_COUNT
+        return {"timeS": round(float(seconds), 3), "peaks": peaks(scores[0], counts[0], minimum),
+                "provisional": PREVIEW_COUNT <= maximum < MIN_COUNT, "maxCount": round(maximum, 3)}
 
     def describe(self):
         return {"model": self.model.name, "historyS": self.model.memory / RATE,
                 "horizonsS": list(HORIZONS), "labels": list(SUPPORTED),
                 "grid": {"width": GRID[1] // POOL, "height": GRID[0] // POOL, "block": BLOCK},
-                "minimumPeople": MIN_COUNT, "experimental": True}
+                "minimumPeople": MIN_COUNT, "previewMinimum": PREVIEW_COUNT, "experimental": True}

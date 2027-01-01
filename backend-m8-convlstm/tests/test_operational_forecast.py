@@ -77,3 +77,19 @@ def test_loaded_forecast_needs_baseline_and_network(tmp_path):
         net.predict(x[:, 1:])
     with pytest.raises(ValueError):
         op.Predictor({**bundle, "horizons": [10, 5, 3]})
+
+
+@pytest.mark.parametrize("maximum,preview,shown", [(2.99,False,False),(3,True,True),(4.23,True,True),(5,False,True)])
+def test_coverage_fallback(maximum, preview, shown):
+    class Crowd(Probe):
+        def predict(self, x):
+            scores, counts = super().predict(x)
+            counts[0, 1, 2] = maximum
+            scores[0, :, :, 1, 2] = .42
+            return scores, counts
+    stream = op.Stream(Crowd())
+    for i in range(1, 17):
+        row = stream.push(i / 2, np.zeros((3, 18, 32)))
+    assert row["provisional"] == preview and bool(row["peaks"]) == shown
+    if shown:
+        assert row["peaks"][0][2]["score"] == .42

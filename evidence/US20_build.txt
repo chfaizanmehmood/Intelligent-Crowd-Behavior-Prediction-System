@@ -1,0 +1,15 @@
+npm notice run intelligent-crowd-behavior-prediction-system@1.0.0 build
+npm notice run tsc && vite build --outDir ../tmp/us20-build
+vite v5.4.21 building for production...
+
+(!) outDir D:\ICBPS\tmp\us20-build is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+transforming...
+✓ 1533 modules transformed.
+rendering chunks...
+computing gzip size...
+../tmp/us20-build/index.html                   0.50 kB │ gzip:  0.32 kB
+../tmp/us20-build/assets/index-CzCMB5YH.css   54.35 kB │ gzip: 10.18 kB
+../tmp/us20-build/assets/index-XNyZs7wJ.js   277.38 kB │ gzip: 84.63 kB
+✓ built in 34.08s
