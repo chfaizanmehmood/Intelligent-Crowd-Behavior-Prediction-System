@@ -1,0 +1,1 @@
+PASS: rare-run test rejected the one-run threshold fit

@@ -1,0 +1,2066 @@
+[
+  {
+    "unit": "block",
+    "label": "congestion",
+    "horizon": 3,
+    "positive_runs": 21,
+    "negative_runs": 24,
+    "cutoff": 0.34899723529815674,
+    "validation": {
+      "n": 66823,
+      "positives": 4241,
+      "tp": 2298,
+      "fp": 3960,
+      "fn": 1943,
+      "accuracy": 0.911662,
+      "precision": 0.36721,
+      "recall": 0.541853,
+      "f1": 0.437756,
+      "specificity": 0.936723
+    },
+    "validation_old": {
+      "n": 66823,
+      "positives": 4241,
+      "tp": 2661,
+      "fp": 5454,
+      "fn": 1580,
+      "accuracy": 0.894737,
+      "precision": 0.327911,
+      "recall": 0.627446,
+      "f1": 0.430722,
+      "specificity": 0.91285
+    },
+    "test": {
+      "n": 85965,
+      "positives": 8541,
+      "tp": 4572,
+      "fp": 12757,
+      "fn": 3969,
+      "accuracy": 0.805432,
+      "precision": 0.263835,
+      "recall": 0.5353,
+      "f1": 0.35346,
+      "specificity": 0.835232
+    },
+    "test_old": {
+      "n": 85965,
+      "positives": 8541,
+      "tp": 5149,
+      "fp": 14917,
+      "fn": 3392,
+      "accuracy": 0.787018,
+      "precision": 0.256603,
+      "recall": 0.602857,
+      "f1": 0.359982,
+      "specificity": 0.807334
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "congestion",
+    "horizon": 3,
+    "positive_runs": 21,
+    "negative_runs": 10,
+    "cutoff": 0.43534,
+    "validation": {
+      "n": 3683,
+      "positives": 2993,
+      "tp": 2864,
+      "fp": 30,
+      "fn": 129,
+      "accuracy": 0.956829,
+      "precision": 0.989634,
+      "recall": 0.956899,
+      "f1": 0.972991,
+      "specificity": 0.956522
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 2993,
+      "tp": 2911,
+      "fp": 70,
+      "fn": 82,
+      "accuracy": 0.958729,
+      "precision": 0.976518,
+      "recall": 0.972603,
+      "f1": 0.974556,
+      "specificity": 0.898551
+    },
+    "test": {
+      "n": 4127,
+      "positives": 3139,
+      "tp": 3128,
+      "fp": 280,
+      "fn": 11,
+      "accuracy": 0.929489,
+      "precision": 0.91784,
+      "recall": 0.996496,
+      "f1": 0.955552,
+      "specificity": 0.716599
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 3139,
+      "tp": 3135,
+      "fp": 328,
+      "fn": 4,
+      "accuracy": 0.919554,
+      "precision": 0.905284,
+      "recall": 0.998726,
+      "f1": 0.949712,
+      "specificity": 0.668016
+    }
+  },
+  {
+    "unit": "block",
+    "label": "opposing flow",
+    "horizon": 3,
+    "positive_runs": 12,
+    "negative_runs": 24,
+    "cutoff": 0.17923347651958466,
+    "validation": {
+      "n": 118974,
+      "positives": 4392,
+      "tp": 2836,
+      "fp": 5361,
+      "fn": 1556,
+      "accuracy": 0.941861,
+      "precision": 0.34598,
+      "recall": 0.645719,
+      "f1": 0.450552,
+      "specificity": 0.953213
+    },
+    "validation_old": {
+      "n": 118974,
+      "positives": 4392,
+      "tp": 1851,
+      "fp": 2912,
+      "fn": 2541,
+      "accuracy": 0.954166,
+      "precision": 0.388621,
+      "recall": 0.421448,
+      "f1": 0.404369,
+      "specificity": 0.974586
+    },
+    "test": {
+      "n": 118022,
+      "positives": 16062,
+      "tp": 5229,
+      "fp": 8968,
+      "fn": 10833,
+      "accuracy": 0.832226,
+      "precision": 0.368317,
+      "recall": 0.325551,
+      "f1": 0.345616,
+      "specificity": 0.912044
+    },
+    "test_old": {
+      "n": 118022,
+      "positives": 16062,
+      "tp": 3260,
+      "fp": 4743,
+      "fn": 12802,
+      "accuracy": 0.851341,
+      "precision": 0.407347,
+      "recall": 0.202964,
+      "f1": 0.270933,
+      "specificity": 0.953482
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "opposing flow",
+    "horizon": 3,
+    "positive_runs": 12,
+    "negative_runs": 24,
+    "cutoff": 0.15207,
+    "validation": {
+      "n": 3683,
+      "positives": 933,
+      "tp": 894,
+      "fp": 24,
+      "fn": 39,
+      "accuracy": 0.982894,
+      "precision": 0.973856,
+      "recall": 0.958199,
+      "f1": 0.965964,
+      "specificity": 0.991273
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 933,
+      "tp": 891,
+      "fp": 19,
+      "fn": 42,
+      "accuracy": 0.983437,
+      "precision": 0.979121,
+      "recall": 0.954984,
+      "f1": 0.966902,
+      "specificity": 0.993091
+    },
+    "test": {
+      "n": 4127,
+      "positives": 4054,
+      "tp": 4053,
+      "fp": 65,
+      "fn": 1,
+      "accuracy": 0.984008,
+      "precision": 0.984216,
+      "recall": 0.999753,
+      "f1": 0.991924,
+      "specificity": 0.109589
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 4054,
+      "tp": 4048,
+      "fp": 58,
+      "fn": 6,
+      "accuracy": 0.984492,
+      "precision": 0.985874,
+      "recall": 0.99852,
+      "f1": 0.992157,
+      "specificity": 0.205479
+    }
+  },
+  {
+    "unit": "block",
+    "label": "standstill",
+    "horizon": 3,
+    "positive_runs": 21,
+    "negative_runs": 24,
+    "cutoff": 0.47308260202407837,
+    "validation": {
+      "n": 96492,
+      "positives": 8913,
+      "tp": 4401,
+      "fp": 7931,
+      "fn": 4512,
+      "accuracy": 0.871046,
+      "precision": 0.356876,
+      "recall": 0.493773,
+      "f1": 0.414309,
+      "specificity": 0.909442
+    },
+    "validation_old": {
+      "n": 96492,
+      "positives": 8913,
+      "tp": 6421,
+      "fp": 18485,
+      "fn": 2492,
+      "accuracy": 0.782604,
+      "precision": 0.257809,
+      "recall": 0.720408,
+      "f1": 0.379727,
+      "specificity": 0.788933
+    },
+    "test": {
+      "n": 205821,
+      "positives": 2060,
+      "tp": 1513,
+      "fp": 11020,
+      "fn": 547,
+      "accuracy": 0.943801,
+      "precision": 0.120721,
+      "recall": 0.734466,
+      "f1": 0.20736,
+      "specificity": 0.945917
+    },
+    "test_old": {
+      "n": 205821,
+      "positives": 2060,
+      "tp": 1743,
+      "fp": 18081,
+      "fn": 317,
+      "accuracy": 0.910612,
+      "precision": 0.087924,
+      "recall": 0.846117,
+      "f1": 0.159294,
+      "specificity": 0.911264
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "standstill",
+    "horizon": 3,
+    "positive_runs": 21,
+    "negative_runs": 22,
+    "cutoff": 0.42852,
+    "validation": {
+      "n": 3683,
+      "positives": 2507,
+      "tp": 2213,
+      "fp": 197,
+      "fn": 294,
+      "accuracy": 0.866685,
+      "precision": 0.918257,
+      "recall": 0.882728,
+      "f1": 0.900142,
+      "specificity": 0.832483
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 2507,
+      "tp": 2392,
+      "fp": 340,
+      "fn": 115,
+      "accuracy": 0.876459,
+      "precision": 0.875549,
+      "recall": 0.954128,
+      "f1": 0.913151,
+      "specificity": 0.710884
+    },
+    "test": {
+      "n": 4127,
+      "positives": 676,
+      "tp": 641,
+      "fp": 737,
+      "fn": 35,
+      "accuracy": 0.812939,
+      "precision": 0.465167,
+      "recall": 0.948225,
+      "f1": 0.624148,
+      "specificity": 0.786439
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 676,
+      "tp": 654,
+      "fp": 1100,
+      "fn": 22,
+      "accuracy": 0.728132,
+      "precision": 0.372862,
+      "recall": 0.967456,
+      "f1": 0.538272,
+      "specificity": 0.681252
+    }
+  },
+  {
+    "unit": "block",
+    "label": "density build-up",
+    "horizon": 3,
+    "positive_runs": 9,
+    "negative_runs": 24,
+    "cutoff": 0.16358686983585358,
+    "validation": {
+      "n": 129370,
+      "positives": 827,
+      "tp": 192,
+      "fp": 371,
+      "fn": 635,
+      "accuracy": 0.992224,
+      "precision": 0.34103,
+      "recall": 0.232164,
+      "f1": 0.276259,
+      "specificity": 0.997114
+    },
+    "validation_old": {
+      "n": 129370,
+      "positives": 827,
+      "tp": 127,
+      "fp": 113,
+      "fn": 700,
+      "accuracy": 0.993716,
+      "precision": 0.529167,
+      "recall": 0.153567,
+      "f1": 0.238051,
+      "specificity": 0.999121
+    },
+    "test": {
+      "n": 206747,
+      "positives": 2018,
+      "tp": 257,
+      "fp": 1142,
+      "fn": 1761,
+      "accuracy": 0.985959,
+      "precision": 0.183703,
+      "recall": 0.127354,
+      "f1": 0.150424,
+      "specificity": 0.994422
+    },
+    "test_old": {
+      "n": 206747,
+      "positives": 2018,
+      "tp": 124,
+      "fp": 339,
+      "fn": 1894,
+      "accuracy": 0.989199,
+      "precision": 0.267819,
+      "recall": 0.061447,
+      "f1": 0.09996,
+      "specificity": 0.998344
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "density build-up",
+    "horizon": 3,
+    "positive_runs": 9,
+    "negative_runs": 24,
+    "cutoff": 0.01854,
+    "validation": {
+      "n": 3683,
+      "positives": 349,
+      "tp": 302,
+      "fp": 578,
+      "fn": 47,
+      "accuracy": 0.830301,
+      "precision": 0.343182,
+      "recall": 0.86533,
+      "f1": 0.491456,
+      "specificity": 0.826635
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 349,
+      "tp": 32,
+      "fp": 3,
+      "fn": 317,
+      "accuracy": 0.913114,
+      "precision": 0.914286,
+      "recall": 0.091691,
+      "f1": 0.166667,
+      "specificity": 0.9991
+    },
+    "test": {
+      "n": 4127,
+      "positives": 1067,
+      "tp": 1046,
+      "fp": 2588,
+      "fn": 21,
+      "accuracy": 0.367822,
+      "precision": 0.287837,
+      "recall": 0.980319,
+      "f1": 0.445012,
+      "specificity": 0.154248
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 1067,
+      "tp": 93,
+      "fp": 16,
+      "fn": 974,
+      "accuracy": 0.760116,
+      "precision": 0.853211,
+      "recall": 0.08716,
+      "f1": 0.158163,
+      "specificity": 0.994771
+    }
+  },
+  {
+    "unit": "block",
+    "label": "stop and go",
+    "horizon": 3,
+    "positive_runs": 0,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 0,
+      "n": 131345
+    },
+    "validation_old": {
+      "n": 131345,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 0,
+      "n": 211438
+    },
+    "test_old": {
+      "n": 211438,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "stop and go",
+    "horizon": 3,
+    "positive_runs": 0,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 0,
+      "n": 3683
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 0,
+      "n": 4127
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "block",
+    "label": "sudden acceleration",
+    "horizon": 3,
+    "positive_runs": 1,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 13,
+      "n": 131330
+    },
+    "validation_old": {
+      "n": 131330,
+      "positives": 13,
+      "tp": 0,
+      "fp": 0,
+      "fn": 13,
+      "accuracy": 0.999901,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 2,
+      "n": 211438
+    },
+    "test_old": {
+      "n": 211438,
+      "positives": 2,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.999991,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "sudden acceleration",
+    "horizon": 3,
+    "positive_runs": 1,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 3,
+      "n": 3683
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 3,
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "accuracy": 0.999185,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 2,
+      "n": 4127
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 2,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.999515,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "block",
+    "label": "panic-like running",
+    "horizon": 3,
+    "positive_runs": 0,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 0,
+      "n": 131345
+    },
+    "validation_old": {
+      "n": 131345,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 0,
+      "n": 211438
+    },
+    "test_old": {
+      "n": 211438,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "panic-like running",
+    "horizon": 3,
+    "positive_runs": 0,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 0,
+      "n": 3683
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 0,
+      "n": 4127
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "block",
+    "label": "congestion",
+    "horizon": 5,
+    "positive_runs": 21,
+    "negative_runs": 24,
+    "cutoff": 0.2919161915779114,
+    "validation": {
+      "n": 66823,
+      "positives": 5041,
+      "tp": 2952,
+      "fp": 4768,
+      "fn": 2089,
+      "accuracy": 0.897386,
+      "precision": 0.382383,
+      "recall": 0.585598,
+      "f1": 0.46266,
+      "specificity": 0.922825
+    },
+    "validation_old": {
+      "n": 66823,
+      "positives": 5041,
+      "tp": 2847,
+      "fp": 4531,
+      "fn": 2194,
+      "accuracy": 0.899361,
+      "precision": 0.385877,
+      "recall": 0.564769,
+      "f1": 0.458491,
+      "specificity": 0.926661
+    },
+    "test": {
+      "n": 85965,
+      "positives": 11357,
+      "tp": 6600,
+      "fp": 14528,
+      "fn": 4757,
+      "accuracy": 0.775665,
+      "precision": 0.312382,
+      "recall": 0.581139,
+      "f1": 0.406341,
+      "specificity": 0.805276
+    },
+    "test_old": {
+      "n": 85965,
+      "positives": 11357,
+      "tp": 6478,
+      "fp": 14163,
+      "fn": 4879,
+      "accuracy": 0.778491,
+      "precision": 0.313841,
+      "recall": 0.570397,
+      "f1": 0.4049,
+      "specificity": 0.810168
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "congestion",
+    "horizon": 5,
+    "positive_runs": 21,
+    "negative_runs": 14,
+    "cutoff": 0.42437,
+    "validation": {
+      "n": 3683,
+      "positives": 2966,
+      "tp": 2820,
+      "fp": 51,
+      "fn": 146,
+      "accuracy": 0.946511,
+      "precision": 0.982236,
+      "recall": 0.950775,
+      "f1": 0.96625,
+      "specificity": 0.92887
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 2966,
+      "tp": 2865,
+      "fp": 81,
+      "fn": 101,
+      "accuracy": 0.950584,
+      "precision": 0.972505,
+      "recall": 0.965947,
+      "f1": 0.969215,
+      "specificity": 0.887029
+    },
+    "test": {
+      "n": 4127,
+      "positives": 3122,
+      "tp": 3100,
+      "fp": 301,
+      "fn": 22,
+      "accuracy": 0.921735,
+      "precision": 0.911497,
+      "recall": 0.992953,
+      "f1": 0.950483,
+      "specificity": 0.700498
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 3122,
+      "tp": 3107,
+      "fp": 368,
+      "fn": 15,
+      "accuracy": 0.907197,
+      "precision": 0.894101,
+      "recall": 0.995195,
+      "f1": 0.941943,
+      "specificity": 0.633831
+    }
+  },
+  {
+    "unit": "block",
+    "label": "opposing flow",
+    "horizon": 5,
+    "positive_runs": 12,
+    "negative_runs": 24,
+    "cutoff": 0.18638500571250916,
+    "validation": {
+      "n": 118974,
+      "positives": 4800,
+      "tp": 3009,
+      "fp": 5476,
+      "fn": 1791,
+      "accuracy": 0.938919,
+      "precision": 0.354626,
+      "recall": 0.626875,
+      "f1": 0.452992,
+      "specificity": 0.952038
+    },
+    "validation_old": {
+      "n": 118974,
+      "positives": 4800,
+      "tp": 2022,
+      "fp": 3004,
+      "fn": 2778,
+      "accuracy": 0.951401,
+      "precision": 0.402308,
+      "recall": 0.42125,
+      "f1": 0.411561,
+      "specificity": 0.973689
+    },
+    "test": {
+      "n": 118022,
+      "positives": 18454,
+      "tp": 5650,
+      "fp": 8666,
+      "fn": 12804,
+      "accuracy": 0.818085,
+      "precision": 0.394663,
+      "recall": 0.306167,
+      "f1": 0.344828,
+      "specificity": 0.912964
+    },
+    "test_old": {
+      "n": 118022,
+      "positives": 18454,
+      "tp": 3554,
+      "fp": 4557,
+      "fn": 14900,
+      "accuracy": 0.835141,
+      "precision": 0.43817,
+      "recall": 0.192587,
+      "f1": 0.26757,
+      "specificity": 0.954232
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "opposing flow",
+    "horizon": 5,
+    "positive_runs": 12,
+    "negative_runs": 24,
+    "cutoff": 0.22791,
+    "validation": {
+      "n": 3683,
+      "positives": 918,
+      "tp": 878,
+      "fp": 35,
+      "fn": 40,
+      "accuracy": 0.979636,
+      "precision": 0.961665,
+      "recall": 0.956427,
+      "f1": 0.959039,
+      "specificity": 0.987342
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 918,
+      "tp": 873,
+      "fp": 32,
+      "fn": 45,
+      "accuracy": 0.979093,
+      "precision": 0.964641,
+      "recall": 0.95098,
+      "f1": 0.957762,
+      "specificity": 0.988427
+    },
+    "test": {
+      "n": 4127,
+      "positives": 4027,
+      "tp": 4026,
+      "fp": 88,
+      "fn": 1,
+      "accuracy": 0.978435,
+      "precision": 0.97861,
+      "recall": 0.999752,
+      "f1": 0.989068,
+      "specificity": 0.12
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 4027,
+      "tp": 4005,
+      "fp": 85,
+      "fn": 22,
+      "accuracy": 0.974073,
+      "precision": 0.979218,
+      "recall": 0.994537,
+      "f1": 0.986818,
+      "specificity": 0.15
+    }
+  },
+  {
+    "unit": "block",
+    "label": "standstill",
+    "horizon": 5,
+    "positive_runs": 21,
+    "negative_runs": 24,
+    "cutoff": 0.46904298663139343,
+    "validation": {
+      "n": 96492,
+      "positives": 10418,
+      "tp": 5276,
+      "fp": 8039,
+      "fn": 5142,
+      "accuracy": 0.863398,
+      "precision": 0.396245,
+      "recall": 0.506431,
+      "f1": 0.444613,
+      "specificity": 0.906604
+    },
+    "validation_old": {
+      "n": 96492,
+      "positives": 10418,
+      "tp": 7306,
+      "fp": 18133,
+      "fn": 3112,
+      "accuracy": 0.779826,
+      "precision": 0.287197,
+      "recall": 0.701286,
+      "f1": 0.407508,
+      "specificity": 0.789332
+    },
+    "test": {
+      "n": 205821,
+      "positives": 2507,
+      "tp": 1867,
+      "fp": 11731,
+      "fn": 640,
+      "accuracy": 0.939894,
+      "precision": 0.1373,
+      "recall": 0.744715,
+      "f1": 0.231853,
+      "specificity": 0.942301
+    },
+    "test_old": {
+      "n": 205821,
+      "positives": 2507,
+      "tp": 2124,
+      "fp": 19046,
+      "fn": 383,
+      "accuracy": 0.905602,
+      "precision": 0.100331,
+      "recall": 0.847228,
+      "f1": 0.179415,
+      "specificity": 0.906322
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "standstill",
+    "horizon": 5,
+    "positive_runs": 21,
+    "negative_runs": 22,
+    "cutoff": 0.34973,
+    "validation": {
+      "n": 3683,
+      "positives": 2477,
+      "tp": 2298,
+      "fp": 295,
+      "fn": 179,
+      "accuracy": 0.871301,
+      "precision": 0.886232,
+      "recall": 0.927735,
+      "f1": 0.906509,
+      "specificity": 0.75539
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 2477,
+      "tp": 2356,
+      "fp": 346,
+      "fn": 121,
+      "accuracy": 0.873201,
+      "precision": 0.871947,
+      "recall": 0.951151,
+      "f1": 0.909828,
+      "specificity": 0.713101
+    },
+    "test": {
+      "n": 4127,
+      "positives": 674,
+      "tp": 655,
+      "fp": 971,
+      "fn": 19,
+      "accuracy": 0.760116,
+      "precision": 0.402829,
+      "recall": 0.97181,
+      "f1": 0.569565,
+      "specificity": 0.718795
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 674,
+      "tp": 656,
+      "fp": 1129,
+      "fn": 18,
+      "accuracy": 0.722074,
+      "precision": 0.367507,
+      "recall": 0.973294,
+      "f1": 0.53355,
+      "specificity": 0.673038
+    }
+  },
+  {
+    "unit": "block",
+    "label": "density build-up",
+    "horizon": 5,
+    "positive_runs": 9,
+    "negative_runs": 24,
+    "cutoff": 0.11255796253681183,
+    "validation": {
+      "n": 129370,
+      "positives": 781,
+      "tp": 188,
+      "fp": 573,
+      "fn": 593,
+      "accuracy": 0.990987,
+      "precision": 0.247043,
+      "recall": 0.240717,
+      "f1": 0.243839,
+      "specificity": 0.995544
+    },
+    "validation_old": {
+      "n": 129370,
+      "positives": 781,
+      "tp": 66,
+      "fp": 53,
+      "fn": 715,
+      "accuracy": 0.994064,
+      "precision": 0.554622,
+      "recall": 0.084507,
+      "f1": 0.146667,
+      "specificity": 0.999588
+    },
+    "test": {
+      "n": 206747,
+      "positives": 1865,
+      "tp": 238,
+      "fp": 1817,
+      "fn": 1627,
+      "accuracy": 0.983342,
+      "precision": 0.115815,
+      "recall": 0.127614,
+      "f1": 0.121429,
+      "specificity": 0.991131
+    },
+    "test_old": {
+      "n": 206747,
+      "positives": 1865,
+      "tp": 50,
+      "fp": 262,
+      "fn": 1815,
+      "accuracy": 0.989954,
+      "precision": 0.160256,
+      "recall": 0.02681,
+      "f1": 0.045935,
+      "specificity": 0.998721
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "density build-up",
+    "horizon": 5,
+    "positive_runs": 9,
+    "negative_runs": 24,
+    "cutoff": 0.01507,
+    "validation": {
+      "n": 3683,
+      "positives": 321,
+      "tp": 301,
+      "fp": 753,
+      "fn": 20,
+      "accuracy": 0.790117,
+      "precision": 0.285579,
+      "recall": 0.937695,
+      "f1": 0.437818,
+      "specificity": 0.776026
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 321,
+      "tp": 30,
+      "fp": 8,
+      "fn": 291,
+      "accuracy": 0.918816,
+      "precision": 0.789474,
+      "recall": 0.093458,
+      "f1": 0.167131,
+      "specificity": 0.99762
+    },
+    "test": {
+      "n": 4127,
+      "positives": 1016,
+      "tp": 1001,
+      "fp": 2782,
+      "fn": 15,
+      "accuracy": 0.322268,
+      "precision": 0.264605,
+      "recall": 0.985236,
+      "f1": 0.41717,
+      "specificity": 0.105754
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 1016,
+      "tp": 70,
+      "fp": 33,
+      "fn": 946,
+      "accuracy": 0.762782,
+      "precision": 0.679612,
+      "recall": 0.068898,
+      "f1": 0.125112,
+      "specificity": 0.989392
+    }
+  },
+  {
+    "unit": "block",
+    "label": "stop and go",
+    "horizon": 5,
+    "positive_runs": 0,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 0,
+      "n": 131345
+    },
+    "validation_old": {
+      "n": 131345,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 0,
+      "n": 211438
+    },
+    "test_old": {
+      "n": 211438,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "stop and go",
+    "horizon": 5,
+    "positive_runs": 0,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 0,
+      "n": 3683
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 0,
+      "n": 4127
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "block",
+    "label": "sudden acceleration",
+    "horizon": 5,
+    "positive_runs": 2,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 20,
+      "n": 131330
+    },
+    "validation_old": {
+      "n": 131330,
+      "positives": 20,
+      "tp": 0,
+      "fp": 0,
+      "fn": 20,
+      "accuracy": 0.999848,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 4,
+      "n": 211438
+    },
+    "test_old": {
+      "n": 211438,
+      "positives": 4,
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "accuracy": 0.999981,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "sudden acceleration",
+    "horizon": 5,
+    "positive_runs": 2,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 6,
+      "n": 3683
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 6,
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "accuracy": 0.998371,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 4,
+      "n": 4127
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 4,
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "accuracy": 0.999031,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "block",
+    "label": "panic-like running",
+    "horizon": 5,
+    "positive_runs": 0,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 0,
+      "n": 131345
+    },
+    "validation_old": {
+      "n": 131345,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 0,
+      "n": 211438
+    },
+    "test_old": {
+      "n": 211438,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "panic-like running",
+    "horizon": 5,
+    "positive_runs": 0,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 0,
+      "n": 3683
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 0,
+      "n": 4127
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "block",
+    "label": "congestion",
+    "horizon": 10,
+    "positive_runs": 20,
+    "negative_runs": 24,
+    "cutoff": 0.24558638036251068,
+    "validation": {
+      "n": 66823,
+      "positives": 6151,
+      "tp": 3617,
+      "fp": 5177,
+      "fn": 2534,
+      "accuracy": 0.884606,
+      "precision": 0.411303,
+      "recall": 0.588034,
+      "f1": 0.484041,
+      "specificity": 0.914672
+    },
+    "validation_old": {
+      "n": 66823,
+      "positives": 6151,
+      "tp": 2990,
+      "fp": 3440,
+      "fn": 3161,
+      "accuracy": 0.901217,
+      "precision": 0.465008,
+      "recall": 0.4861,
+      "f1": 0.47532,
+      "specificity": 0.943302
+    },
+    "test": {
+      "n": 85965,
+      "positives": 16281,
+      "tp": 10581,
+      "fp": 15753,
+      "fn": 5700,
+      "accuracy": 0.750445,
+      "precision": 0.4018,
+      "recall": 0.649899,
+      "f1": 0.496586,
+      "specificity": 0.773937
+    },
+    "test_old": {
+      "n": 85965,
+      "positives": 16281,
+      "tp": 9357,
+      "fp": 12841,
+      "fn": 6924,
+      "accuracy": 0.770081,
+      "precision": 0.421524,
+      "recall": 0.574719,
+      "f1": 0.486343,
+      "specificity": 0.815725
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "congestion",
+    "horizon": 10,
+    "positive_runs": 21,
+    "negative_runs": 19,
+    "cutoff": 0.36104,
+    "validation": {
+      "n": 3683,
+      "positives": 2849,
+      "tp": 2664,
+      "fp": 97,
+      "fn": 185,
+      "accuracy": 0.923432,
+      "precision": 0.964868,
+      "recall": 0.935065,
+      "f1": 0.949733,
+      "specificity": 0.883693
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 2849,
+      "tp": 2719,
+      "fp": 123,
+      "fn": 130,
+      "accuracy": 0.931306,
+      "precision": 0.956721,
+      "recall": 0.95437,
+      "f1": 0.955544,
+      "specificity": 0.852518
+    },
+    "test": {
+      "n": 4127,
+      "positives": 3083,
+      "tp": 3056,
+      "fp": 353,
+      "fn": 27,
+      "accuracy": 0.907923,
+      "precision": 0.896451,
+      "recall": 0.991242,
+      "f1": 0.941466,
+      "specificity": 0.661877
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 3083,
+      "tp": 3060,
+      "fp": 396,
+      "fn": 23,
+      "accuracy": 0.898473,
+      "precision": 0.885417,
+      "recall": 0.99254,
+      "f1": 0.935923,
+      "specificity": 0.62069
+    }
+  },
+  {
+    "unit": "block",
+    "label": "opposing flow",
+    "horizon": 10,
+    "positive_runs": 11,
+    "negative_runs": 24,
+    "cutoff": 0.17763859033584595,
+    "validation": {
+      "n": 118974,
+      "positives": 5235,
+      "tp": 3402,
+      "fp": 6010,
+      "fn": 1833,
+      "accuracy": 0.934078,
+      "precision": 0.361453,
+      "recall": 0.649857,
+      "f1": 0.464532,
+      "specificity": 0.94716
+    },
+    "validation_old": {
+      "n": 118974,
+      "positives": 5235,
+      "tp": 2217,
+      "fp": 2953,
+      "fn": 3018,
+      "accuracy": 0.949813,
+      "precision": 0.42882,
+      "recall": 0.423496,
+      "f1": 0.426141,
+      "specificity": 0.974037
+    },
+    "test": {
+      "n": 118022,
+      "positives": 20859,
+      "tp": 6395,
+      "fp": 8976,
+      "fn": 14464,
+      "accuracy": 0.801393,
+      "precision": 0.416043,
+      "recall": 0.306582,
+      "f1": 0.353022,
+      "specificity": 0.907619
+    },
+    "test_old": {
+      "n": 118022,
+      "positives": 20859,
+      "tp": 3653,
+      "fp": 4280,
+      "fn": 17206,
+      "accuracy": 0.817949,
+      "precision": 0.460482,
+      "recall": 0.175128,
+      "f1": 0.253751,
+      "specificity": 0.95595
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "opposing flow",
+    "horizon": 10,
+    "positive_runs": 11,
+    "negative_runs": 24,
+    "cutoff": 0.31447,
+    "validation": {
+      "n": 3683,
+      "positives": 880,
+      "tp": 850,
+      "fp": 46,
+      "fn": 30,
+      "accuracy": 0.979365,
+      "precision": 0.948661,
+      "recall": 0.965909,
+      "f1": 0.957207,
+      "specificity": 0.983589
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 880,
+      "tp": 850,
+      "fp": 49,
+      "fn": 30,
+      "accuracy": 0.97855,
+      "precision": 0.945495,
+      "recall": 0.965909,
+      "f1": 0.955593,
+      "specificity": 0.982519
+    },
+    "test": {
+      "n": 4127,
+      "positives": 3885,
+      "tp": 3810,
+      "fp": 229,
+      "fn": 75,
+      "accuracy": 0.926339,
+      "precision": 0.943303,
+      "recall": 0.980695,
+      "f1": 0.961636,
+      "specificity": 0.053719
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 3885,
+      "tp": 3827,
+      "fp": 229,
+      "fn": 58,
+      "accuracy": 0.930458,
+      "precision": 0.94354,
+      "recall": 0.985071,
+      "f1": 0.963858,
+      "specificity": 0.053719
+    }
+  },
+  {
+    "unit": "block",
+    "label": "standstill",
+    "horizon": 10,
+    "positive_runs": 19,
+    "negative_runs": 24,
+    "cutoff": 0.45863619446754456,
+    "validation": {
+      "n": 96492,
+      "positives": 11854,
+      "tp": 5950,
+      "fp": 8531,
+      "fn": 5904,
+      "accuracy": 0.850402,
+      "precision": 0.410883,
+      "recall": 0.50194,
+      "f1": 0.45187,
+      "specificity": 0.899206
+    },
+    "validation_old": {
+      "n": 96492,
+      "positives": 11854,
+      "tp": 8045,
+      "fp": 17663,
+      "fn": 3809,
+      "accuracy": 0.777474,
+      "precision": 0.312938,
+      "recall": 0.678674,
+      "f1": 0.428358,
+      "specificity": 0.791311
+    },
+    "test": {
+      "n": 205821,
+      "positives": 3205,
+      "tp": 2454,
+      "fp": 12244,
+      "fn": 751,
+      "accuracy": 0.936863,
+      "precision": 0.166961,
+      "recall": 0.765679,
+      "f1": 0.274144,
+      "specificity": 0.93957
+    },
+    "test_old": {
+      "n": 205821,
+      "positives": 3205,
+      "tp": 2744,
+      "fp": 19997,
+      "fn": 461,
+      "accuracy": 0.900603,
+      "precision": 0.120663,
+      "recall": 0.856162,
+      "f1": 0.211516,
+      "specificity": 0.901306
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "standstill",
+    "horizon": 10,
+    "positive_runs": 19,
+    "negative_runs": 22,
+    "cutoff": 0.3706,
+    "validation": {
+      "n": 3683,
+      "positives": 2365,
+      "tp": 2170,
+      "fp": 309,
+      "fn": 195,
+      "accuracy": 0.863155,
+      "precision": 0.875353,
+      "recall": 0.917548,
+      "f1": 0.895954,
+      "specificity": 0.765554
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 2365,
+      "tp": 2252,
+      "fp": 373,
+      "fn": 113,
+      "accuracy": 0.868042,
+      "precision": 0.857905,
+      "recall": 0.95222,
+      "f1": 0.902605,
+      "specificity": 0.716995
+    },
+    "test": {
+      "n": 4127,
+      "positives": 668,
+      "tp": 639,
+      "fp": 960,
+      "fn": 29,
+      "accuracy": 0.760359,
+      "precision": 0.399625,
+      "recall": 0.956587,
+      "f1": 0.563741,
+      "specificity": 0.722463
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 668,
+      "tp": 645,
+      "fp": 1180,
+      "fn": 23,
+      "accuracy": 0.708505,
+      "precision": 0.353425,
+      "recall": 0.965569,
+      "f1": 0.517449,
+      "specificity": 0.658861
+    }
+  },
+  {
+    "unit": "block",
+    "label": "density build-up",
+    "horizon": 10,
+    "positive_runs": 8,
+    "negative_runs": 24,
+    "cutoff": 0.02019236609339714,
+    "validation": {
+      "n": 129370,
+      "positives": 581,
+      "tp": 257,
+      "fp": 3985,
+      "fn": 324,
+      "accuracy": 0.966692,
+      "precision": 0.060585,
+      "recall": 0.442341,
+      "f1": 0.106573,
+      "specificity": 0.969058
+    },
+    "validation_old": {
+      "n": 129370,
+      "positives": 581,
+      "tp": 0,
+      "fp": 1,
+      "fn": 581,
+      "accuracy": 0.995501,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 0.999992
+    },
+    "test": {
+      "n": 206747,
+      "positives": 1802,
+      "tp": 646,
+      "fp": 20502,
+      "fn": 1156,
+      "accuracy": 0.895244,
+      "precision": 0.030547,
+      "recall": 0.358491,
+      "f1": 0.056296,
+      "specificity": 0.899963
+    },
+    "test_old": {
+      "n": 206747,
+      "positives": 1802,
+      "tp": 0,
+      "fp": 14,
+      "fn": 1802,
+      "accuracy": 0.991216,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 0.999932
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "density build-up",
+    "horizon": 10,
+    "positive_runs": 8,
+    "negative_runs": 24,
+    "cutoff": 0.00886,
+    "validation": {
+      "n": 3683,
+      "positives": 283,
+      "tp": 274,
+      "fp": 771,
+      "fn": 9,
+      "accuracy": 0.788216,
+      "precision": 0.262201,
+      "recall": 0.968198,
+      "f1": 0.412651,
+      "specificity": 0.773235
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 283,
+      "tp": 0,
+      "fp": 1,
+      "fn": 283,
+      "accuracy": 0.922889,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 0.999706
+    },
+    "test": {
+      "n": 4127,
+      "positives": 954,
+      "tp": 945,
+      "fp": 2994,
+      "fn": 9,
+      "accuracy": 0.272353,
+      "precision": 0.239909,
+      "recall": 0.990566,
+      "f1": 0.386266,
+      "specificity": 0.056413
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 954,
+      "tp": 8,
+      "fp": 10,
+      "fn": 946,
+      "accuracy": 0.768355,
+      "precision": 0.444444,
+      "recall": 0.008386,
+      "f1": 0.016461,
+      "specificity": 0.996848
+    }
+  },
+  {
+    "unit": "block",
+    "label": "stop and go",
+    "horizon": 10,
+    "positive_runs": 0,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 0,
+      "n": 131345
+    },
+    "validation_old": {
+      "n": 131345,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 0,
+      "n": 211438
+    },
+    "test_old": {
+      "n": 211438,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "stop and go",
+    "horizon": 10,
+    "positive_runs": 0,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 0,
+      "n": 3683
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 0,
+      "n": 4127
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "block",
+    "label": "sudden acceleration",
+    "horizon": 10,
+    "positive_runs": 2,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 29,
+      "n": 131330
+    },
+    "validation_old": {
+      "n": 131330,
+      "positives": 29,
+      "tp": 0,
+      "fp": 0,
+      "fn": 29,
+      "accuracy": 0.999779,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 4,
+      "n": 211438
+    },
+    "test_old": {
+      "n": 211438,
+      "positives": 4,
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "accuracy": 0.999981,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "sudden acceleration",
+    "horizon": 10,
+    "positive_runs": 2,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 7,
+      "n": 3683
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 7,
+      "tp": 0,
+      "fp": 0,
+      "fn": 7,
+      "accuracy": 0.998099,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 4,
+      "n": 4127
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 4,
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "accuracy": 0.999031,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "block",
+    "label": "panic-like running",
+    "horizon": 10,
+    "positive_runs": 0,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 0,
+      "n": 131345
+    },
+    "validation_old": {
+      "n": 131345,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 0,
+      "n": 211438
+    },
+    "test_old": {
+      "n": 211438,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    }
+  },
+  {
+    "unit": "scene",
+    "label": "panic-like running",
+    "horizon": 10,
+    "positive_runs": 0,
+    "negative_runs": 24,
+    "cutoff": null,
+    "validation": {
+      "positives": 0,
+      "n": 3683
+    },
+    "validation_old": {
+      "n": 3683,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    },
+    "test": {
+      "positives": 0,
+      "n": 4127
+    },
+    "test_old": {
+      "n": 4127,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": 1.0
+    }
+  }
+]

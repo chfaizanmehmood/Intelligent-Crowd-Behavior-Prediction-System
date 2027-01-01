@@ -1,0 +1,315 @@
+{
+  "thresholds": {
+    "congestion": [
+      0.43534,
+      0.42437,
+      0.36104
+    ],
+    "opposing flow": [
+      0.15207,
+      0.22791,
+      0.31447
+    ],
+    "standstill": [
+      0.42852,
+      0.34973,
+      0.3706
+    ],
+    "density build-up": [
+      0.01854,
+      0.01507,
+      0.00886
+    ]
+  },
+  "timing": [
+    0.5,
+    1,
+    1.0
+  ],
+  "validation": {
+    "old": [
+      {
+        "n": 3683,
+        "positives": 3152,
+        "tp": 3063,
+        "fp": 105,
+        "fn": 89,
+        "accuracy": 0.947326,
+        "precision": 0.966856,
+        "recall": 0.971764,
+        "f1": 0.969304,
+        "specificity": 0.8022598870056498,
+        "balanced": 0.8870119435028249,
+        "signal_rate": 0.8601683410263372,
+        "changes": 26
+      },
+      {
+        "n": 3683,
+        "positives": 3113,
+        "tp": 3004,
+        "fp": 120,
+        "fn": 109,
+        "accuracy": 0.937822,
+        "precision": 0.961588,
+        "recall": 0.964986,
+        "f1": 0.963284,
+        "specificity": 0.7894736842105263,
+        "balanced": 0.8772298421052631,
+        "signal_rate": 0.8482215585120826,
+        "changes": 26
+      },
+      {
+        "n": 3683,
+        "positives": 2980,
+        "tp": 2824,
+        "fp": 211,
+        "fn": 156,
+        "accuracy": 0.900353,
+        "precision": 0.930478,
+        "recall": 0.947651,
+        "f1": 0.938986,
+        "specificity": 0.6998577524893315,
+        "balanced": 0.8237543762446657,
+        "signal_rate": 0.8240564756991583,
+        "changes": 25
+      }
+    ],
+    "calibrated_raw": [
+      {
+        "n": 3683,
+        "positives": 3152,
+        "tp": 3044,
+        "fp": 31,
+        "fn": 108,
+        "accuracy": 0.962259,
+        "precision": 0.989919,
+        "recall": 0.965736,
+        "f1": 0.977678,
+        "specificity": 0.9416195856873822,
+        "balanced": 0.9536777928436911,
+        "signal_rate": 0.8349171870757535,
+        "changes": 15
+      },
+      {
+        "n": 3683,
+        "positives": 3113,
+        "tp": 2984,
+        "fp": 59,
+        "fn": 129,
+        "accuracy": 0.948955,
+        "precision": 0.980611,
+        "recall": 0.958561,
+        "f1": 0.969461,
+        "specificity": 0.8964912280701754,
+        "balanced": 0.9275261140350877,
+        "signal_rate": 0.8262286179744773,
+        "changes": 23
+      },
+      {
+        "n": 3683,
+        "positives": 2980,
+        "tp": 2798,
+        "fp": 114,
+        "fn": 182,
+        "accuracy": 0.919631,
+        "precision": 0.960852,
+        "recall": 0.938926,
+        "f1": 0.949762,
+        "specificity": 0.8378378378378378,
+        "balanced": 0.8883819189189189,
+        "signal_rate": 0.7906597882161281,
+        "changes": 47
+      }
+    ],
+    "candidate": [
+      {
+        "n": 3683,
+        "positives": 3152,
+        "tp": 3022,
+        "fp": 43,
+        "fn": 130,
+        "accuracy": 0.953027,
+        "precision": 0.985971,
+        "recall": 0.958756,
+        "f1": 0.972173,
+        "specificity": 0.9190207156308852,
+        "balanced": 0.9388883578154426,
+        "signal_rate": 0.8322020092316047,
+        "changes": 32
+      },
+      {
+        "n": 3683,
+        "positives": 3113,
+        "tp": 2972,
+        "fp": 70,
+        "fn": 141,
+        "accuracy": 0.94271,
+        "precision": 0.976989,
+        "recall": 0.954706,
+        "f1": 0.965719,
+        "specificity": 0.8771929824561403,
+        "balanced": 0.9159494912280701,
+        "signal_rate": 0.8259571001900624,
+        "changes": 32
+      },
+      {
+        "n": 3683,
+        "positives": 2980,
+        "tp": 2797,
+        "fp": 126,
+        "fn": 183,
+        "accuracy": 0.916101,
+        "precision": 0.956894,
+        "recall": 0.938591,
+        "f1": 0.947654,
+        "specificity": 0.8207681365576103,
+        "balanced": 0.8796795682788051,
+        "signal_rate": 0.7936464838446918,
+        "changes": 40
+      }
+    ]
+  },
+  "test": {
+    "old": [
+      {
+        "n": 4127,
+        "positives": 4056,
+        "tp": 4022,
+        "fp": 51,
+        "fn": 34,
+        "accuracy": 0.979404,
+        "precision": 0.987479,
+        "recall": 0.991617,
+        "f1": 0.989544,
+        "specificity": 0.28169014084507044,
+        "balanced": 0.6366535704225352,
+        "signal_rate": 0.9869154349406348,
+        "changes": 23
+      },
+      {
+        "n": 4127,
+        "positives": 4027,
+        "tp": 3991,
+        "fp": 82,
+        "fn": 36,
+        "accuracy": 0.971408,
+        "precision": 0.979867,
+        "recall": 0.99106,
+        "f1": 0.985432,
+        "specificity": 0.18,
+        "balanced": 0.58553,
+        "signal_rate": 0.9869154349406348,
+        "changes": 23
+      },
+      {
+        "n": 4127,
+        "positives": 3891,
+        "tp": 3859,
+        "fp": 214,
+        "fn": 32,
+        "accuracy": 0.940393,
+        "precision": 0.947459,
+        "recall": 0.991776,
+        "f1": 0.969111,
+        "specificity": 0.09322033898305085,
+        "balanced": 0.5424981694915254,
+        "signal_rate": 0.9869154349406348,
+        "changes": 23
+      }
+    ],
+    "calibrated_raw": [
+      {
+        "n": 4127,
+        "positives": 4056,
+        "tp": 4055,
+        "fp": 64,
+        "fn": 1,
+        "accuracy": 0.98425,
+        "precision": 0.984462,
+        "recall": 0.999753,
+        "f1": 0.992049,
+        "specificity": 0.09859154929577464,
+        "balanced": 0.5491722746478873,
+        "signal_rate": 0.9980615459171311,
+        "changes": 7
+      },
+      {
+        "n": 4127,
+        "positives": 4027,
+        "tp": 4026,
+        "fp": 93,
+        "fn": 1,
+        "accuracy": 0.977223,
+        "precision": 0.977422,
+        "recall": 0.999752,
+        "f1": 0.988461,
+        "specificity": 0.07,
+        "balanced": 0.534876,
+        "signal_rate": 0.9980615459171311,
+        "changes": 7
+      },
+      {
+        "n": 4127,
+        "positives": 3891,
+        "tp": 3889,
+        "fp": 226,
+        "fn": 2,
+        "accuracy": 0.944754,
+        "precision": 0.945079,
+        "recall": 0.999486,
+        "f1": 0.971521,
+        "specificity": 0.0423728813559322,
+        "balanced": 0.5209294406779661,
+        "signal_rate": 0.9970923188756966,
+        "changes": 11
+      }
+    ],
+    "candidate": [
+      {
+        "n": 4127,
+        "positives": 4056,
+        "tp": 4040,
+        "fp": 60,
+        "fn": 16,
+        "accuracy": 0.981585,
+        "precision": 0.985366,
+        "recall": 0.996055,
+        "f1": 0.990682,
+        "specificity": 0.15492957746478872,
+        "balanced": 0.5754922887323943,
+        "signal_rate": 0.9934577174703174,
+        "changes": 25
+      },
+      {
+        "n": 4127,
+        "positives": 4027,
+        "tp": 4011,
+        "fp": 89,
+        "fn": 16,
+        "accuracy": 0.974558,
+        "precision": 0.978293,
+        "recall": 0.996027,
+        "f1": 0.98708,
+        "specificity": 0.11,
+        "balanced": 0.5530135,
+        "signal_rate": 0.9934577174703174,
+        "changes": 25
+      },
+      {
+        "n": 4127,
+        "positives": 3891,
+        "tp": 3877,
+        "fp": 223,
+        "fn": 14,
+        "accuracy": 0.942573,
+        "precision": 0.94561,
+        "recall": 0.996402,
+        "f1": 0.970342,
+        "specificity": 0.05508474576271186,
+        "balanced": 0.525743372881356,
+        "signal_rate": 0.9934577174703174,
+        "changes": 25
+      }
+    ]
+  }
+}
