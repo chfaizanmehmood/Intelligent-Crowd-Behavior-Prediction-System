@@ -1,0 +1,22 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ test_peak_excludes_sparse_areas_and_preserves_horizons ____________
+
+    def test_peak_excludes_sparse_areas_and_preserves_horizons():
+        scores = np.zeros((3, 7, 7, 14))
+        counts = np.zeros((7, 14))
+        scores[:, 0, 3, 1] = 1
+        scores[:, 0, 5, 10] = [.21, .44, .39]
+        counts[5, 10] = 5
+        result = op.peaks(scores, counts)
+        assert len(result) == 4
+>       assert result[0] == [{"score": s, "x": 10, "y": 5} for s in [.21, .44, .39]]
+E       AssertionError: assert [{'score': 1....': 1, 'y': 3}] == [{'score': 0....: 10, 'y': 5}]
+E         
+E         At index 0 diff: {'score': 1.0, 'x': 1, 'y': 3} != {'score': 0.21, 'x': 10, 'y': 5}
+E         Use -v to get more diff
+
+tests\test_operational_forecast.py:58: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_operational_forecast.py::test_peak_excludes_sparse_areas_and_preserves_horizons
+1 failed in 0.13s

@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]; M8 = ROOT / "backend-m8-convlstm"; OUT = ROOT / "kaggle_upload"
-CODE = ["m8_convlstm/__init__.py", "m8_convlstm/model.py", "m8_convlstm/forecast.py", "m8_convlstm/behaviour.py", "scripts/behaviour_forecast.py", "scripts/simulated_training.py", "scripts/gpu_training.py"]
+CODE = ["m8_convlstm/__init__.py", "m8_convlstm/model.py", "m8_convlstm/forecast.py", "m8_convlstm/behaviour.py", "m8_convlstm/behaviour_net.py", "scripts/behaviour_forecast.py", "scripts/simulated_training.py", "scripts/gpu_training.py"]
 
 
 def cell(kind, text): return {"cell_type": kind, "metadata": {}, "source": text.splitlines(True), **({"outputs": [], "execution_count": None} if kind == "code" else {})}

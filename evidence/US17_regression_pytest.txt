@@ -1,0 +1,35 @@
+==== icbps-backend-m1-m2
+.........................                                                [100%]
+25 passed, 1 warning in 11.20s
+exit 0
+==== backend-m3-yolo
+.........................                                                [100%]
+25 passed, 1 warning in 13.57s
+exit 0
+==== backend-m4-density
+........................................................................ [ 85%]
+............                                                             [100%]
+84 passed, 1 warning in 16.92s
+exit 0
+==== backend-m5-flow
+........................................................................ [ 97%]
+..                                                                       [100%]
+74 passed, 1 warning in 41.35s
+exit 0
+==== backend-m6-abnormal
+........................................................................ [ 98%]
+.                                                                        [100%]
+73 passed, 1 warning in 47.52s
+exit 0
+==== backend-m7-features
+...........................................                              [100%]
+43 passed, 1 warning in 28.41s
+exit 0
+==== backend-m9-risk
+........                                                                 [100%]
+8 passed in 0.40s
+exit 0
+==== backend-m10-alerts
+........                                                                 [100%]
+8 passed in 0.45s
+exit 0

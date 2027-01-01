@@ -23,7 +23,8 @@ sys.path.insert(0, str(ROOT / "backend-m8-convlstm"))
 from m8_convlstm import behaviour as bh  # noqa: E402
 
 SETS, STORE, OUT = ROOT / "data/juelich/sets/traj", ROOT / "data/juelich/behaviour.npz", ROOT / "data/models/behaviour"
-MEMORY, HORIZONS, FOLDS, FLOW = 16, (3, 5, 10), 5, 100.0      # memory in steps (8 s), horizons in seconds
+from m8_convlstm.behaviour_net import Baseline, HORIZONS, FLOW, make_net as build_net, simple_numbers
+MEMORY, FOLDS = 16, 5      # memory in steps (8 s), horizons in seconds
 KINDS = len(bh.BEHAVIOURS)
 MISS = 0.44                                                   # share of people our YOLO missed on the Mall pictures
 
@@ -60,22 +61,7 @@ def cut(maps, y, e):
 
 
 def make_net(hidden=16):
-    import torch
-    from torch import nn
-    from m8_convlstm.model import ConvLSTMCell
-
-    class Net(nn.Module):
-        def __init__(self, hidden):
-            super().__init__(); self.a, self.b = ConvLSTMCell(3, hidden), ConvLSTMCell(hidden, hidden)
-            self.out = nn.Sequential(nn.Conv2d(hidden + 3, 32, 3), nn.ReLU(), nn.Dropout2d(.1), nn.Conv2d(32, KINDS * len(HORIZONS), 1))   # 9x16 -> 7x14 blocks
-
-            nn.init.zeros_(self.out[-1].weight); nn.init.zeros_(self.out[-1].bias)      # start exactly at the simple method
-
-        def forward(self, x, simple):
-            x = torch.cat([x[:, :, :1], x[:, :, 1:] * FLOW], 2); z = x.new_zeros(len(x), self.a.hidden, *x.shape[-2:]); s, q = (z, z), (z, z)
-            for t in range(x.shape[1]): s = self.a(x[:, t], s); q = self.b(s[0], q)
-            return self.out(torch.cat([q[0], x[:, -1]], 1)).view(len(x), len(HORIZONS), KINDS, 7, 14) + simple
-    return Net(hidden)
+    return build_net(hidden, KINDS)
 
 
 def predict(net, x, line):
@@ -103,17 +89,6 @@ def train(fold, steps):
     print(f"fold {fold}: {len(x)} windows, {steps} steps, {time.time() - start:.0f} s, loss {np.mean(losses[:50]):.3f} -> {np.mean(losses[-50:]):.3f}", flush=True)
 
 
-def simple_numbers(x):
-    """Hand-made numbers of every block for the simple method. x (N, T, 3, 9, 16) -> (N, 7, 14, numbers)"""
-    view = np.lib.stride_tricks.sliding_window_view; box = lambda a: view(a, (3, 3), (-2, -1)).sum((-1, -2))
-    d, u, v = x[:, :, 0], x[:, :, 1] * FLOW * 16 / 9, x[:, :, 2] * FLOW
-    now, old = slice(-3, None), slice(-11, -8); people = lambda s: box(d[:, s].mean(1)); speed = lambda s: box((d * np.hypot(u, v))[:, s].mean(1)) / (people(s) + .5)
-    wide = view(np.pad(d[:, now].mean(1), ((0, 0), (1, 1), (1, 1))), (5, 5), (-2, -1)).sum((-1, -2)); total = np.broadcast_to(d[:, now].mean(1).sum((1, 2))[:, None, None], wide.shape)
-    n, s = people(now), speed(now); mix = 1 - np.hypot(box((d * u)[:, now].mean(1)), box((d * v)[:, now].mean(1))) / (box((d * np.hypot(u, v))[:, now].mean(1)) + 1e-3)
-    grow = total - d[:, old].mean(1).sum((1, 2))[:, None, None]
-    return np.stack([n, s, n * s, n - people(old), s - speed(old), wide - n, total, grow, mix, mix * n, n ** 2, s ** 2], -1)
-
-
 def fit_simple(names, maps, y, fold):
     """Logistic regression on the numbers above, one per horizon and behaviour (trained on the same runs)."""
     import torch
@@ -128,9 +103,7 @@ def fit_line(x, t):
     line = torch.nn.Linear(12, KINDS * len(HORIZONS)); opt = torch.optim.LBFGS(line.parameters(), max_iter=80)
     def step(): opt.zero_grad(); l = torch.nn.functional.binary_cross_entropy_with_logits(line(a), t); l.backward(); return l
     opt.step(step)
-    def use(q):
-        with torch.no_grad(): return line(torch.from_numpy((simple_numbers(q) - m) / s).float()).view(len(q), 7, 14, len(HORIZONS), KINDS).permute(0, 3, 4, 1, 2)     # logits
-    return use
+    return Baseline(torch.from_numpy(m), torch.from_numpy(s), line.weight.detach(), line.bias.detach())
 
 
 def auc(score, truth):
