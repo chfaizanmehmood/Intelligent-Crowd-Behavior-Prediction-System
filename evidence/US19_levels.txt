@@ -1,0 +1,1 @@
+Passed levels, horizons, strongest area, missing and invalid inputs

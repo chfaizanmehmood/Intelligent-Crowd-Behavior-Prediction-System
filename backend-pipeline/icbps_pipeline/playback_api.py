@@ -10,6 +10,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from threading import Lock
+
 import cv2
 import numpy as np
 from fastapi import APIRouter, HTTPException, Response
@@ -57,17 +59,20 @@ def create_playback_router(settings: Settings) -> APIRouter:
                 "densityScale": "relative to the maximum cell value of this video (0 to 99); image space, not people per m2",
                 "steps": steps, "density": scaled.reshape(len(scaled), -1).tolist()}
 
+    decoder = Lock()  # Serialise concurrent browser frame prefetches.
+
     @router.get("/videos/{video_id}/frame/{frame_index}", summary="One frame as a JPEG")
     def frame(video_id: str, frame_index: int) -> Response:
         video_path = video_or_404(video_id)
         if frame_index < 0:
             raise HTTPException(422, detail={"error": "bad_frame_index", "message": "frame_index must be >= 0"})
-        capture = cv2.VideoCapture(str(video_path))
-        try:
-            capture.set(cv2.CAP_PROP_POS_FRAMES, frame_index)
-            ok, image = capture.read()
-        finally:
-            capture.release()
+        with decoder:
+            capture = cv2.VideoCapture(str(video_path))
+            try:
+                capture.set(cv2.CAP_PROP_POS_FRAMES, frame_index)
+                ok, image = capture.read()
+            finally:
+                capture.release()
         if not ok:
             raise HTTPException(404, detail={"error": "frame_not_found", "message": "no such frame in this video"})
         longest = max(image.shape[:2])

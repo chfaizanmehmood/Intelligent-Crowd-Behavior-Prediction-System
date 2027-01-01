@@ -1,0 +1,24 @@
+YOLOv8n, imgsz 640, confidence 0.25: every 100th picture, 20 pictures, 629 marked people
+  mean people per picture: marked 31.4, found 17.9 (57%)
+  mean absolute error 13.55 people, RMSE 14.21, bias -13.55, correlation 0.79
+  marked people with a box 55% (recall); boxes on a marked person 96% (precision)
+  least crowded third: marked 25.3, found 14.6, mean absolute error 10.71
+  middle crowded third: marked 30.4, found 17.9, mean absolute error 12.57
+  most crowded third: marked 39.8, found 21.8, mean absolute error 18.00
+  time per picture (median): 144 ms
+YOLOv8n, imgsz 960, confidence 0.25: every 100th picture, 20 pictures, 629 marked people
+  mean people per picture: marked 31.4, found 20.9 (66%)
+  mean absolute error 10.55 people, RMSE 11.10, bias -10.55, correlation 0.87
+  marked people with a box 62% (recall); boxes on a marked person 93% (precision)
+  least crowded third: marked 25.3, found 16.3, mean absolute error 9.00
+  middle crowded third: marked 30.4, found 21.0, mean absolute error 9.43
+  most crowded third: marked 39.8, found 26.2, mean absolute error 13.67
+  time per picture (median): 442 ms
+YOLOv8n, imgsz 1280, confidence 0.25: every 100th picture, 20 pictures, 629 marked people
+  mean people per picture: marked 31.4, found 22.0 (70%)
+  mean absolute error 9.45 people, RMSE 10.05, bias -9.45, correlation 0.87
+  marked people with a box 65% (recall); boxes on a marked person 93% (precision)
+  least crowded third: marked 25.3, found 17.4, mean absolute error 7.86
+  middle crowded third: marked 30.4, found 21.9, mean absolute error 8.57
+  most crowded third: marked 39.8, found 27.5, mean absolute error 12.33
+  time per picture (median): 551 ms

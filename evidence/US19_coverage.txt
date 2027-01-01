@@ -1,0 +1,3 @@
+2 eligible calm block-times 84957 congested at +5s 5742 share 0.0676
+3 eligible calm block-times 68547 congested at +5s 5739 share 0.0837
+5 eligible calm block-times 43167 congested at +5s 5718 share 0.1325
