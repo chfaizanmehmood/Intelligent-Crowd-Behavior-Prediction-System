@@ -1,0 +1,1 @@
+PASS: horizon test rejected injected same-time labels

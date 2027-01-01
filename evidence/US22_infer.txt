@@ -1,0 +1,37 @@
+Starting corridor
+corridor 15 4161 Kaggle checks 24 max difference 0.004810888343605435
+Starting crossing
+Traceback (most recent call last):
+  File "D:\ICBPS\backend-m8-convlstm\scripts\phase1_infer.py", line 73, in <module>
+    replay()
+  File "D:\ICBPS\backend-m8-convlstm\scripts\phase1_infer.py", line 37, in replay
+    line = st.line_for([(data, train)], fold)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ICBPS\backend-m8-convlstm\scripts\simulated_training.py", line 124, in line_for
+    rng = np.random.default_rng(seed); got = [d.cut(sampler(d, r, rng)(4000 // len(src))) for d, r in src]; return bf.fit_line(*(np.concatenate([g[k] for g in got]) for k in (0, 1)))
+                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ICBPS\backend-m8-convlstm\scripts\behaviour_forecast.py", line 105, in fit_line
+    opt.step(step)
+  File "D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\torch\optim\optimizer.py", line 567, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\torch\optim\lbfgs.py", line 342, in step
+    orig_loss = closure()
+                ^^^^^^^^^
+  File "D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 158, in enable_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ICBPS\backend-m8-convlstm\scripts\behaviour_forecast.py", line 104, in step
+    def step(): opt.zero_grad(); l = torch.nn.functional.binary_cross_entropy_with_logits(line(a), t); l.backward(); return l
+                                                                                                       ^^^^^^^^^^^^
+  File "D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "D:\ICBPS\icbps-backend-m1-m2\.venv\Lib\site-packages\torch\autograd\graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn

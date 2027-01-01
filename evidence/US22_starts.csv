@@ -1,0 +1,2815 @@
+place,run,horizon,behaviour,starts,eligible,raw_hits,gate_hits
+corridor,10,3,congestion,17,17,11,11
+corridor,10,3,opposing flow,57,42,3,8
+corridor,10,3,standstill,0,0,0,0
+corridor,10,3,density build-up,28,27,0,0
+corridor,10,3,stop and go,0,0,0,0
+corridor,10,3,sudden acceleration,0,0,0,0
+corridor,10,3,panic-like running,0,0,0,0
+corridor,10,5,congestion,15,15,8,9
+corridor,10,5,opposing flow,37,26,0,1
+corridor,10,5,standstill,0,0,0,0
+corridor,10,5,density build-up,26,26,0,0
+corridor,10,5,stop and go,0,0,0,0
+corridor,10,5,sudden acceleration,0,0,0,0
+corridor,10,5,panic-like running,0,0,0,0
+corridor,10,10,congestion,13,13,5,4
+corridor,10,10,opposing flow,18,16,0,0
+corridor,10,10,standstill,0,0,0,0
+corridor,10,10,density build-up,23,22,0,0
+corridor,10,10,stop and go,0,0,0,0
+corridor,10,10,sudden acceleration,0,0,0,0
+corridor,10,10,panic-like running,0,0,0,0
+corridor,12,3,congestion,93,93,43,46
+corridor,12,3,opposing flow,74,70,6,18
+corridor,12,3,standstill,9,4,0,3
+corridor,12,3,density build-up,19,12,1,0
+corridor,12,3,stop and go,0,0,0,0
+corridor,12,3,sudden acceleration,1,1,0,0
+corridor,12,3,panic-like running,0,0,0,0
+corridor,12,5,congestion,76,74,22,30
+corridor,12,5,opposing flow,45,43,3,7
+corridor,12,5,standstill,8,3,3,3
+corridor,12,5,density build-up,17,10,0,0
+corridor,12,5,stop and go,0,0,0,0
+corridor,12,5,sudden acceleration,1,1,0,0
+corridor,12,5,panic-like running,0,0,0,0
+corridor,12,10,congestion,68,68,20,25
+corridor,12,10,opposing flow,28,27,1,4
+corridor,12,10,standstill,8,3,0,1
+corridor,12,10,density build-up,14,10,0,0
+corridor,12,10,stop and go,0,0,0,0
+corridor,12,10,sudden acceleration,1,1,0,0
+corridor,12,10,panic-like running,0,0,0,0
+corridor,14,3,congestion,95,95,27,43
+corridor,14,3,opposing flow,74,72,12,19
+corridor,14,3,standstill,4,1,1,1
+corridor,14,3,density build-up,11,11,2,2
+corridor,14,3,stop and go,0,0,0,0
+corridor,14,3,sudden acceleration,0,0,0,0
+corridor,14,3,panic-like running,0,0,0,0
+corridor,14,5,congestion,74,74,8,32
+corridor,14,5,opposing flow,36,36,3,7
+corridor,14,5,standstill,4,1,1,1
+corridor,14,5,density build-up,9,9,0,0
+corridor,14,5,stop and go,0,0,0,0
+corridor,14,5,sudden acceleration,0,0,0,0
+corridor,14,5,panic-like running,0,0,0,0
+corridor,14,10,congestion,61,61,29,32
+corridor,14,10,opposing flow,19,18,0,0
+corridor,14,10,standstill,4,1,1,0
+corridor,14,10,density build-up,8,8,0,0
+corridor,14,10,stop and go,0,0,0,0
+corridor,14,10,sudden acceleration,0,0,0,0
+corridor,14,10,panic-like running,0,0,0,0
+corridor,16,3,congestion,99,99,69,77
+corridor,16,3,opposing flow,143,140,15,30
+corridor,16,3,standstill,114,78,69,68
+corridor,16,3,density build-up,15,13,0,2
+corridor,16,3,stop and go,0,0,0,0
+corridor,16,3,sudden acceleration,1,0,0,0
+corridor,16,3,panic-like running,0,0,0,0
+corridor,16,5,congestion,69,69,44,49
+corridor,16,5,opposing flow,97,95,13,21
+corridor,16,5,standstill,98,65,59,58
+corridor,16,5,density build-up,14,11,1,0
+corridor,16,5,stop and go,0,0,0,0
+corridor,16,5,sudden acceleration,1,1,0,0
+corridor,16,5,panic-like running,0,0,0,0
+corridor,16,10,congestion,26,26,14,16
+corridor,16,10,opposing flow,62,61,4,9
+corridor,16,10,standstill,64,39,33,33
+corridor,16,10,density build-up,9,7,0,0
+corridor,16,10,stop and go,0,0,0,0
+corridor,16,10,sudden acceleration,1,1,0,0
+corridor,16,10,panic-like running,0,0,0,0
+corridor,18,3,congestion,100,99,63,64
+corridor,18,3,opposing flow,129,124,12,24
+corridor,18,3,standstill,51,27,26,25
+corridor,18,3,density build-up,21,19,1,1
+corridor,18,3,stop and go,0,0,0,0
+corridor,18,3,sudden acceleration,0,0,0,0
+corridor,18,3,panic-like running,0,0,0,0
+corridor,18,5,congestion,67,66,33,41
+corridor,18,5,opposing flow,90,85,5,17
+corridor,18,5,standstill,42,25,23,21
+corridor,18,5,density build-up,18,16,0,0
+corridor,18,5,stop and go,0,0,0,0
+corridor,18,5,sudden acceleration,0,0,0,0
+corridor,18,5,panic-like running,0,0,0,0
+corridor,18,10,congestion,25,24,11,16
+corridor,18,10,opposing flow,40,40,1,7
+corridor,18,10,standstill,39,21,15,13
+corridor,18,10,density build-up,13,11,0,0
+corridor,18,10,stop and go,0,0,0,0
+corridor,18,10,sudden acceleration,0,0,0,0
+corridor,18,10,panic-like running,0,0,0,0
+corridor,20,3,congestion,0,0,0,0
+corridor,20,3,opposing flow,83,1,0,0
+corridor,20,3,standstill,0,0,0,0
+corridor,20,3,density build-up,3,0,0,0
+corridor,20,3,stop and go,0,0,0,0
+corridor,20,3,sudden acceleration,0,0,0,0
+corridor,20,3,panic-like running,0,0,0,0
+corridor,20,5,congestion,0,0,0,0
+corridor,20,5,opposing flow,70,3,2,2
+corridor,20,5,standstill,0,0,0,0
+corridor,20,5,density build-up,3,0,0,0
+corridor,20,5,stop and go,0,0,0,0
+corridor,20,5,sudden acceleration,0,0,0,0
+corridor,20,5,panic-like running,0,0,0,0
+corridor,20,10,congestion,0,0,0,0
+corridor,20,10,opposing flow,36,0,0,0
+corridor,20,10,standstill,0,0,0,0
+corridor,20,10,density build-up,3,2,0,0
+corridor,20,10,stop and go,0,0,0,0
+corridor,20,10,sudden acceleration,0,0,0,0
+corridor,20,10,panic-like running,0,0,0,0
+corridor,22,3,congestion,0,0,0,0
+corridor,22,3,opposing flow,157,34,15,18
+corridor,22,3,standstill,0,0,0,0
+corridor,22,3,density build-up,37,8,0,0
+corridor,22,3,stop and go,0,0,0,0
+corridor,22,3,sudden acceleration,0,0,0,0
+corridor,22,3,panic-like running,0,0,0,0
+corridor,22,5,congestion,0,0,0,0
+corridor,22,5,opposing flow,96,17,4,6
+corridor,22,5,standstill,0,0,0,0
+corridor,22,5,density build-up,38,27,0,0
+corridor,22,5,stop and go,0,0,0,0
+corridor,22,5,sudden acceleration,0,0,0,0
+corridor,22,5,panic-like running,0,0,0,0
+corridor,22,10,congestion,0,0,0,0
+corridor,22,10,opposing flow,43,8,2,4
+corridor,22,10,standstill,0,0,0,0
+corridor,22,10,density build-up,31,18,0,0
+corridor,22,10,stop and go,0,0,0,0
+corridor,22,10,sudden acceleration,0,0,0,0
+corridor,22,10,panic-like running,0,0,0,0
+corridor,24,3,congestion,0,0,0,0
+corridor,24,3,opposing flow,187,109,18,48
+corridor,24,3,standstill,0,0,0,0
+corridor,24,3,density build-up,138,76,0,0
+corridor,24,3,stop and go,0,0,0,0
+corridor,24,3,sudden acceleration,0,0,0,0
+corridor,24,3,panic-like running,0,0,0,0
+corridor,24,5,congestion,0,0,0,0
+corridor,24,5,opposing flow,120,63,7,19
+corridor,24,5,standstill,0,0,0,0
+corridor,24,5,density build-up,128,85,0,0
+corridor,24,5,stop and go,0,0,0,0
+corridor,24,5,sudden acceleration,0,0,0,0
+corridor,24,5,panic-like running,0,0,0,0
+corridor,24,10,congestion,0,0,0,0
+corridor,24,10,opposing flow,71,26,2,4
+corridor,24,10,standstill,0,0,0,0
+corridor,24,10,density build-up,109,92,0,0
+corridor,24,10,stop and go,0,0,0,0
+corridor,24,10,sudden acceleration,0,0,0,0
+corridor,24,10,panic-like running,0,0,0,0
+corridor,26,3,congestion,177,176,86,111
+corridor,26,3,opposing flow,250,201,41,65
+corridor,26,3,standstill,5,5,2,0
+corridor,26,3,density build-up,118,87,0,2
+corridor,26,3,stop and go,0,0,0,0
+corridor,26,3,sudden acceleration,0,0,0,0
+corridor,26,3,panic-like running,0,0,0,0
+corridor,26,5,congestion,142,138,61,87
+corridor,26,5,opposing flow,175,136,18,34
+corridor,26,5,standstill,5,5,0,0
+corridor,26,5,density build-up,112,93,2,1
+corridor,26,5,stop and go,0,0,0,0
+corridor,26,5,sudden acceleration,0,0,0,0
+corridor,26,5,panic-like running,0,0,0,0
+corridor,26,10,congestion,106,104,43,64
+corridor,26,10,opposing flow,93,76,3,9
+corridor,26,10,standstill,5,5,0,0
+corridor,26,10,density build-up,93,82,0,0
+corridor,26,10,stop and go,0,0,0,0
+corridor,26,10,sudden acceleration,0,0,0,0
+corridor,26,10,panic-like running,0,0,0,0
+corridor,28,3,congestion,189,187,79,135
+corridor,28,3,opposing flow,226,184,31,52
+corridor,28,3,standstill,6,2,1,1
+corridor,28,3,density build-up,70,58,0,3
+corridor,28,3,stop and go,0,0,0,0
+corridor,28,3,sudden acceleration,0,0,0,0
+corridor,28,3,panic-like running,0,0,0,0
+corridor,28,5,congestion,162,155,79,115
+corridor,28,5,opposing flow,155,122,17,32
+corridor,28,5,standstill,6,2,1,1
+corridor,28,5,density build-up,70,56,2,2
+corridor,28,5,stop and go,0,0,0,0
+corridor,28,5,sudden acceleration,0,0,0,0
+corridor,28,5,panic-like running,0,0,0,0
+corridor,28,10,congestion,116,106,51,84
+corridor,28,10,opposing flow,85,63,9,22
+corridor,28,10,standstill,4,2,0,0
+corridor,28,10,density build-up,56,46,0,0
+corridor,28,10,stop and go,0,0,0,0
+corridor,28,10,sudden acceleration,0,0,0,0
+corridor,28,10,panic-like running,0,0,0,0
+corridor,30,3,congestion,185,185,72,129
+corridor,30,3,opposing flow,421,392,65,116
+corridor,30,3,standstill,70,60,44,45
+corridor,30,3,density build-up,64,51,5,7
+corridor,30,3,stop and go,0,0,0,0
+corridor,30,3,sudden acceleration,0,0,0,0
+corridor,30,3,panic-like running,0,0,0,0
+corridor,30,5,congestion,150,148,59,108
+corridor,30,5,opposing flow,299,274,42,79
+corridor,30,5,standstill,61,50,34,34
+corridor,30,5,density build-up,63,53,1,4
+corridor,30,5,stop and go,0,0,0,0
+corridor,30,5,sudden acceleration,0,0,0,0
+corridor,30,5,panic-like running,0,0,0,0
+corridor,30,10,congestion,97,95,51,75
+corridor,30,10,opposing flow,144,135,10,29
+corridor,30,10,standstill,49,35,23,26
+corridor,30,10,density build-up,47,42,0,0
+corridor,30,10,stop and go,0,0,0,0
+corridor,30,10,sudden acceleration,0,0,0,0
+corridor,30,10,panic-like running,0,0,0,0
+corridor,32,3,congestion,99,99,46,69
+corridor,32,3,opposing flow,253,236,64,95
+corridor,32,3,standstill,29,17,1,2
+corridor,32,3,density build-up,41,33,4,3
+corridor,32,3,stop and go,0,0,0,0
+corridor,32,3,sudden acceleration,0,0,0,0
+corridor,32,3,panic-like running,0,0,0,0
+corridor,32,5,congestion,76,76,35,59
+corridor,32,5,opposing flow,156,146,24,51
+corridor,32,5,standstill,27,15,2,3
+corridor,32,5,density build-up,33,30,0,3
+corridor,32,5,stop and go,0,0,0,0
+corridor,32,5,sudden acceleration,0,0,0,0
+corridor,32,5,panic-like running,0,0,0,0
+corridor,32,10,congestion,58,57,39,34
+corridor,32,10,opposing flow,70,64,8,16
+corridor,32,10,standstill,22,14,0,4
+corridor,32,10,density build-up,21,20,0,0
+corridor,32,10,stop and go,0,0,0,0
+corridor,32,10,sudden acceleration,0,0,0,0
+corridor,32,10,panic-like running,0,0,0,0
+corridor,34,3,congestion,115,113,73,95
+corridor,34,3,opposing flow,466,451,60,117
+corridor,34,3,standstill,260,202,169,174
+corridor,34,3,density build-up,27,19,1,1
+corridor,34,3,stop and go,0,0,0,0
+corridor,34,3,sudden acceleration,0,0,0,0
+corridor,34,3,panic-like running,0,0,0,0
+corridor,34,5,congestion,79,78,53,60
+corridor,34,5,opposing flow,321,310,30,75
+corridor,34,5,standstill,209,165,132,141
+corridor,34,5,density build-up,23,21,0,0
+corridor,34,5,stop and go,0,0,0,0
+corridor,34,5,sudden acceleration,0,0,0,0
+corridor,34,5,panic-like running,0,0,0,0
+corridor,34,10,congestion,40,37,23,22
+corridor,34,10,opposing flow,160,153,13,28
+corridor,34,10,standstill,152,122,82,100
+corridor,34,10,density build-up,20,17,0,0
+corridor,34,10,stop and go,0,0,0,0
+corridor,34,10,sudden acceleration,0,0,0,0
+corridor,34,10,panic-like running,0,0,0,0
+corridor,36,3,congestion,9,9,3,2
+corridor,36,3,opposing flow,139,114,0,8
+corridor,36,3,standstill,0,0,0,0
+corridor,36,3,density build-up,71,61,0,0
+corridor,36,3,stop and go,0,0,0,0
+corridor,36,3,sudden acceleration,0,0,0,0
+corridor,36,3,panic-like running,0,0,0,0
+corridor,36,5,congestion,9,9,2,2
+corridor,36,5,opposing flow,109,95,1,9
+corridor,36,5,standstill,0,0,0,0
+corridor,36,5,density build-up,71,67,0,0
+corridor,36,5,stop and go,0,0,0,0
+corridor,36,5,sudden acceleration,0,0,0,0
+corridor,36,5,panic-like running,0,0,0,0
+corridor,36,10,congestion,9,9,1,1
+corridor,36,10,opposing flow,61,53,0,3
+corridor,36,10,standstill,0,0,0,0
+corridor,36,10,density build-up,62,59,0,0
+corridor,36,10,stop and go,0,0,0,0
+corridor,36,10,sudden acceleration,0,0,0,0
+corridor,36,10,panic-like running,0,0,0,0
+corridor,38,3,congestion,151,151,66,96
+corridor,38,3,opposing flow,121,110,2,8
+corridor,38,3,standstill,4,3,3,3
+corridor,38,3,density build-up,36,26,0,0
+corridor,38,3,stop and go,0,0,0,0
+corridor,38,3,sudden acceleration,0,0,0,0
+corridor,38,3,panic-like running,0,0,0,0
+corridor,38,5,congestion,121,121,60,75
+corridor,38,5,opposing flow,87,81,2,2
+corridor,38,5,standstill,4,4,2,4
+corridor,38,5,density build-up,32,28,0,0
+corridor,38,5,stop and go,0,0,0,0
+corridor,38,5,sudden acceleration,0,0,0,0
+corridor,38,5,panic-like running,0,0,0,0
+corridor,38,10,congestion,87,87,34,36
+corridor,38,10,opposing flow,52,50,0,2
+corridor,38,10,standstill,4,4,4,4
+corridor,38,10,density build-up,28,28,0,0
+corridor,38,10,stop and go,0,0,0,0
+corridor,38,10,sudden acceleration,0,0,0,0
+corridor,38,10,panic-like running,0,0,0,0
+crossing,40,3,congestion,20,20,10,14
+crossing,40,3,opposing flow,5,5,0,0
+crossing,40,3,standstill,157,87,3,11
+crossing,40,3,density build-up,3,3,0,0
+crossing,40,3,stop and go,0,0,0,0
+crossing,40,3,sudden acceleration,0,0,0,0
+crossing,40,3,panic-like running,0,0,0,0
+crossing,40,5,congestion,14,14,3,10
+crossing,40,5,opposing flow,5,5,0,0
+crossing,40,5,standstill,109,59,3,7
+crossing,40,5,density build-up,3,3,0,0
+crossing,40,5,stop and go,0,0,0,0
+crossing,40,5,sudden acceleration,0,0,0,0
+crossing,40,5,panic-like running,0,0,0,0
+crossing,40,10,congestion,4,4,1,1
+crossing,40,10,opposing flow,4,4,0,0
+crossing,40,10,standstill,45,18,1,6
+crossing,40,10,density build-up,2,2,0,0
+crossing,40,10,stop and go,0,0,0,0
+crossing,40,10,sudden acceleration,0,0,0,0
+crossing,40,10,panic-like running,0,0,0,0
+crossing,42,3,congestion,42,42,27,30
+crossing,42,3,opposing flow,1,1,0,0
+crossing,42,3,standstill,265,104,10,42
+crossing,42,3,density build-up,3,3,0,0
+crossing,42,3,stop and go,0,0,0,0
+crossing,42,3,sudden acceleration,0,0,0,0
+crossing,42,3,panic-like running,0,0,0,0
+crossing,42,5,congestion,31,31,17,20
+crossing,42,5,opposing flow,1,1,0,0
+crossing,42,5,standstill,173,66,13,24
+crossing,42,5,density build-up,3,3,0,0
+crossing,42,5,stop and go,0,0,0,0
+crossing,42,5,sudden acceleration,0,0,0,0
+crossing,42,5,panic-like running,0,0,0,0
+crossing,42,10,congestion,19,18,4,9
+crossing,42,10,opposing flow,1,1,0,0
+crossing,42,10,standstill,61,10,0,3
+crossing,42,10,density build-up,3,2,0,0
+crossing,42,10,stop and go,0,0,0,0
+crossing,42,10,sudden acceleration,0,0,0,0
+crossing,42,10,panic-like running,0,0,0,0
+crossing,44,3,congestion,7,7,6,7
+crossing,44,3,opposing flow,0,0,0,0
+crossing,44,3,standstill,25,8,0,0
+crossing,44,3,density build-up,0,0,0,0
+crossing,44,3,stop and go,0,0,0,0
+crossing,44,3,sudden acceleration,0,0,0,0
+crossing,44,3,panic-like running,0,0,0,0
+crossing,44,5,congestion,5,5,2,5
+crossing,44,5,opposing flow,0,0,0,0
+crossing,44,5,standstill,11,0,0,0
+crossing,44,5,density build-up,0,0,0,0
+crossing,44,5,stop and go,0,0,0,0
+crossing,44,5,sudden acceleration,0,0,0,0
+crossing,44,5,panic-like running,0,0,0,0
+crossing,44,10,congestion,1,1,0,0
+crossing,44,10,opposing flow,0,0,0,0
+crossing,44,10,standstill,5,0,0,0
+crossing,44,10,density build-up,0,0,0,0
+crossing,44,10,stop and go,0,0,0,0
+crossing,44,10,sudden acceleration,0,0,0,0
+crossing,44,10,panic-like running,0,0,0,0
+crossing,56,3,congestion,0,0,0,0
+crossing,56,3,opposing flow,73,17,10,12
+crossing,56,3,standstill,0,0,0,0
+crossing,56,3,density build-up,17,2,0,0
+crossing,56,3,stop and go,0,0,0,0
+crossing,56,3,sudden acceleration,3,0,0,0
+crossing,56,3,panic-like running,0,0,0,0
+crossing,56,5,congestion,0,0,0,0
+crossing,56,5,opposing flow,48,5,5,4
+crossing,56,5,standstill,0,0,0,0
+crossing,56,5,density build-up,12,8,0,0
+crossing,56,5,stop and go,0,0,0,0
+crossing,56,5,sudden acceleration,3,0,0,0
+crossing,56,5,panic-like running,0,0,0,0
+crossing,56,10,congestion,0,0,0,0
+crossing,56,10,opposing flow,25,2,1,2
+crossing,56,10,standstill,0,0,0,0
+crossing,56,10,density build-up,10,5,0,0
+crossing,56,10,stop and go,0,0,0,0
+crossing,56,10,sudden acceleration,2,0,0,0
+crossing,56,10,panic-like running,0,0,0,0
+crossing,58,3,congestion,0,0,0,0
+crossing,58,3,opposing flow,191,32,17,24
+crossing,58,3,standstill,0,0,0,0
+crossing,58,3,density build-up,24,7,0,0
+crossing,58,3,stop and go,0,0,0,0
+crossing,58,3,sudden acceleration,0,0,0,0
+crossing,58,3,panic-like running,0,0,0,0
+crossing,58,5,congestion,0,0,0,0
+crossing,58,5,opposing flow,131,12,7,7
+crossing,58,5,standstill,0,0,0,0
+crossing,58,5,density build-up,23,10,0,0
+crossing,58,5,stop and go,0,0,0,0
+crossing,58,5,sudden acceleration,0,0,0,0
+crossing,58,5,panic-like running,0,0,0,0
+crossing,58,10,congestion,0,0,0,0
+crossing,58,10,opposing flow,69,4,1,3
+crossing,58,10,standstill,0,0,0,0
+crossing,58,10,density build-up,21,6,0,0
+crossing,58,10,stop and go,0,0,0,0
+crossing,58,10,sudden acceleration,0,0,0,0
+crossing,58,10,panic-like running,0,0,0,0
+crossing,60,3,congestion,23,19,2,1
+crossing,60,3,opposing flow,174,103,56,70
+crossing,60,3,standstill,33,26,0,0
+crossing,60,3,density build-up,132,69,0,0
+crossing,60,3,stop and go,0,0,0,0
+crossing,60,3,sudden acceleration,11,5,0,0
+crossing,60,3,panic-like running,0,0,0,0
+crossing,60,5,congestion,23,21,1,4
+crossing,60,5,opposing flow,114,58,28,44
+crossing,60,5,standstill,33,24,0,0
+crossing,60,5,density build-up,118,87,2,0
+crossing,60,5,stop and go,0,0,0,0
+crossing,60,5,sudden acceleration,11,7,0,0
+crossing,60,5,panic-like running,0,0,0,0
+crossing,60,10,congestion,22,22,7,16
+crossing,60,10,opposing flow,39,16,10,12
+crossing,60,10,standstill,33,22,0,0
+crossing,60,10,density build-up,84,69,0,0
+crossing,60,10,stop and go,0,0,0,0
+crossing,60,10,sudden acceleration,11,9,0,0
+crossing,60,10,panic-like running,0,0,0,0
+crossing,62,3,congestion,147,146,122,136
+crossing,62,3,opposing flow,276,226,122,155
+crossing,62,3,standstill,0,0,0,0
+crossing,62,3,density build-up,134,93,0,0
+crossing,62,3,stop and go,0,0,0,0
+crossing,62,3,sudden acceleration,1,0,0,0
+crossing,62,3,panic-like running,0,0,0,0
+crossing,62,5,congestion,121,120,98,115
+crossing,62,5,opposing flow,211,173,94,119
+crossing,62,5,standstill,0,0,0,0
+crossing,62,5,density build-up,124,96,0,0
+crossing,62,5,stop and go,0,0,0,0
+crossing,62,5,sudden acceleration,1,0,0,0
+crossing,62,5,panic-like running,0,0,0,0
+crossing,62,10,congestion,93,92,85,87
+crossing,62,10,opposing flow,99,71,20,36
+crossing,62,10,standstill,0,0,0,0
+crossing,62,10,density build-up,90,74,0,0
+crossing,62,10,stop and go,0,0,0,0
+crossing,62,10,sudden acceleration,1,0,0,0
+crossing,62,10,panic-like running,0,0,0,0
+crossing,64,3,congestion,157,156,107,120
+crossing,64,3,opposing flow,330,306,140,222
+crossing,64,3,standstill,33,25,0,0
+crossing,64,3,density build-up,74,53,0,1
+crossing,64,3,stop and go,0,0,0,0
+crossing,64,3,sudden acceleration,1,1,0,0
+crossing,64,3,panic-like running,0,0,0,0
+crossing,64,5,congestion,130,125,88,96
+crossing,64,5,opposing flow,223,202,97,138
+crossing,64,5,standstill,29,22,0,0
+crossing,64,5,density build-up,72,51,1,2
+crossing,64,5,stop and go,0,0,0,0
+crossing,64,5,sudden acceleration,1,1,0,0
+crossing,64,5,panic-like running,0,0,0,0
+crossing,64,10,congestion,105,96,62,67
+crossing,64,10,opposing flow,120,105,48,62
+crossing,64,10,standstill,25,19,0,0
+crossing,64,10,density build-up,57,47,0,0
+crossing,64,10,stop and go,0,0,0,0
+crossing,64,10,sudden acceleration,1,1,0,0
+crossing,64,10,panic-like running,0,0,0,0
+crossing,66,3,congestion,128,127,101,109
+crossing,66,3,opposing flow,306,287,119,155
+crossing,66,3,standstill,47,32,0,0
+crossing,66,3,density build-up,36,25,1,1
+crossing,66,3,stop and go,0,0,0,0
+crossing,66,3,sudden acceleration,2,0,0,0
+crossing,66,3,panic-like running,0,0,0,0
+crossing,66,5,congestion,102,101,80,82
+crossing,66,5,opposing flow,214,198,69,104
+crossing,66,5,standstill,46,34,0,0
+crossing,66,5,density build-up,30,17,0,1
+crossing,66,5,stop and go,0,0,0,0
+crossing,66,5,sudden acceleration,2,1,0,0
+crossing,66,5,panic-like running,0,0,0,0
+crossing,66,10,congestion,76,74,56,60
+crossing,66,10,opposing flow,122,110,34,57
+crossing,66,10,standstill,38,28,0,0
+crossing,66,10,density build-up,20,12,0,0
+crossing,66,10,stop and go,0,0,0,0
+crossing,66,10,sudden acceleration,2,2,0,0
+crossing,66,10,panic-like running,0,0,0,0
+crossing,68,3,congestion,128,127,100,101
+crossing,68,3,opposing flow,415,401,226,290
+crossing,68,3,standstill,97,76,1,1
+crossing,68,3,density build-up,39,34,7,2
+crossing,68,3,stop and go,0,0,0,0
+crossing,68,3,sudden acceleration,2,1,0,0
+crossing,68,3,panic-like running,0,0,0,0
+crossing,68,5,congestion,99,97,69,76
+crossing,68,5,opposing flow,263,252,142,177
+crossing,68,5,standstill,81,67,1,1
+crossing,68,5,density build-up,26,21,0,2
+crossing,68,5,stop and go,0,0,0,0
+crossing,68,5,sudden acceleration,3,3,0,0
+crossing,68,5,panic-like running,0,0,0,0
+crossing,68,10,congestion,46,45,37,37
+crossing,68,10,opposing flow,126,122,52,75
+crossing,68,10,standstill,64,52,0,0
+crossing,68,10,density build-up,19,18,0,0
+crossing,68,10,stop and go,0,0,0,0
+crossing,68,10,sudden acceleration,5,5,0,0
+crossing,68,10,panic-like running,0,0,0,0
+crossing,70,3,congestion,147,140,76,88
+crossing,70,3,opposing flow,334,325,192,228
+crossing,70,3,standstill,148,107,0,0
+crossing,70,3,density build-up,87,60,3,2
+crossing,70,3,stop and go,0,0,0,0
+crossing,70,3,sudden acceleration,0,0,0,0
+crossing,70,3,panic-like running,0,0,0,0
+crossing,70,5,congestion,114,103,57,60
+crossing,70,5,opposing flow,244,242,130,165
+crossing,70,5,standstill,123,91,0,0
+crossing,70,5,density build-up,71,48,1,0
+crossing,70,5,stop and go,0,0,0,0
+crossing,70,5,sudden acceleration,0,0,0,0
+crossing,70,5,panic-like running,0,0,0,0
+crossing,70,10,congestion,52,36,18,20
+crossing,70,10,opposing flow,139,135,61,81
+crossing,70,10,standstill,95,65,0,0
+crossing,70,10,density build-up,55,34,0,0
+crossing,70,10,stop and go,0,0,0,0
+crossing,70,10,sudden acceleration,0,0,0,0
+crossing,70,10,panic-like running,0,0,0,0
+crossing,72,3,congestion,151,148,111,119
+crossing,72,3,opposing flow,282,275,170,215
+crossing,72,3,standstill,140,121,0,0
+crossing,72,3,density build-up,66,48,0,1
+crossing,72,3,stop and go,0,0,0,0
+crossing,72,3,sudden acceleration,1,0,0,0
+crossing,72,3,panic-like running,0,0,0,0
+crossing,72,5,congestion,118,115,88,86
+crossing,72,5,opposing flow,190,182,108,137
+crossing,72,5,standstill,117,105,0,0
+crossing,72,5,density build-up,54,36,1,1
+crossing,72,5,stop and go,0,0,0,0
+crossing,72,5,sudden acceleration,1,0,0,0
+crossing,72,5,panic-like running,0,0,0,0
+crossing,72,10,congestion,67,61,40,36
+crossing,72,10,opposing flow,116,111,56,77
+crossing,72,10,standstill,76,71,0,2
+crossing,72,10,density build-up,36,29,0,0
+crossing,72,10,stop and go,0,0,0,0
+crossing,72,10,sudden acceleration,1,1,0,0
+crossing,72,10,panic-like running,0,0,0,0
+crossing,74,3,congestion,0,0,0,0
+crossing,74,3,opposing flow,100,31,27,21
+crossing,74,3,standstill,0,0,0,0
+crossing,74,3,density build-up,31,10,0,0
+crossing,74,3,stop and go,0,0,0,0
+crossing,74,3,sudden acceleration,0,0,0,0
+crossing,74,3,panic-like running,0,0,0,0
+crossing,74,5,congestion,0,0,0,0
+crossing,74,5,opposing flow,75,24,21,21
+crossing,74,5,standstill,0,0,0,0
+crossing,74,5,density build-up,31,15,0,0
+crossing,74,5,stop and go,0,0,0,0
+crossing,74,5,sudden acceleration,0,0,0,0
+crossing,74,5,panic-like running,0,0,0,0
+crossing,74,10,congestion,0,0,0,0
+crossing,74,10,opposing flow,34,15,12,10
+crossing,74,10,standstill,0,0,0,0
+crossing,74,10,density build-up,29,13,0,0
+crossing,74,10,stop and go,0,0,0,0
+crossing,74,10,sudden acceleration,0,0,0,0
+crossing,74,10,panic-like running,0,0,0,0
+crossing,76,3,congestion,74,74,25,35
+crossing,76,3,opposing flow,134,105,70,81
+crossing,76,3,standstill,0,0,0,0
+crossing,76,3,density build-up,93,51,0,0
+crossing,76,3,stop and go,0,0,0,0
+crossing,76,3,sudden acceleration,0,0,0,0
+crossing,76,3,panic-like running,0,0,0,0
+crossing,76,5,congestion,67,67,23,30
+crossing,76,5,opposing flow,98,75,53,58
+crossing,76,5,standstill,0,0,0,0
+crossing,76,5,density build-up,77,54,0,0
+crossing,76,5,stop and go,0,0,0,0
+crossing,76,5,sudden acceleration,0,0,0,0
+crossing,76,5,panic-like running,0,0,0,0
+crossing,76,10,congestion,56,54,21,24
+crossing,76,10,opposing flow,53,42,25,32
+crossing,76,10,standstill,0,0,0,0
+crossing,76,10,density build-up,62,47,0,0
+crossing,76,10,stop and go,0,0,0,0
+crossing,76,10,sudden acceleration,0,0,0,0
+crossing,76,10,panic-like running,0,0,0,0
+crossing,78,3,congestion,126,125,76,86
+crossing,78,3,opposing flow,187,174,102,132
+crossing,78,3,standstill,24,18,0,0
+crossing,78,3,density build-up,58,49,1,0
+crossing,78,3,stop and go,0,0,0,0
+crossing,78,3,sudden acceleration,0,0,0,0
+crossing,78,3,panic-like running,0,0,0,0
+crossing,78,5,congestion,110,109,66,82
+crossing,78,5,opposing flow,130,122,71,89
+crossing,78,5,standstill,24,18,0,0
+crossing,78,5,density build-up,53,46,0,0
+crossing,78,5,stop and go,0,0,0,0
+crossing,78,5,sudden acceleration,0,0,0,0
+crossing,78,5,panic-like running,0,0,0,0
+crossing,78,10,congestion,77,73,45,53
+crossing,78,10,opposing flow,79,69,36,41
+crossing,78,10,standstill,24,19,0,0
+crossing,78,10,density build-up,35,31,0,0
+crossing,78,10,stop and go,0,0,0,0
+crossing,78,10,sudden acceleration,0,0,0,0
+crossing,78,10,panic-like running,0,0,0,0
+crossing,80,3,congestion,117,117,69,67
+crossing,80,3,opposing flow,287,274,191,219
+crossing,80,3,standstill,135,101,0,0
+crossing,80,3,density build-up,48,34,1,0
+crossing,80,3,stop and go,0,0,0,0
+crossing,80,3,sudden acceleration,1,0,0,0
+crossing,80,3,panic-like running,0,0,0,0
+crossing,80,5,congestion,93,93,46,42
+crossing,80,5,opposing flow,197,188,121,145
+crossing,80,5,standstill,120,89,0,0
+crossing,80,5,density build-up,41,28,0,1
+crossing,80,5,stop and go,0,0,0,0
+crossing,80,5,sudden acceleration,1,1,0,0
+crossing,80,5,panic-like running,0,0,0,0
+crossing,80,10,congestion,71,66,18,20
+crossing,80,10,opposing flow,102,97,60,72
+crossing,80,10,standstill,97,72,0,0
+crossing,80,10,density build-up,27,20,0,0
+crossing,80,10,stop and go,0,0,0,0
+crossing,80,10,sudden acceleration,1,1,0,0
+crossing,80,10,panic-like running,0,0,0,0
+crossing,82,3,congestion,122,121,72,68
+crossing,82,3,opposing flow,317,307,182,236
+crossing,82,3,standstill,268,238,1,2
+crossing,82,3,density build-up,52,41,2,2
+crossing,82,3,stop and go,0,0,0,0
+crossing,82,3,sudden acceleration,2,1,0,0
+crossing,82,3,panic-like running,0,0,0,0
+crossing,82,5,congestion,101,96,47,43
+crossing,82,5,opposing flow,231,221,129,163
+crossing,82,5,standstill,204,185,1,2
+crossing,82,5,density build-up,44,35,2,2
+crossing,82,5,stop and go,0,0,0,0
+crossing,82,5,sudden acceleration,2,2,0,0
+crossing,82,5,panic-like running,0,0,0,0
+crossing,82,10,congestion,49,42,20,19
+crossing,82,10,opposing flow,134,129,78,104
+crossing,82,10,standstill,142,127,0,0
+crossing,82,10,density build-up,29,19,0,0
+crossing,82,10,stop and go,0,0,0,0
+crossing,82,10,sudden acceleration,2,2,0,0
+crossing,82,10,panic-like running,0,0,0,0
+crossing,84,3,congestion,148,145,87,101
+crossing,84,3,opposing flow,342,330,211,253
+crossing,84,3,standstill,422,334,6,11
+crossing,84,3,density build-up,44,30,3,2
+crossing,84,3,stop and go,2,2,0,0
+crossing,84,3,sudden acceleration,3,1,0,0
+crossing,84,3,panic-like running,0,0,0,0
+crossing,84,5,congestion,122,119,69,80
+crossing,84,5,opposing flow,240,232,130,169
+crossing,84,5,standstill,347,284,3,12
+crossing,84,5,density build-up,38,26,2,1
+crossing,84,5,stop and go,2,1,0,0
+crossing,84,5,sudden acceleration,3,2,0,0
+crossing,84,5,panic-like running,0,0,0,0
+crossing,84,10,congestion,77,73,39,38
+crossing,84,10,opposing flow,154,146,78,102
+crossing,84,10,standstill,236,189,1,6
+crossing,84,10,density build-up,30,20,0,0
+crossing,84,10,stop and go,2,2,0,0
+crossing,84,10,sudden acceleration,3,3,0,0
+crossing,84,10,panic-like running,0,0,0,0
+crossing,86,3,congestion,119,119,73,72
+crossing,86,3,opposing flow,220,216,57,99
+crossing,86,3,standstill,250,201,0,1
+crossing,86,3,density build-up,39,32,10,10
+crossing,86,3,stop and go,1,1,0,0
+crossing,86,3,sudden acceleration,1,0,0,0
+crossing,86,3,panic-like running,0,0,0,0
+crossing,86,5,congestion,96,94,45,50
+crossing,86,5,opposing flow,166,163,49,71
+crossing,86,5,standstill,196,158,0,3
+crossing,86,5,density build-up,28,26,6,4
+crossing,86,5,stop and go,1,1,0,0
+crossing,86,5,sudden acceleration,1,0,0,0
+crossing,86,5,panic-like running,0,0,0,0
+crossing,86,10,congestion,40,38,21,22
+crossing,86,10,opposing flow,94,93,21,30
+crossing,86,10,standstill,137,107,0,0
+crossing,86,10,density build-up,21,13,0,0
+crossing,86,10,stop and go,1,1,0,0
+crossing,86,10,sudden acceleration,1,0,0,0
+crossing,86,10,panic-like running,0,0,0,0
+entrance,0,3,congestion,10,10,7,9
+entrance,0,3,opposing flow,0,0,0,0
+entrance,0,3,standstill,71,71,47,59
+entrance,0,3,density build-up,5,3,0,0
+entrance,0,3,stop and go,0,0,0,0
+entrance,0,3,sudden acceleration,0,0,0,0
+entrance,0,3,panic-like running,0,0,0,0
+entrance,0,5,congestion,6,6,5,6
+entrance,0,5,opposing flow,0,0,0,0
+entrance,0,5,standstill,50,50,39,31
+entrance,0,5,density build-up,7,6,0,0
+entrance,0,5,stop and go,0,0,0,0
+entrance,0,5,sudden acceleration,0,0,0,0
+entrance,0,5,panic-like running,0,0,0,0
+entrance,0,10,congestion,1,1,1,1
+entrance,0,10,opposing flow,0,0,0,0
+entrance,0,10,standstill,16,16,9,5
+entrance,0,10,density build-up,7,7,0,0
+entrance,0,10,stop and go,0,0,0,0
+entrance,0,10,sudden acceleration,0,0,0,0
+entrance,0,10,panic-like running,0,0,0,0
+entrance,2,3,congestion,8,8,4,5
+entrance,2,3,opposing flow,1,1,0,0
+entrance,2,3,standstill,49,47,27,28
+entrance,2,3,density build-up,5,4,0,0
+entrance,2,3,stop and go,0,0,0,0
+entrance,2,3,sudden acceleration,0,0,0,0
+entrance,2,3,panic-like running,0,0,0,0
+entrance,2,5,congestion,4,4,3,3
+entrance,2,5,opposing flow,1,1,0,0
+entrance,2,5,standstill,40,40,23,19
+entrance,2,5,density build-up,2,2,0,0
+entrance,2,5,stop and go,0,0,0,0
+entrance,2,5,sudden acceleration,0,0,0,0
+entrance,2,5,panic-like running,0,0,0,0
+entrance,2,10,congestion,1,1,1,0
+entrance,2,10,opposing flow,0,0,0,0
+entrance,2,10,standstill,10,10,4,6
+entrance,2,10,density build-up,2,2,0,0
+entrance,2,10,stop and go,0,0,0,0
+entrance,2,10,sudden acceleration,0,0,0,0
+entrance,2,10,panic-like running,0,0,0,0
+entrance,4,3,congestion,5,5,3,4
+entrance,4,3,opposing flow,0,0,0,0
+entrance,4,3,standstill,6,6,2,1
+entrance,4,3,density build-up,4,4,0,0
+entrance,4,3,stop and go,0,0,0,0
+entrance,4,3,sudden acceleration,0,0,0,0
+entrance,4,3,panic-like running,0,0,0,0
+entrance,4,5,congestion,4,4,4,4
+entrance,4,5,opposing flow,0,0,0,0
+entrance,4,5,standstill,6,6,0,0
+entrance,4,5,density build-up,1,1,0,0
+entrance,4,5,stop and go,0,0,0,0
+entrance,4,5,sudden acceleration,0,0,0,0
+entrance,4,5,panic-like running,0,0,0,0
+entrance,4,10,congestion,1,1,1,1
+entrance,4,10,opposing flow,0,0,0,0
+entrance,4,10,standstill,0,0,0,0
+entrance,4,10,density build-up,1,0,0,0
+entrance,4,10,stop and go,0,0,0,0
+entrance,4,10,sudden acceleration,0,0,0,0
+entrance,4,10,panic-like running,0,0,0,0
+entrance,6,3,congestion,6,6,2,2
+entrance,6,3,opposing flow,0,0,0,0
+entrance,6,3,standstill,1,1,0,0
+entrance,6,3,density build-up,7,6,0,0
+entrance,6,3,stop and go,0,0,0,0
+entrance,6,3,sudden acceleration,0,0,0,0
+entrance,6,3,panic-like running,0,0,0,0
+entrance,6,5,congestion,3,3,2,1
+entrance,6,5,opposing flow,0,0,0,0
+entrance,6,5,standstill,1,1,0,0
+entrance,6,5,density build-up,5,4,0,0
+entrance,6,5,stop and go,0,0,0,0
+entrance,6,5,sudden acceleration,0,0,0,0
+entrance,6,5,panic-like running,0,0,0,0
+entrance,6,10,congestion,1,1,1,1
+entrance,6,10,opposing flow,0,0,0,0
+entrance,6,10,standstill,0,0,0,0
+entrance,6,10,density build-up,2,1,0,0
+entrance,6,10,stop and go,0,0,0,0
+entrance,6,10,sudden acceleration,0,0,0,0
+entrance,6,10,panic-like running,0,0,0,0
+entrance,8,3,congestion,9,9,4,4
+entrance,8,3,opposing flow,0,0,0,0
+entrance,8,3,standstill,0,0,0,0
+entrance,8,3,density build-up,5,4,0,0
+entrance,8,3,stop and go,0,0,0,0
+entrance,8,3,sudden acceleration,0,0,0,0
+entrance,8,3,panic-like running,0,0,0,0
+entrance,8,5,congestion,6,6,6,5
+entrance,8,5,opposing flow,0,0,0,0
+entrance,8,5,standstill,0,0,0,0
+entrance,8,5,density build-up,4,3,0,0
+entrance,8,5,stop and go,0,0,0,0
+entrance,8,5,sudden acceleration,0,0,0,0
+entrance,8,5,panic-like running,0,0,0,0
+entrance,8,10,congestion,0,0,0,0
+entrance,8,10,opposing flow,0,0,0,0
+entrance,8,10,standstill,0,0,0,0
+entrance,8,10,density build-up,0,0,0,0
+entrance,8,10,stop and go,0,0,0,0
+entrance,8,10,sudden acceleration,0,0,0,0
+entrance,8,10,panic-like running,0,0,0,0
+entrance,88,3,congestion,3,3,1,0
+entrance,88,3,opposing flow,4,4,0,0
+entrance,88,3,standstill,35,25,4,14
+entrance,88,3,density build-up,0,0,0,0
+entrance,88,3,stop and go,0,0,0,0
+entrance,88,3,sudden acceleration,0,0,0,0
+entrance,88,3,panic-like running,0,0,0,0
+entrance,88,5,congestion,3,3,0,0
+entrance,88,5,opposing flow,4,4,0,0
+entrance,88,5,standstill,10,5,0,2
+entrance,88,5,density build-up,0,0,0,0
+entrance,88,5,stop and go,0,0,0,0
+entrance,88,5,sudden acceleration,0,0,0,0
+entrance,88,5,panic-like running,0,0,0,0
+entrance,88,10,congestion,1,1,0,0
+entrance,88,10,opposing flow,4,4,0,0
+entrance,88,10,standstill,4,1,0,0
+entrance,88,10,density build-up,0,0,0,0
+entrance,88,10,stop and go,0,0,0,0
+entrance,88,10,sudden acceleration,0,0,0,0
+entrance,88,10,panic-like running,0,0,0,0
+entrance,90,3,congestion,1,1,1,1
+entrance,90,3,opposing flow,0,0,0,0
+entrance,90,3,standstill,9,4,0,1
+entrance,90,3,density build-up,0,0,0,0
+entrance,90,3,stop and go,0,0,0,0
+entrance,90,3,sudden acceleration,0,0,0,0
+entrance,90,3,panic-like running,0,0,0,0
+entrance,90,5,congestion,0,0,0,0
+entrance,90,5,opposing flow,0,0,0,0
+entrance,90,5,standstill,3,2,0,0
+entrance,90,5,density build-up,0,0,0,0
+entrance,90,5,stop and go,0,0,0,0
+entrance,90,5,sudden acceleration,0,0,0,0
+entrance,90,5,panic-like running,0,0,0,0
+entrance,90,10,congestion,0,0,0,0
+entrance,90,10,opposing flow,0,0,0,0
+entrance,90,10,standstill,3,2,0,0
+entrance,90,10,density build-up,0,0,0,0
+entrance,90,10,stop and go,0,0,0,0
+entrance,90,10,sudden acceleration,0,0,0,0
+entrance,90,10,panic-like running,0,0,0,0
+entrance,92,3,congestion,0,0,0,0
+entrance,92,3,opposing flow,0,0,0,0
+entrance,92,3,standstill,8,5,0,0
+entrance,92,3,density build-up,0,0,0,0
+entrance,92,3,stop and go,0,0,0,0
+entrance,92,3,sudden acceleration,0,0,0,0
+entrance,92,3,panic-like running,0,0,0,0
+entrance,92,5,congestion,0,0,0,0
+entrance,92,5,opposing flow,0,0,0,0
+entrance,92,5,standstill,5,2,0,0
+entrance,92,5,density build-up,0,0,0,0
+entrance,92,5,stop and go,0,0,0,0
+entrance,92,5,sudden acceleration,0,0,0,0
+entrance,92,5,panic-like running,0,0,0,0
+entrance,92,10,congestion,0,0,0,0
+entrance,92,10,opposing flow,0,0,0,0
+entrance,92,10,standstill,0,0,0,0
+entrance,92,10,density build-up,0,0,0,0
+entrance,92,10,stop and go,0,0,0,0
+entrance,92,10,sudden acceleration,0,0,0,0
+entrance,92,10,panic-like running,0,0,0,0
+entrance,94,3,congestion,2,2,1,1
+entrance,94,3,opposing flow,0,0,0,0
+entrance,94,3,standstill,16,16,3,5
+entrance,94,3,density build-up,0,0,0,0
+entrance,94,3,stop and go,0,0,0,0
+entrance,94,3,sudden acceleration,0,0,0,0
+entrance,94,3,panic-like running,0,0,0,0
+entrance,94,5,congestion,0,0,0,0
+entrance,94,5,opposing flow,0,0,0,0
+entrance,94,5,standstill,7,7,0,2
+entrance,94,5,density build-up,0,0,0,0
+entrance,94,5,stop and go,0,0,0,0
+entrance,94,5,sudden acceleration,0,0,0,0
+entrance,94,5,panic-like running,0,0,0,0
+entrance,94,10,congestion,0,0,0,0
+entrance,94,10,opposing flow,0,0,0,0
+entrance,94,10,standstill,6,6,0,0
+entrance,94,10,density build-up,0,0,0,0
+entrance,94,10,stop and go,0,0,0,0
+entrance,94,10,sudden acceleration,0,0,0,0
+entrance,94,10,panic-like running,0,0,0,0
+entrance,102,3,congestion,6,6,0,0
+entrance,102,3,opposing flow,0,0,0,0
+entrance,102,3,standstill,23,16,0,0
+entrance,102,3,density build-up,1,1,0,0
+entrance,102,3,stop and go,0,0,0,0
+entrance,102,3,sudden acceleration,0,0,0,0
+entrance,102,3,panic-like running,0,0,0,0
+entrance,102,5,congestion,3,3,0,0
+entrance,102,5,opposing flow,0,0,0,0
+entrance,102,5,standstill,17,11,0,0
+entrance,102,5,density build-up,1,1,0,0
+entrance,102,5,stop and go,0,0,0,0
+entrance,102,5,sudden acceleration,0,0,0,0
+entrance,102,5,panic-like running,0,0,0,0
+entrance,102,10,congestion,3,3,0,0
+entrance,102,10,opposing flow,0,0,0,0
+entrance,102,10,standstill,12,10,0,0
+entrance,102,10,density build-up,1,0,0,0
+entrance,102,10,stop and go,0,0,0,0
+entrance,102,10,sudden acceleration,0,0,0,0
+entrance,102,10,panic-like running,0,0,0,0
+entrance,104,3,congestion,7,7,1,1
+entrance,104,3,opposing flow,0,0,0,0
+entrance,104,3,standstill,1,1,0,1
+entrance,104,3,density build-up,0,0,0,0
+entrance,104,3,stop and go,0,0,0,0
+entrance,104,3,sudden acceleration,0,0,0,0
+entrance,104,3,panic-like running,0,0,0,0
+entrance,104,5,congestion,4,4,0,0
+entrance,104,5,opposing flow,0,0,0,0
+entrance,104,5,standstill,0,0,0,0
+entrance,104,5,density build-up,0,0,0,0
+entrance,104,5,stop and go,0,0,0,0
+entrance,104,5,sudden acceleration,0,0,0,0
+entrance,104,5,panic-like running,0,0,0,0
+entrance,104,10,congestion,4,4,0,0
+entrance,104,10,opposing flow,0,0,0,0
+entrance,104,10,standstill,0,0,0,0
+entrance,104,10,density build-up,0,0,0,0
+entrance,104,10,stop and go,0,0,0,0
+entrance,104,10,sudden acceleration,0,0,0,0
+entrance,104,10,panic-like running,0,0,0,0
+entrance,106,3,congestion,2,2,0,2
+entrance,106,3,opposing flow,3,3,0,0
+entrance,106,3,standstill,23,18,5,11
+entrance,106,3,density build-up,0,0,0,0
+entrance,106,3,stop and go,0,0,0,0
+entrance,106,3,sudden acceleration,0,0,0,0
+entrance,106,3,panic-like running,0,0,0,0
+entrance,106,5,congestion,2,2,1,2
+entrance,106,5,opposing flow,3,3,0,0
+entrance,106,5,standstill,9,7,4,4
+entrance,106,5,density build-up,0,0,0,0
+entrance,106,5,stop and go,0,0,0,0
+entrance,106,5,sudden acceleration,0,0,0,0
+entrance,106,5,panic-like running,0,0,0,0
+entrance,106,10,congestion,0,0,0,0
+entrance,106,10,opposing flow,1,1,0,0
+entrance,106,10,standstill,5,4,0,0
+entrance,106,10,density build-up,0,0,0,0
+entrance,106,10,stop and go,0,0,0,0
+entrance,106,10,sudden acceleration,0,0,0,0
+entrance,106,10,panic-like running,0,0,0,0
+entrance,108,3,congestion,0,0,0,0
+entrance,108,3,opposing flow,0,0,0,0
+entrance,108,3,standstill,24,17,7,15
+entrance,108,3,density build-up,0,0,0,0
+entrance,108,3,stop and go,0,0,0,0
+entrance,108,3,sudden acceleration,0,0,0,0
+entrance,108,3,panic-like running,0,0,0,0
+entrance,108,5,congestion,0,0,0,0
+entrance,108,5,opposing flow,0,0,0,0
+entrance,108,5,standstill,7,4,1,3
+entrance,108,5,density build-up,0,0,0,0
+entrance,108,5,stop and go,0,0,0,0
+entrance,108,5,sudden acceleration,0,0,0,0
+entrance,108,5,panic-like running,0,0,0,0
+entrance,108,10,congestion,0,0,0,0
+entrance,108,10,opposing flow,0,0,0,0
+entrance,108,10,standstill,0,0,0,0
+entrance,108,10,density build-up,0,0,0,0
+entrance,108,10,stop and go,0,0,0,0
+entrance,108,10,sudden acceleration,0,0,0,0
+entrance,108,10,panic-like running,0,0,0,0
+entrance,118,3,congestion,1,1,0,0
+entrance,118,3,opposing flow,0,0,0,0
+entrance,118,3,standstill,11,10,0,0
+entrance,118,3,density build-up,1,1,0,0
+entrance,118,3,stop and go,0,0,0,0
+entrance,118,3,sudden acceleration,0,0,0,0
+entrance,118,3,panic-like running,0,0,0,0
+entrance,118,5,congestion,0,0,0,0
+entrance,118,5,opposing flow,0,0,0,0
+entrance,118,5,standstill,4,4,0,0
+entrance,118,5,density build-up,0,0,0,0
+entrance,118,5,stop and go,0,0,0,0
+entrance,118,5,sudden acceleration,0,0,0,0
+entrance,118,5,panic-like running,0,0,0,0
+entrance,118,10,congestion,0,0,0,0
+entrance,118,10,opposing flow,0,0,0,0
+entrance,118,10,standstill,1,1,0,0
+entrance,118,10,density build-up,0,0,0,0
+entrance,118,10,stop and go,0,0,0,0
+entrance,118,10,sudden acceleration,0,0,0,0
+entrance,118,10,panic-like running,0,0,0,0
+entrance,120,3,congestion,0,0,0,0
+entrance,120,3,opposing flow,0,0,0,0
+entrance,120,3,standstill,7,7,0,0
+entrance,120,3,density build-up,0,0,0,0
+entrance,120,3,stop and go,0,0,0,0
+entrance,120,3,sudden acceleration,0,0,0,0
+entrance,120,3,panic-like running,0,0,0,0
+entrance,120,5,congestion,0,0,0,0
+entrance,120,5,opposing flow,0,0,0,0
+entrance,120,5,standstill,7,7,0,0
+entrance,120,5,density build-up,0,0,0,0
+entrance,120,5,stop and go,0,0,0,0
+entrance,120,5,sudden acceleration,0,0,0,0
+entrance,120,5,panic-like running,0,0,0,0
+entrance,120,10,congestion,0,0,0,0
+entrance,120,10,opposing flow,0,0,0,0
+entrance,120,10,standstill,3,3,0,0
+entrance,120,10,density build-up,0,0,0,0
+entrance,120,10,stop and go,0,0,0,0
+entrance,120,10,sudden acceleration,0,0,0,0
+entrance,120,10,panic-like running,0,0,0,0
+entrance,122,3,congestion,0,0,0,0
+entrance,122,3,opposing flow,0,0,0,0
+entrance,122,3,standstill,8,7,0,0
+entrance,122,3,density build-up,0,0,0,0
+entrance,122,3,stop and go,0,0,0,0
+entrance,122,3,sudden acceleration,0,0,0,0
+entrance,122,3,panic-like running,0,0,0,0
+entrance,122,5,congestion,0,0,0,0
+entrance,122,5,opposing flow,0,0,0,0
+entrance,122,5,standstill,2,2,0,0
+entrance,122,5,density build-up,0,0,0,0
+entrance,122,5,stop and go,0,0,0,0
+entrance,122,5,sudden acceleration,0,0,0,0
+entrance,122,5,panic-like running,0,0,0,0
+entrance,122,10,congestion,0,0,0,0
+entrance,122,10,opposing flow,0,0,0,0
+entrance,122,10,standstill,0,0,0,0
+entrance,122,10,density build-up,0,0,0,0
+entrance,122,10,stop and go,0,0,0,0
+entrance,122,10,sudden acceleration,0,0,0,0
+entrance,122,10,panic-like running,0,0,0,0
+entrance,124,3,congestion,1,1,0,1
+entrance,124,3,opposing flow,0,0,0,0
+entrance,124,3,standstill,15,13,3,7
+entrance,124,3,density build-up,0,0,0,0
+entrance,124,3,stop and go,0,0,0,0
+entrance,124,3,sudden acceleration,0,0,0,0
+entrance,124,3,panic-like running,0,0,0,0
+entrance,124,5,congestion,0,0,0,0
+entrance,124,5,opposing flow,0,0,0,0
+entrance,124,5,standstill,3,3,2,0
+entrance,124,5,density build-up,0,0,0,0
+entrance,124,5,stop and go,0,0,0,0
+entrance,124,5,sudden acceleration,0,0,0,0
+entrance,124,5,panic-like running,0,0,0,0
+entrance,124,10,congestion,0,0,0,0
+entrance,124,10,opposing flow,0,0,0,0
+entrance,124,10,standstill,0,0,0,0
+entrance,124,10,density build-up,0,0,0,0
+entrance,124,10,stop and go,0,0,0,0
+entrance,124,10,sudden acceleration,0,0,0,0
+entrance,124,10,panic-like running,0,0,0,0
+entrance,126,3,congestion,2,2,0,0
+entrance,126,3,opposing flow,1,1,0,0
+entrance,126,3,standstill,37,33,12,12
+entrance,126,3,density build-up,0,0,0,0
+entrance,126,3,stop and go,0,0,0,0
+entrance,126,3,sudden acceleration,0,0,0,0
+entrance,126,3,panic-like running,0,0,0,0
+entrance,126,5,congestion,2,2,0,0
+entrance,126,5,opposing flow,1,1,0,0
+entrance,126,5,standstill,18,16,3,6
+entrance,126,5,density build-up,0,0,0,0
+entrance,126,5,stop and go,0,0,0,0
+entrance,126,5,sudden acceleration,0,0,0,0
+entrance,126,5,panic-like running,0,0,0,0
+entrance,126,10,congestion,2,2,0,0
+entrance,126,10,opposing flow,0,0,0,0
+entrance,126,10,standstill,0,0,0,0
+entrance,126,10,density build-up,0,0,0,0
+entrance,126,10,stop and go,0,0,0,0
+entrance,126,10,sudden acceleration,0,0,0,0
+entrance,126,10,panic-like running,0,0,0,0
+entrance,128,3,congestion,2,2,0,0
+entrance,128,3,opposing flow,0,0,0,0
+entrance,128,3,standstill,50,42,13,23
+entrance,128,3,density build-up,1,1,0,0
+entrance,128,3,stop and go,0,0,0,0
+entrance,128,3,sudden acceleration,0,0,0,0
+entrance,128,3,panic-like running,0,0,0,0
+entrance,128,5,congestion,0,0,0,0
+entrance,128,5,opposing flow,0,0,0,0
+entrance,128,5,standstill,36,30,11,18
+entrance,128,5,density build-up,0,0,0,0
+entrance,128,5,stop and go,0,0,0,0
+entrance,128,5,sudden acceleration,0,0,0,0
+entrance,128,5,panic-like running,0,0,0,0
+entrance,128,10,congestion,0,0,0,0
+entrance,128,10,opposing flow,0,0,0,0
+entrance,128,10,standstill,10,7,5,5
+entrance,128,10,density build-up,0,0,0,0
+entrance,128,10,stop and go,0,0,0,0
+entrance,128,10,sudden acceleration,0,0,0,0
+entrance,128,10,panic-like running,0,0,0,0
+entrance,130,3,congestion,14,14,9,10
+entrance,130,3,opposing flow,0,0,0,0
+entrance,130,3,standstill,7,5,0,5
+entrance,130,3,density build-up,11,4,0,0
+entrance,130,3,stop and go,0,0,0,0
+entrance,130,3,sudden acceleration,17,15,0,0
+entrance,130,3,panic-like running,0,0,0,0
+entrance,130,5,congestion,4,3,0,0
+entrance,130,5,opposing flow,0,0,0,0
+entrance,130,5,standstill,7,5,2,5
+entrance,130,5,density build-up,11,4,0,0
+entrance,130,5,stop and go,0,0,0,0
+entrance,130,5,sudden acceleration,17,15,0,0
+entrance,130,5,panic-like running,0,0,0,0
+entrance,130,10,congestion,4,2,0,0
+entrance,130,10,opposing flow,0,0,0,0
+entrance,130,10,standstill,0,0,0,0
+entrance,130,10,density build-up,9,2,0,0
+entrance,130,10,stop and go,0,0,0,0
+entrance,130,10,sudden acceleration,8,8,0,0
+entrance,130,10,panic-like running,0,0,0,0
+entrance,134,3,congestion,0,0,0,0
+entrance,134,3,opposing flow,0,0,0,0
+entrance,134,3,standstill,0,0,0,0
+entrance,134,3,density build-up,0,0,0,0
+entrance,134,3,stop and go,0,0,0,0
+entrance,134,3,sudden acceleration,0,0,0,0
+entrance,134,3,panic-like running,0,0,0,0
+entrance,134,5,congestion,0,0,0,0
+entrance,134,5,opposing flow,0,0,0,0
+entrance,134,5,standstill,0,0,0,0
+entrance,134,5,density build-up,0,0,0,0
+entrance,134,5,stop and go,0,0,0,0
+entrance,134,5,sudden acceleration,0,0,0,0
+entrance,134,5,panic-like running,0,0,0,0
+entrance,134,10,congestion,0,0,0,0
+entrance,134,10,opposing flow,0,0,0,0
+entrance,134,10,standstill,0,0,0,0
+entrance,134,10,density build-up,0,0,0,0
+entrance,134,10,stop and go,0,0,0,0
+entrance,134,10,sudden acceleration,0,0,0,0
+entrance,134,10,panic-like running,0,0,0,0
+entrance,148,3,congestion,0,0,0,0
+entrance,148,3,opposing flow,0,0,0,0
+entrance,148,3,standstill,1,1,0,0
+entrance,148,3,density build-up,0,0,0,0
+entrance,148,3,stop and go,0,0,0,0
+entrance,148,3,sudden acceleration,0,0,0,0
+entrance,148,3,panic-like running,0,0,0,0
+entrance,148,5,congestion,0,0,0,0
+entrance,148,5,opposing flow,0,0,0,0
+entrance,148,5,standstill,1,1,0,0
+entrance,148,5,density build-up,0,0,0,0
+entrance,148,5,stop and go,0,0,0,0
+entrance,148,5,sudden acceleration,0,0,0,0
+entrance,148,5,panic-like running,0,0,0,0
+entrance,148,10,congestion,0,0,0,0
+entrance,148,10,opposing flow,0,0,0,0
+entrance,148,10,standstill,0,0,0,0
+entrance,148,10,density build-up,0,0,0,0
+entrance,148,10,stop and go,0,0,0,0
+entrance,148,10,sudden acceleration,0,0,0,0
+entrance,148,10,panic-like running,0,0,0,0
+entrance,150,3,congestion,1,1,0,0
+entrance,150,3,opposing flow,0,0,0,0
+entrance,150,3,standstill,7,7,0,0
+entrance,150,3,density build-up,0,0,0,0
+entrance,150,3,stop and go,0,0,0,0
+entrance,150,3,sudden acceleration,0,0,0,0
+entrance,150,3,panic-like running,0,0,0,0
+entrance,150,5,congestion,0,0,0,0
+entrance,150,5,opposing flow,0,0,0,0
+entrance,150,5,standstill,5,5,0,0
+entrance,150,5,density build-up,0,0,0,0
+entrance,150,5,stop and go,0,0,0,0
+entrance,150,5,sudden acceleration,0,0,0,0
+entrance,150,5,panic-like running,0,0,0,0
+entrance,150,10,congestion,0,0,0,0
+entrance,150,10,opposing flow,0,0,0,0
+entrance,150,10,standstill,0,0,0,0
+entrance,150,10,density build-up,0,0,0,0
+entrance,150,10,stop and go,0,0,0,0
+entrance,150,10,sudden acceleration,0,0,0,0
+entrance,150,10,panic-like running,0,0,0,0
+entrance,154,3,congestion,0,0,0,0
+entrance,154,3,opposing flow,0,0,0,0
+entrance,154,3,standstill,7,7,0,0
+entrance,154,3,density build-up,1,1,0,0
+entrance,154,3,stop and go,0,0,0,0
+entrance,154,3,sudden acceleration,0,0,0,0
+entrance,154,3,panic-like running,0,0,0,0
+entrance,154,5,congestion,0,0,0,0
+entrance,154,5,opposing flow,0,0,0,0
+entrance,154,5,standstill,3,3,0,0
+entrance,154,5,density build-up,1,1,0,0
+entrance,154,5,stop and go,0,0,0,0
+entrance,154,5,sudden acceleration,0,0,0,0
+entrance,154,5,panic-like running,0,0,0,0
+entrance,154,10,congestion,0,0,0,0
+entrance,154,10,opposing flow,0,0,0,0
+entrance,154,10,standstill,0,0,0,0
+entrance,154,10,density build-up,0,0,0,0
+entrance,154,10,stop and go,0,0,0,0
+entrance,154,10,sudden acceleration,0,0,0,0
+entrance,154,10,panic-like running,0,0,0,0
+entrance,158,3,congestion,0,0,0,0
+entrance,158,3,opposing flow,0,0,0,0
+entrance,158,3,standstill,2,2,0,0
+entrance,158,3,density build-up,2,2,0,0
+entrance,158,3,stop and go,0,0,0,0
+entrance,158,3,sudden acceleration,1,0,0,0
+entrance,158,3,panic-like running,0,0,0,0
+entrance,158,5,congestion,0,0,0,0
+entrance,158,5,opposing flow,0,0,0,0
+entrance,158,5,standstill,1,1,0,0
+entrance,158,5,density build-up,2,2,0,0
+entrance,158,5,stop and go,0,0,0,0
+entrance,158,5,sudden acceleration,1,0,0,0
+entrance,158,5,panic-like running,0,0,0,0
+entrance,158,10,congestion,0,0,0,0
+entrance,158,10,opposing flow,0,0,0,0
+entrance,158,10,standstill,0,0,0,0
+entrance,158,10,density build-up,0,0,0,0
+entrance,158,10,stop and go,0,0,0,0
+entrance,158,10,sudden acceleration,0,0,0,0
+entrance,158,10,panic-like running,0,0,0,0
+entrance,160,3,congestion,40,40,28,35
+entrance,160,3,opposing flow,0,0,0,0
+entrance,160,3,standstill,93,10,9,10
+entrance,160,3,density build-up,1,1,0,0
+entrance,160,3,stop and go,0,0,0,0
+entrance,160,3,sudden acceleration,1,0,0,0
+entrance,160,3,panic-like running,0,0,0,0
+entrance,160,5,congestion,31,31,23,25
+entrance,160,5,opposing flow,0,0,0,0
+entrance,160,5,standstill,63,0,0,0
+entrance,160,5,density build-up,1,1,0,0
+entrance,160,5,stop and go,0,0,0,0
+entrance,160,5,sudden acceleration,1,0,0,0
+entrance,160,5,panic-like running,0,0,0,0
+entrance,160,10,congestion,24,24,12,15
+entrance,160,10,opposing flow,0,0,0,0
+entrance,160,10,standstill,48,0,0,0
+entrance,160,10,density build-up,1,1,0,0
+entrance,160,10,stop and go,0,0,0,0
+entrance,160,10,sudden acceleration,1,0,0,0
+entrance,160,10,panic-like running,0,0,0,0
+entrance,164,3,congestion,0,0,0,0
+entrance,164,3,opposing flow,0,0,0,0
+entrance,164,3,standstill,0,0,0,0
+entrance,164,3,density build-up,1,1,0,0
+entrance,164,3,stop and go,0,0,0,0
+entrance,164,3,sudden acceleration,0,0,0,0
+entrance,164,3,panic-like running,0,0,0,0
+entrance,164,5,congestion,0,0,0,0
+entrance,164,5,opposing flow,0,0,0,0
+entrance,164,5,standstill,0,0,0,0
+entrance,164,5,density build-up,1,1,0,0
+entrance,164,5,stop and go,0,0,0,0
+entrance,164,5,sudden acceleration,0,0,0,0
+entrance,164,5,panic-like running,0,0,0,0
+entrance,164,10,congestion,0,0,0,0
+entrance,164,10,opposing flow,0,0,0,0
+entrance,164,10,standstill,0,0,0,0
+entrance,164,10,density build-up,0,0,0,0
+entrance,164,10,stop and go,0,0,0,0
+entrance,164,10,sudden acceleration,0,0,0,0
+entrance,164,10,panic-like running,0,0,0,0
+entrance,166,3,congestion,0,0,0,0
+entrance,166,3,opposing flow,0,0,0,0
+entrance,166,3,standstill,2,2,0,0
+entrance,166,3,density build-up,0,0,0,0
+entrance,166,3,stop and go,0,0,0,0
+entrance,166,3,sudden acceleration,0,0,0,0
+entrance,166,3,panic-like running,0,0,0,0
+entrance,166,5,congestion,0,0,0,0
+entrance,166,5,opposing flow,0,0,0,0
+entrance,166,5,standstill,2,2,0,0
+entrance,166,5,density build-up,0,0,0,0
+entrance,166,5,stop and go,0,0,0,0
+entrance,166,5,sudden acceleration,0,0,0,0
+entrance,166,5,panic-like running,0,0,0,0
+entrance,166,10,congestion,0,0,0,0
+entrance,166,10,opposing flow,0,0,0,0
+entrance,166,10,standstill,0,0,0,0
+entrance,166,10,density build-up,0,0,0,0
+entrance,166,10,stop and go,0,0,0,0
+entrance,166,10,sudden acceleration,0,0,0,0
+entrance,166,10,panic-like running,0,0,0,0
+entrance,168,3,congestion,0,0,0,0
+entrance,168,3,opposing flow,0,0,0,0
+entrance,168,3,standstill,5,5,0,0
+entrance,168,3,density build-up,0,0,0,0
+entrance,168,3,stop and go,0,0,0,0
+entrance,168,3,sudden acceleration,0,0,0,0
+entrance,168,3,panic-like running,0,0,0,0
+entrance,168,5,congestion,0,0,0,0
+entrance,168,5,opposing flow,0,0,0,0
+entrance,168,5,standstill,0,0,0,0
+entrance,168,5,density build-up,0,0,0,0
+entrance,168,5,stop and go,0,0,0,0
+entrance,168,5,sudden acceleration,0,0,0,0
+entrance,168,5,panic-like running,0,0,0,0
+entrance,168,10,congestion,0,0,0,0
+entrance,168,10,opposing flow,0,0,0,0
+entrance,168,10,standstill,0,0,0,0
+entrance,168,10,density build-up,0,0,0,0
+entrance,168,10,stop and go,0,0,0,0
+entrance,168,10,sudden acceleration,0,0,0,0
+entrance,168,10,panic-like running,0,0,0,0
+entrance,172,3,congestion,2,2,1,0
+entrance,172,3,opposing flow,0,0,0,0
+entrance,172,3,standstill,3,3,0,0
+entrance,172,3,density build-up,0,0,0,0
+entrance,172,3,stop and go,0,0,0,0
+entrance,172,3,sudden acceleration,0,0,0,0
+entrance,172,3,panic-like running,0,0,0,0
+entrance,172,5,congestion,1,1,0,0
+entrance,172,5,opposing flow,0,0,0,0
+entrance,172,5,standstill,3,3,0,0
+entrance,172,5,density build-up,0,0,0,0
+entrance,172,5,stop and go,0,0,0,0
+entrance,172,5,sudden acceleration,0,0,0,0
+entrance,172,5,panic-like running,0,0,0,0
+entrance,172,10,congestion,0,0,0,0
+entrance,172,10,opposing flow,0,0,0,0
+entrance,172,10,standstill,0,0,0,0
+entrance,172,10,density build-up,0,0,0,0
+entrance,172,10,stop and go,0,0,0,0
+entrance,172,10,sudden acceleration,0,0,0,0
+entrance,172,10,panic-like running,0,0,0,0
+drills,184,3,congestion,0,0,0,0
+drills,184,3,opposing flow,0,0,0,0
+drills,184,3,standstill,17,16,4,3
+drills,184,3,density build-up,0,0,0,0
+drills,184,3,stop and go,0,0,0,0
+drills,184,3,sudden acceleration,0,0,0,0
+drills,184,3,panic-like running,0,0,0,0
+drills,184,5,congestion,0,0,0,0
+drills,184,5,opposing flow,0,0,0,0
+drills,184,5,standstill,8,8,0,0
+drills,184,5,density build-up,0,0,0,0
+drills,184,5,stop and go,0,0,0,0
+drills,184,5,sudden acceleration,0,0,0,0
+drills,184,5,panic-like running,0,0,0,0
+drills,184,10,congestion,0,0,0,0
+drills,184,10,opposing flow,0,0,0,0
+drills,184,10,standstill,0,0,0,0
+drills,184,10,density build-up,0,0,0,0
+drills,184,10,stop and go,0,0,0,0
+drills,184,10,sudden acceleration,0,0,0,0
+drills,184,10,panic-like running,0,0,0,0
+drills,186,3,congestion,1,1,0,0
+drills,186,3,opposing flow,3,3,0,0
+drills,186,3,standstill,21,20,2,2
+drills,186,3,density build-up,0,0,0,0
+drills,186,3,stop and go,0,0,0,0
+drills,186,3,sudden acceleration,0,0,0,0
+drills,186,3,panic-like running,0,0,0,0
+drills,186,5,congestion,1,1,1,0
+drills,186,5,opposing flow,2,2,0,0
+drills,186,5,standstill,9,9,0,0
+drills,186,5,density build-up,0,0,0,0
+drills,186,5,stop and go,0,0,0,0
+drills,186,5,sudden acceleration,0,0,0,0
+drills,186,5,panic-like running,0,0,0,0
+drills,186,10,congestion,0,0,0,0
+drills,186,10,opposing flow,0,0,0,0
+drills,186,10,standstill,1,1,0,0
+drills,186,10,density build-up,0,0,0,0
+drills,186,10,stop and go,0,0,0,0
+drills,186,10,sudden acceleration,0,0,0,0
+drills,186,10,panic-like running,0,0,0,0
+drills,188,3,congestion,1,1,0,0
+drills,188,3,opposing flow,0,0,0,0
+drills,188,3,standstill,19,18,6,4
+drills,188,3,density build-up,0,0,0,0
+drills,188,3,stop and go,0,0,0,0
+drills,188,3,sudden acceleration,0,0,0,0
+drills,188,3,panic-like running,0,0,0,0
+drills,188,5,congestion,0,0,0,0
+drills,188,5,opposing flow,0,0,0,0
+drills,188,5,standstill,9,9,0,0
+drills,188,5,density build-up,0,0,0,0
+drills,188,5,stop and go,0,0,0,0
+drills,188,5,sudden acceleration,0,0,0,0
+drills,188,5,panic-like running,0,0,0,0
+drills,188,10,congestion,0,0,0,0
+drills,188,10,opposing flow,0,0,0,0
+drills,188,10,standstill,3,3,0,0
+drills,188,10,density build-up,0,0,0,0
+drills,188,10,stop and go,0,0,0,0
+drills,188,10,sudden acceleration,0,0,0,0
+drills,188,10,panic-like running,0,0,0,0
+drills,190,3,congestion,2,2,0,1
+drills,190,3,opposing flow,0,0,0,0
+drills,190,3,standstill,12,12,3,3
+drills,190,3,density build-up,0,0,0,0
+drills,190,3,stop and go,0,0,0,0
+drills,190,3,sudden acceleration,0,0,0,0
+drills,190,3,panic-like running,0,0,0,0
+drills,190,5,congestion,0,0,0,0
+drills,190,5,opposing flow,0,0,0,0
+drills,190,5,standstill,2,2,2,2
+drills,190,5,density build-up,0,0,0,0
+drills,190,5,stop and go,0,0,0,0
+drills,190,5,sudden acceleration,0,0,0,0
+drills,190,5,panic-like running,0,0,0,0
+drills,190,10,congestion,0,0,0,0
+drills,190,10,opposing flow,0,0,0,0
+drills,190,10,standstill,0,0,0,0
+drills,190,10,density build-up,0,0,0,0
+drills,190,10,stop and go,0,0,0,0
+drills,190,10,sudden acceleration,0,0,0,0
+drills,190,10,panic-like running,0,0,0,0
+drills,192,3,congestion,1,1,1,1
+drills,192,3,opposing flow,1,1,0,0
+drills,192,3,standstill,11,9,2,2
+drills,192,3,density build-up,0,0,0,0
+drills,192,3,stop and go,0,0,0,0
+drills,192,3,sudden acceleration,0,0,0,0
+drills,192,3,panic-like running,0,0,0,0
+drills,192,5,congestion,0,0,0,0
+drills,192,5,opposing flow,1,1,0,0
+drills,192,5,standstill,6,5,2,2
+drills,192,5,density build-up,0,0,0,0
+drills,192,5,stop and go,0,0,0,0
+drills,192,5,sudden acceleration,0,0,0,0
+drills,192,5,panic-like running,0,0,0,0
+drills,192,10,congestion,0,0,0,0
+drills,192,10,opposing flow,0,0,0,0
+drills,192,10,standstill,0,0,0,0
+drills,192,10,density build-up,0,0,0,0
+drills,192,10,stop and go,0,0,0,0
+drills,192,10,sudden acceleration,0,0,0,0
+drills,192,10,panic-like running,0,0,0,0
+drills,194,3,congestion,1,1,0,0
+drills,194,3,opposing flow,1,1,0,0
+drills,194,3,standstill,20,19,4,3
+drills,194,3,density build-up,0,0,0,0
+drills,194,3,stop and go,0,0,0,0
+drills,194,3,sudden acceleration,0,0,0,0
+drills,194,3,panic-like running,0,0,0,0
+drills,194,5,congestion,0,0,0,0
+drills,194,5,opposing flow,1,1,0,0
+drills,194,5,standstill,9,9,0,0
+drills,194,5,density build-up,0,0,0,0
+drills,194,5,stop and go,0,0,0,0
+drills,194,5,sudden acceleration,0,0,0,0
+drills,194,5,panic-like running,0,0,0,0
+drills,194,10,congestion,0,0,0,0
+drills,194,10,opposing flow,0,0,0,0
+drills,194,10,standstill,1,1,0,0
+drills,194,10,density build-up,0,0,0,0
+drills,194,10,stop and go,0,0,0,0
+drills,194,10,sudden acceleration,0,0,0,0
+drills,194,10,panic-like running,0,0,0,0
+drills,196,3,congestion,2,2,0,0
+drills,196,3,opposing flow,0,0,0,0
+drills,196,3,standstill,12,9,2,2
+drills,196,3,density build-up,0,0,0,0
+drills,196,3,stop and go,0,0,0,0
+drills,196,3,sudden acceleration,0,0,0,0
+drills,196,3,panic-like running,0,0,0,0
+drills,196,5,congestion,1,1,0,0
+drills,196,5,opposing flow,0,0,0,0
+drills,196,5,standstill,4,4,0,0
+drills,196,5,density build-up,0,0,0,0
+drills,196,5,stop and go,0,0,0,0
+drills,196,5,sudden acceleration,0,0,0,0
+drills,196,5,panic-like running,0,0,0,0
+drills,196,10,congestion,0,0,0,0
+drills,196,10,opposing flow,0,0,0,0
+drills,196,10,standstill,0,0,0,0
+drills,196,10,density build-up,0,0,0,0
+drills,196,10,stop and go,0,0,0,0
+drills,196,10,sudden acceleration,0,0,0,0
+drills,196,10,panic-like running,0,0,0,0
+drills,198,3,congestion,2,2,0,0
+drills,198,3,opposing flow,0,0,0,0
+drills,198,3,standstill,4,3,0,0
+drills,198,3,density build-up,1,1,0,0
+drills,198,3,stop and go,0,0,0,0
+drills,198,3,sudden acceleration,0,0,0,0
+drills,198,3,panic-like running,0,0,0,0
+drills,198,5,congestion,2,2,0,0
+drills,198,5,opposing flow,0,0,0,0
+drills,198,5,standstill,3,2,0,0
+drills,198,5,density build-up,1,1,0,0
+drills,198,5,stop and go,0,0,0,0
+drills,198,5,sudden acceleration,0,0,0,0
+drills,198,5,panic-like running,0,0,0,0
+drills,198,10,congestion,0,0,0,0
+drills,198,10,opposing flow,0,0,0,0
+drills,198,10,standstill,1,0,0,0
+drills,198,10,density build-up,0,0,0,0
+drills,198,10,stop and go,0,0,0,0
+drills,198,10,sudden acceleration,0,0,0,0
+drills,198,10,panic-like running,0,0,0,0
+drills,200,3,congestion,0,0,0,0
+drills,200,3,opposing flow,1,1,0,0
+drills,200,3,standstill,15,13,4,4
+drills,200,3,density build-up,0,0,0,0
+drills,200,3,stop and go,0,0,0,0
+drills,200,3,sudden acceleration,0,0,0,0
+drills,200,3,panic-like running,0,0,0,0
+drills,200,5,congestion,0,0,0,0
+drills,200,5,opposing flow,1,1,0,0
+drills,200,5,standstill,2,2,1,1
+drills,200,5,density build-up,0,0,0,0
+drills,200,5,stop and go,0,0,0,0
+drills,200,5,sudden acceleration,0,0,0,0
+drills,200,5,panic-like running,0,0,0,0
+drills,200,10,congestion,0,0,0,0
+drills,200,10,opposing flow,1,1,0,0
+drills,200,10,standstill,0,0,0,0
+drills,200,10,density build-up,0,0,0,0
+drills,200,10,stop and go,0,0,0,0
+drills,200,10,sudden acceleration,0,0,0,0
+drills,200,10,panic-like running,0,0,0,0
+drills,202,3,congestion,1,1,0,1
+drills,202,3,opposing flow,0,0,0,0
+drills,202,3,standstill,8,6,1,0
+drills,202,3,density build-up,0,0,0,0
+drills,202,3,stop and go,0,0,0,0
+drills,202,3,sudden acceleration,0,0,0,0
+drills,202,3,panic-like running,0,0,0,0
+drills,202,5,congestion,0,0,0,0
+drills,202,5,opposing flow,0,0,0,0
+drills,202,5,standstill,5,4,0,0
+drills,202,5,density build-up,0,0,0,0
+drills,202,5,stop and go,0,0,0,0
+drills,202,5,sudden acceleration,0,0,0,0
+drills,202,5,panic-like running,0,0,0,0
+drills,202,10,congestion,0,0,0,0
+drills,202,10,opposing flow,0,0,0,0
+drills,202,10,standstill,2,2,0,0
+drills,202,10,density build-up,0,0,0,0
+drills,202,10,stop and go,0,0,0,0
+drills,202,10,sudden acceleration,0,0,0,0
+drills,202,10,panic-like running,0,0,0,0
+drills,204,3,congestion,1,1,0,0
+drills,204,3,opposing flow,0,0,0,0
+drills,204,3,standstill,27,24,1,1
+drills,204,3,density build-up,0,0,0,0
+drills,204,3,stop and go,0,0,0,0
+drills,204,3,sudden acceleration,0,0,0,0
+drills,204,3,panic-like running,0,0,0,0
+drills,204,5,congestion,0,0,0,0
+drills,204,5,opposing flow,0,0,0,0
+drills,204,5,standstill,11,11,2,0
+drills,204,5,density build-up,0,0,0,0
+drills,204,5,stop and go,0,0,0,0
+drills,204,5,sudden acceleration,0,0,0,0
+drills,204,5,panic-like running,0,0,0,0
+drills,204,10,congestion,0,0,0,0
+drills,204,10,opposing flow,0,0,0,0
+drills,204,10,standstill,5,5,0,0
+drills,204,10,density build-up,0,0,0,0
+drills,204,10,stop and go,0,0,0,0
+drills,204,10,sudden acceleration,0,0,0,0
+drills,204,10,panic-like running,0,0,0,0
+drills,206,3,congestion,3,3,0,0
+drills,206,3,opposing flow,8,8,1,0
+drills,206,3,standstill,32,30,1,2
+drills,206,3,density build-up,0,0,0,0
+drills,206,3,stop and go,0,0,0,0
+drills,206,3,sudden acceleration,0,0,0,0
+drills,206,3,panic-like running,0,0,0,0
+drills,206,5,congestion,1,1,0,0
+drills,206,5,opposing flow,6,6,0,0
+drills,206,5,standstill,14,13,0,0
+drills,206,5,density build-up,0,0,0,0
+drills,206,5,stop and go,0,0,0,0
+drills,206,5,sudden acceleration,0,0,0,0
+drills,206,5,panic-like running,0,0,0,0
+drills,206,10,congestion,0,0,0,0
+drills,206,10,opposing flow,6,6,0,3
+drills,206,10,standstill,7,7,0,0
+drills,206,10,density build-up,0,0,0,0
+drills,206,10,stop and go,0,0,0,0
+drills,206,10,sudden acceleration,0,0,0,0
+drills,206,10,panic-like running,0,0,0,0
+drills,208,3,congestion,3,3,0,3
+drills,208,3,opposing flow,0,0,0,0
+drills,208,3,standstill,31,29,0,3
+drills,208,3,density build-up,1,1,0,0
+drills,208,3,stop and go,0,0,0,0
+drills,208,3,sudden acceleration,0,0,0,0
+drills,208,3,panic-like running,0,0,0,0
+drills,208,5,congestion,0,0,0,0
+drills,208,5,opposing flow,0,0,0,0
+drills,208,5,standstill,13,12,0,1
+drills,208,5,density build-up,0,0,0,0
+drills,208,5,stop and go,0,0,0,0
+drills,208,5,sudden acceleration,0,0,0,0
+drills,208,5,panic-like running,0,0,0,0
+drills,208,10,congestion,0,0,0,0
+drills,208,10,opposing flow,0,0,0,0
+drills,208,10,standstill,0,0,0,0
+drills,208,10,density build-up,0,0,0,0
+drills,208,10,stop and go,0,0,0,0
+drills,208,10,sudden acceleration,0,0,0,0
+drills,208,10,panic-like running,0,0,0,0
+drills,210,3,congestion,1,1,0,0
+drills,210,3,opposing flow,2,2,0,0
+drills,210,3,standstill,35,31,4,3
+drills,210,3,density build-up,1,1,0,0
+drills,210,3,stop and go,0,0,0,0
+drills,210,3,sudden acceleration,0,0,0,0
+drills,210,3,panic-like running,0,0,0,0
+drills,210,5,congestion,0,0,0,0
+drills,210,5,opposing flow,1,1,0,0
+drills,210,5,standstill,21,21,0,0
+drills,210,5,density build-up,1,1,0,0
+drills,210,5,stop and go,0,0,0,0
+drills,210,5,sudden acceleration,0,0,0,0
+drills,210,5,panic-like running,0,0,0,0
+drills,210,10,congestion,0,0,0,0
+drills,210,10,opposing flow,1,1,0,0
+drills,210,10,standstill,0,0,0,0
+drills,210,10,density build-up,0,0,0,0
+drills,210,10,stop and go,0,0,0,0
+drills,210,10,sudden acceleration,0,0,0,0
+drills,210,10,panic-like running,0,0,0,0
+drills,212,3,congestion,2,2,1,0
+drills,212,3,opposing flow,0,0,0,0
+drills,212,3,standstill,29,27,1,4
+drills,212,3,density build-up,1,1,0,0
+drills,212,3,stop and go,0,0,0,0
+drills,212,3,sudden acceleration,0,0,0,0
+drills,212,3,panic-like running,0,0,0,0
+drills,212,5,congestion,0,0,0,0
+drills,212,5,opposing flow,0,0,0,0
+drills,212,5,standstill,16,15,1,2
+drills,212,5,density build-up,1,1,0,0
+drills,212,5,stop and go,0,0,0,0
+drills,212,5,sudden acceleration,0,0,0,0
+drills,212,5,panic-like running,0,0,0,0
+drills,212,10,congestion,0,0,0,0
+drills,212,10,opposing flow,0,0,0,0
+drills,212,10,standstill,5,5,0,0
+drills,212,10,density build-up,0,0,0,0
+drills,212,10,stop and go,0,0,0,0
+drills,212,10,sudden acceleration,0,0,0,0
+drills,212,10,panic-like running,0,0,0,0
+drills,214,3,congestion,4,4,0,2
+drills,214,3,opposing flow,3,3,0,0
+drills,214,3,standstill,26,22,4,4
+drills,214,3,density build-up,0,0,0,0
+drills,214,3,stop and go,0,0,0,0
+drills,214,3,sudden acceleration,0,0,0,0
+drills,214,3,panic-like running,0,0,0,0
+drills,214,5,congestion,2,2,1,1
+drills,214,5,opposing flow,3,3,0,0
+drills,214,5,standstill,11,9,1,1
+drills,214,5,density build-up,0,0,0,0
+drills,214,5,stop and go,0,0,0,0
+drills,214,5,sudden acceleration,0,0,0,0
+drills,214,5,panic-like running,0,0,0,0
+drills,214,10,congestion,0,0,0,0
+drills,214,10,opposing flow,1,1,0,0
+drills,214,10,standstill,1,1,0,0
+drills,214,10,density build-up,0,0,0,0
+drills,214,10,stop and go,0,0,0,0
+drills,214,10,sudden acceleration,0,0,0,0
+drills,214,10,panic-like running,0,0,0,0
+drills,216,3,congestion,5,5,0,4
+drills,216,3,opposing flow,1,1,0,0
+drills,216,3,standstill,21,19,3,6
+drills,216,3,density build-up,0,0,0,0
+drills,216,3,stop and go,0,0,0,0
+drills,216,3,sudden acceleration,0,0,0,0
+drills,216,3,panic-like running,0,0,0,0
+drills,216,5,congestion,0,0,0,0
+drills,216,5,opposing flow,1,1,0,0
+drills,216,5,standstill,10,9,0,1
+drills,216,5,density build-up,0,0,0,0
+drills,216,5,stop and go,0,0,0,0
+drills,216,5,sudden acceleration,0,0,0,0
+drills,216,5,panic-like running,0,0,0,0
+drills,216,10,congestion,0,0,0,0
+drills,216,10,opposing flow,1,1,0,0
+drills,216,10,standstill,0,0,0,0
+drills,216,10,density build-up,0,0,0,0
+drills,216,10,stop and go,0,0,0,0
+drills,216,10,sudden acceleration,0,0,0,0
+drills,216,10,panic-like running,0,0,0,0
+drills,218,3,congestion,3,3,0,3
+drills,218,3,opposing flow,1,1,0,0
+drills,218,3,standstill,25,23,3,8
+drills,218,3,density build-up,1,1,0,0
+drills,218,3,stop and go,0,0,0,0
+drills,218,3,sudden acceleration,0,0,0,0
+drills,218,3,panic-like running,0,0,0,0
+drills,218,5,congestion,3,3,0,3
+drills,218,5,opposing flow,1,1,0,0
+drills,218,5,standstill,10,9,2,1
+drills,218,5,density build-up,1,1,0,0
+drills,218,5,stop and go,0,0,0,0
+drills,218,5,sudden acceleration,0,0,0,0
+drills,218,5,panic-like running,0,0,0,0
+drills,218,10,congestion,0,0,0,0
+drills,218,10,opposing flow,1,1,0,0
+drills,218,10,standstill,2,2,0,0
+drills,218,10,density build-up,1,1,0,0
+drills,218,10,stop and go,0,0,0,0
+drills,218,10,sudden acceleration,0,0,0,0
+drills,218,10,panic-like running,0,0,0,0
+drills,220,3,congestion,3,3,0,0
+drills,220,3,opposing flow,1,1,0,0
+drills,220,3,standstill,33,31,4,3
+drills,220,3,density build-up,0,0,0,0
+drills,220,3,stop and go,0,0,0,0
+drills,220,3,sudden acceleration,0,0,0,0
+drills,220,3,panic-like running,0,0,0,0
+drills,220,5,congestion,1,1,0,0
+drills,220,5,opposing flow,0,0,0,0
+drills,220,5,standstill,8,7,0,0
+drills,220,5,density build-up,0,0,0,0
+drills,220,5,stop and go,0,0,0,0
+drills,220,5,sudden acceleration,0,0,0,0
+drills,220,5,panic-like running,0,0,0,0
+drills,220,10,congestion,0,0,0,0
+drills,220,10,opposing flow,0,0,0,0
+drills,220,10,standstill,0,0,0,0
+drills,220,10,density build-up,0,0,0,0
+drills,220,10,stop and go,0,0,0,0
+drills,220,10,sudden acceleration,0,0,0,0
+drills,220,10,panic-like running,0,0,0,0
+drills,222,3,congestion,1,1,0,1
+drills,222,3,opposing flow,2,2,0,0
+drills,222,3,standstill,19,19,2,8
+drills,222,3,density build-up,2,2,0,0
+drills,222,3,stop and go,0,0,0,0
+drills,222,3,sudden acceleration,0,0,0,0
+drills,222,3,panic-like running,0,0,0,0
+drills,222,5,congestion,0,0,0,0
+drills,222,5,opposing flow,2,2,0,0
+drills,222,5,standstill,7,7,3,3
+drills,222,5,density build-up,2,2,0,0
+drills,222,5,stop and go,0,0,0,0
+drills,222,5,sudden acceleration,0,0,0,0
+drills,222,5,panic-like running,0,0,0,0
+drills,222,10,congestion,0,0,0,0
+drills,222,10,opposing flow,1,1,0,1
+drills,222,10,standstill,2,2,0,1
+drills,222,10,density build-up,2,2,0,0
+drills,222,10,stop and go,0,0,0,0
+drills,222,10,sudden acceleration,0,0,0,0
+drills,222,10,panic-like running,0,0,0,0
+drills,224,3,congestion,2,1,1,1
+drills,224,3,opposing flow,4,4,0,3
+drills,224,3,standstill,66,65,5,10
+drills,224,3,density build-up,3,3,0,0
+drills,224,3,stop and go,0,0,0,0
+drills,224,3,sudden acceleration,0,0,0,0
+drills,224,3,panic-like running,0,0,0,0
+drills,224,5,congestion,1,1,0,0
+drills,224,5,opposing flow,4,4,1,3
+drills,224,5,standstill,14,11,2,0
+drills,224,5,density build-up,3,3,0,0
+drills,224,5,stop and go,0,0,0,0
+drills,224,5,sudden acceleration,0,0,0,0
+drills,224,5,panic-like running,0,0,0,0
+drills,224,10,congestion,1,1,0,1
+drills,224,10,opposing flow,2,2,1,2
+drills,224,10,standstill,2,2,0,0
+drills,224,10,density build-up,3,3,0,0
+drills,224,10,stop and go,0,0,0,0
+drills,224,10,sudden acceleration,0,0,0,0
+drills,224,10,panic-like running,0,0,0,0
+drills,226,3,congestion,5,4,0,1
+drills,226,3,opposing flow,6,6,0,0
+drills,226,3,standstill,22,19,4,5
+drills,226,3,density build-up,7,5,0,0
+drills,226,3,stop and go,0,0,0,0
+drills,226,3,sudden acceleration,0,0,0,0
+drills,226,3,panic-like running,0,0,0,0
+drills,226,5,congestion,3,2,0,0
+drills,226,5,opposing flow,6,6,0,0
+drills,226,5,standstill,15,12,1,3
+drills,226,5,density build-up,7,6,0,0
+drills,226,5,stop and go,0,0,0,0
+drills,226,5,sudden acceleration,0,0,0,0
+drills,226,5,panic-like running,0,0,0,0
+drills,226,10,congestion,1,0,0,0
+drills,226,10,opposing flow,6,6,0,1
+drills,226,10,standstill,7,6,0,0
+drills,226,10,density build-up,5,5,0,0
+drills,226,10,stop and go,0,0,0,0
+drills,226,10,sudden acceleration,0,0,0,0
+drills,226,10,panic-like running,0,0,0,0
+drills,228,3,congestion,6,5,0,1
+drills,228,3,opposing flow,6,6,2,1
+drills,228,3,standstill,22,21,0,2
+drills,228,3,density build-up,5,4,0,0
+drills,228,3,stop and go,0,0,0,0
+drills,228,3,sudden acceleration,0,0,0,0
+drills,228,3,panic-like running,0,0,0,0
+drills,228,5,congestion,6,6,0,3
+drills,228,5,opposing flow,6,6,0,1
+drills,228,5,standstill,18,18,0,1
+drills,228,5,density build-up,5,5,0,0
+drills,228,5,stop and go,0,0,0,0
+drills,228,5,sudden acceleration,0,0,0,0
+drills,228,5,panic-like running,0,0,0,0
+drills,228,10,congestion,1,1,0,0
+drills,228,10,opposing flow,1,1,0,0
+drills,228,10,standstill,0,0,0,0
+drills,228,10,density build-up,4,4,0,0
+drills,228,10,stop and go,0,0,0,0
+drills,228,10,sudden acceleration,0,0,0,0
+drills,228,10,panic-like running,0,0,0,0
+drills,230,3,congestion,3,3,0,1
+drills,230,3,opposing flow,6,6,0,0
+drills,230,3,standstill,36,35,5,11
+drills,230,3,density build-up,0,0,0,0
+drills,230,3,stop and go,0,0,0,0
+drills,230,3,sudden acceleration,0,0,0,0
+drills,230,3,panic-like running,0,0,0,0
+drills,230,5,congestion,1,1,0,0
+drills,230,5,opposing flow,6,6,0,0
+drills,230,5,standstill,26,25,1,4
+drills,230,5,density build-up,0,0,0,0
+drills,230,5,stop and go,0,0,0,0
+drills,230,5,sudden acceleration,0,0,0,0
+drills,230,5,panic-like running,0,0,0,0
+drills,230,10,congestion,0,0,0,0
+drills,230,10,opposing flow,6,6,0,1
+drills,230,10,standstill,9,9,0,0
+drills,230,10,density build-up,0,0,0,0
+drills,230,10,stop and go,0,0,0,0
+drills,230,10,sudden acceleration,0,0,0,0
+drills,230,10,panic-like running,0,0,0,0
+drills,232,3,congestion,7,5,0,3
+drills,232,3,opposing flow,3,3,0,0
+drills,232,3,standstill,30,29,0,8
+drills,232,3,density build-up,9,8,0,0
+drills,232,3,stop and go,0,0,0,0
+drills,232,3,sudden acceleration,0,0,0,0
+drills,232,3,panic-like running,0,0,0,0
+drills,232,5,congestion,2,2,0,1
+drills,232,5,opposing flow,3,3,0,0
+drills,232,5,standstill,20,20,0,6
+drills,232,5,density build-up,6,5,0,0
+drills,232,5,stop and go,0,0,0,0
+drills,232,5,sudden acceleration,0,0,0,0
+drills,232,5,panic-like running,0,0,0,0
+drills,232,10,congestion,1,1,0,1
+drills,232,10,opposing flow,3,3,0,0
+drills,232,10,standstill,7,7,0,0
+drills,232,10,density build-up,2,2,0,0
+drills,232,10,stop and go,0,0,0,0
+drills,232,10,sudden acceleration,0,0,0,0
+drills,232,10,panic-like running,0,0,0,0
+drills,234,3,congestion,4,4,0,3
+drills,234,3,opposing flow,1,1,0,0
+drills,234,3,standstill,28,26,1,0
+drills,234,3,density build-up,1,1,0,0
+drills,234,3,stop and go,0,0,0,0
+drills,234,3,sudden acceleration,0,0,0,0
+drills,234,3,panic-like running,0,0,0,0
+drills,234,5,congestion,0,0,0,0
+drills,234,5,opposing flow,1,1,0,0
+drills,234,5,standstill,19,17,0,0
+drills,234,5,density build-up,1,1,0,0
+drills,234,5,stop and go,0,0,0,0
+drills,234,5,sudden acceleration,0,0,0,0
+drills,234,5,panic-like running,0,0,0,0
+drills,234,10,congestion,0,0,0,0
+drills,234,10,opposing flow,1,1,0,0
+drills,234,10,standstill,4,4,0,0
+drills,234,10,density build-up,0,0,0,0
+drills,234,10,stop and go,0,0,0,0
+drills,234,10,sudden acceleration,0,0,0,0
+drills,234,10,panic-like running,0,0,0,0
+drills,236,3,congestion,1,1,0,0
+drills,236,3,opposing flow,2,2,0,0
+drills,236,3,standstill,30,28,3,5
+drills,236,3,density build-up,1,1,0,0
+drills,236,3,stop and go,0,0,0,0
+drills,236,3,sudden acceleration,0,0,0,0
+drills,236,3,panic-like running,0,0,0,0
+drills,236,5,congestion,0,0,0,0
+drills,236,5,opposing flow,2,2,0,0
+drills,236,5,standstill,11,11,0,0
+drills,236,5,density build-up,1,1,0,0
+drills,236,5,stop and go,0,0,0,0
+drills,236,5,sudden acceleration,0,0,0,0
+drills,236,5,panic-like running,0,0,0,0
+drills,236,10,congestion,0,0,0,0
+drills,236,10,opposing flow,2,2,0,0
+drills,236,10,standstill,7,7,0,0
+drills,236,10,density build-up,0,0,0,0
+drills,236,10,stop and go,0,0,0,0
+drills,236,10,sudden acceleration,0,0,0,0
+drills,236,10,panic-like running,0,0,0,0
+drills,238,3,congestion,3,3,1,3
+drills,238,3,opposing flow,4,4,0,3
+drills,238,3,standstill,28,25,0,2
+drills,238,3,density build-up,0,0,0,0
+drills,238,3,stop and go,0,0,0,0
+drills,238,3,sudden acceleration,0,0,0,0
+drills,238,3,panic-like running,0,0,0,0
+drills,238,5,congestion,0,0,0,0
+drills,238,5,opposing flow,3,3,0,2
+drills,238,5,standstill,10,10,0,0
+drills,238,5,density build-up,0,0,0,0
+drills,238,5,stop and go,0,0,0,0
+drills,238,5,sudden acceleration,0,0,0,0
+drills,238,5,panic-like running,0,0,0,0
+drills,238,10,congestion,0,0,0,0
+drills,238,10,opposing flow,3,3,0,2
+drills,238,10,standstill,0,0,0,0
+drills,238,10,density build-up,0,0,0,0
+drills,238,10,stop and go,0,0,0,0
+drills,238,10,sudden acceleration,0,0,0,0
+drills,238,10,panic-like running,0,0,0,0
+drills,240,3,congestion,6,6,0,5
+drills,240,3,opposing flow,1,1,0,0
+drills,240,3,standstill,24,23,0,0
+drills,240,3,density build-up,8,8,0,0
+drills,240,3,stop and go,0,0,0,0
+drills,240,3,sudden acceleration,0,0,0,0
+drills,240,3,panic-like running,0,0,0,0
+drills,240,5,congestion,2,2,0,2
+drills,240,5,opposing flow,1,1,0,0
+drills,240,5,standstill,21,20,0,0
+drills,240,5,density build-up,6,6,0,0
+drills,240,5,stop and go,0,0,0,0
+drills,240,5,sudden acceleration,0,0,0,0
+drills,240,5,panic-like running,0,0,0,0
+drills,240,10,congestion,0,0,0,0
+drills,240,10,opposing flow,0,0,0,0
+drills,240,10,standstill,10,10,0,0
+drills,240,10,density build-up,0,0,0,0
+drills,240,10,stop and go,0,0,0,0
+drills,240,10,sudden acceleration,0,0,0,0
+drills,240,10,panic-like running,0,0,0,0
+drills,242,3,congestion,1,1,0,0
+drills,242,3,opposing flow,4,4,0,2
+drills,242,3,standstill,28,24,2,6
+drills,242,3,density build-up,0,0,0,0
+drills,242,3,stop and go,0,0,0,0
+drills,242,3,sudden acceleration,0,0,0,0
+drills,242,3,panic-like running,0,0,0,0
+drills,242,5,congestion,0,0,0,0
+drills,242,5,opposing flow,3,3,2,2
+drills,242,5,standstill,18,17,1,3
+drills,242,5,density build-up,0,0,0,0
+drills,242,5,stop and go,0,0,0,0
+drills,242,5,sudden acceleration,0,0,0,0
+drills,242,5,panic-like running,0,0,0,0
+drills,242,10,congestion,0,0,0,0
+drills,242,10,opposing flow,1,1,0,1
+drills,242,10,standstill,6,6,0,0
+drills,242,10,density build-up,0,0,0,0
+drills,242,10,stop and go,0,0,0,0
+drills,242,10,sudden acceleration,0,0,0,0
+drills,242,10,panic-like running,0,0,0,0
+drills,244,3,congestion,7,7,0,4
+drills,244,3,opposing flow,0,0,0,0
+drills,244,3,standstill,34,30,4,9
+drills,244,3,density build-up,2,2,0,0
+drills,244,3,stop and go,0,0,0,0
+drills,244,3,sudden acceleration,0,0,0,0
+drills,244,3,panic-like running,0,0,0,0
+drills,244,5,congestion,1,1,0,1
+drills,244,5,opposing flow,0,0,0,0
+drills,244,5,standstill,22,22,2,2
+drills,244,5,density build-up,1,1,0,0
+drills,244,5,stop and go,0,0,0,0
+drills,244,5,sudden acceleration,0,0,0,0
+drills,244,5,panic-like running,0,0,0,0
+drills,244,10,congestion,0,0,0,0
+drills,244,10,opposing flow,0,0,0,0
+drills,244,10,standstill,5,5,0,0
+drills,244,10,density build-up,0,0,0,0
+drills,244,10,stop and go,0,0,0,0
+drills,244,10,sudden acceleration,0,0,0,0
+drills,244,10,panic-like running,0,0,0,0
+drills,246,3,congestion,6,6,0,4
+drills,246,3,opposing flow,1,1,0,0
+drills,246,3,standstill,33,29,1,1
+drills,246,3,density build-up,9,8,0,0
+drills,246,3,stop and go,0,0,0,0
+drills,246,3,sudden acceleration,0,0,0,0
+drills,246,3,panic-like running,0,0,0,0
+drills,246,5,congestion,1,1,0,0
+drills,246,5,opposing flow,0,0,0,0
+drills,246,5,standstill,30,29,1,1
+drills,246,5,density build-up,7,6,0,0
+drills,246,5,stop and go,0,0,0,0
+drills,246,5,sudden acceleration,0,0,0,0
+drills,246,5,panic-like running,0,0,0,0
+drills,246,10,congestion,0,0,0,0
+drills,246,10,opposing flow,0,0,0,0
+drills,246,10,standstill,17,16,0,0
+drills,246,10,density build-up,4,4,0,0
+drills,246,10,stop and go,0,0,0,0
+drills,246,10,sudden acceleration,0,0,0,0
+drills,246,10,panic-like running,0,0,0,0
+oval,46,3,congestion,0,0,0,0
+oval,46,3,opposing flow,0,0,0,0
+oval,46,3,standstill,0,0,0,0
+oval,46,3,density build-up,0,0,0,0
+oval,46,3,stop and go,0,0,0,0
+oval,46,3,sudden acceleration,0,0,0,0
+oval,46,3,panic-like running,0,0,0,0
+oval,46,5,congestion,0,0,0,0
+oval,46,5,opposing flow,0,0,0,0
+oval,46,5,standstill,0,0,0,0
+oval,46,5,density build-up,0,0,0,0
+oval,46,5,stop and go,0,0,0,0
+oval,46,5,sudden acceleration,0,0,0,0
+oval,46,5,panic-like running,0,0,0,0
+oval,46,10,congestion,0,0,0,0
+oval,46,10,opposing flow,0,0,0,0
+oval,46,10,standstill,0,0,0,0
+oval,46,10,density build-up,0,0,0,0
+oval,46,10,stop and go,0,0,0,0
+oval,46,10,sudden acceleration,0,0,0,0
+oval,46,10,panic-like running,0,0,0,0
+oval,48,3,congestion,3,3,3,3
+oval,48,3,opposing flow,0,0,0,0
+oval,48,3,standstill,16,9,0,0
+oval,48,3,density build-up,0,0,0,0
+oval,48,3,stop and go,0,0,0,0
+oval,48,3,sudden acceleration,0,0,0,0
+oval,48,3,panic-like running,0,0,0,0
+oval,48,5,congestion,2,2,1,1
+oval,48,5,opposing flow,0,0,0,0
+oval,48,5,standstill,22,13,0,0
+oval,48,5,density build-up,0,0,0,0
+oval,48,5,stop and go,0,0,0,0
+oval,48,5,sudden acceleration,0,0,0,0
+oval,48,5,panic-like running,0,0,0,0
+oval,48,10,congestion,2,1,0,0
+oval,48,10,opposing flow,0,0,0,0
+oval,48,10,standstill,35,15,0,0
+oval,48,10,density build-up,0,0,0,0
+oval,48,10,stop and go,0,0,0,0
+oval,48,10,sudden acceleration,0,0,0,0
+oval,48,10,panic-like running,0,0,0,0
+oval,50,3,congestion,32,32,30,32
+oval,50,3,opposing flow,0,0,0,0
+oval,50,3,standstill,250,166,37,52
+oval,50,3,density build-up,0,0,0,0
+oval,50,3,stop and go,0,0,0,0
+oval,50,3,sudden acceleration,0,0,0,0
+oval,50,3,panic-like running,0,0,0,0
+oval,50,5,congestion,30,30,28,30
+oval,50,5,opposing flow,0,0,0,0
+oval,50,5,standstill,199,121,15,29
+oval,50,5,density build-up,0,0,0,0
+oval,50,5,stop and go,0,0,0,0
+oval,50,5,sudden acceleration,0,0,0,0
+oval,50,5,panic-like running,0,0,0,0
+oval,50,10,congestion,25,23,20,19
+oval,50,10,opposing flow,0,0,0,0
+oval,50,10,standstill,138,87,4,18
+oval,50,10,density build-up,0,0,0,0
+oval,50,10,stop and go,0,0,0,0
+oval,50,10,sudden acceleration,2,0,0,0
+oval,50,10,panic-like running,0,0,0,0
+oval,52,3,congestion,3,3,3,2
+oval,52,3,opposing flow,0,0,0,0
+oval,52,3,standstill,249,140,12,18
+oval,52,3,density build-up,1,0,0,0
+oval,52,3,stop and go,0,0,0,0
+oval,52,3,sudden acceleration,0,0,0,0
+oval,52,3,panic-like running,0,0,0,0
+oval,52,5,congestion,2,2,2,2
+oval,52,5,opposing flow,0,0,0,0
+oval,52,5,standstill,172,94,9,14
+oval,52,5,density build-up,1,0,0,0
+oval,52,5,stop and go,0,0,0,0
+oval,52,5,sudden acceleration,0,0,0,0
+oval,52,5,panic-like running,0,0,0,0
+oval,52,10,congestion,2,2,2,2
+oval,52,10,opposing flow,0,0,0,0
+oval,52,10,standstill,88,44,7,10
+oval,52,10,density build-up,1,0,0,0
+oval,52,10,stop and go,0,0,0,0
+oval,52,10,sudden acceleration,0,0,0,0
+oval,52,10,panic-like running,0,0,0,0
+oval,54,3,congestion,25,25,25,25
+oval,54,3,opposing flow,0,0,0,0
+oval,54,3,standstill,248,168,20,50
+oval,54,3,density build-up,0,0,0,0
+oval,54,3,stop and go,0,0,0,0
+oval,54,3,sudden acceleration,0,0,0,0
+oval,54,3,panic-like running,0,0,0,0
+oval,54,5,congestion,22,22,22,22
+oval,54,5,opposing flow,0,0,0,0
+oval,54,5,standstill,149,96,11,36
+oval,54,5,density build-up,0,0,0,0
+oval,54,5,stop and go,0,0,0,0
+oval,54,5,sudden acceleration,0,0,0,0
+oval,54,5,panic-like running,0,0,0,0
+oval,54,10,congestion,17,17,16,17
+oval,54,10,opposing flow,0,0,0,0
+oval,54,10,standstill,53,21,3,9
+oval,54,10,density build-up,0,0,0,0
+oval,54,10,stop and go,0,0,0,0
+oval,54,10,sudden acceleration,0,0,0,0
+oval,54,10,panic-like running,0,0,0,0
+oval,248,3,congestion,0,0,0,0
+oval,248,3,opposing flow,8,7,0,0
+oval,248,3,standstill,8,2,0,0
+oval,248,3,density build-up,0,0,0,0
+oval,248,3,stop and go,0,0,0,0
+oval,248,3,sudden acceleration,0,0,0,0
+oval,248,3,panic-like running,0,0,0,0
+oval,248,5,congestion,0,0,0,0
+oval,248,5,opposing flow,8,7,0,0
+oval,248,5,standstill,8,2,0,0
+oval,248,5,density build-up,0,0,0,0
+oval,248,5,stop and go,0,0,0,0
+oval,248,5,sudden acceleration,0,0,0,0
+oval,248,5,panic-like running,0,0,0,0
+oval,248,10,congestion,0,0,0,0
+oval,248,10,opposing flow,8,7,0,0
+oval,248,10,standstill,47,19,0,0
+oval,248,10,density build-up,0,0,0,0
+oval,248,10,stop and go,0,0,0,0
+oval,248,10,sudden acceleration,0,0,0,0
+oval,248,10,panic-like running,0,0,0,0
+oval,250,3,congestion,1,1,1,1
+oval,250,3,opposing flow,7,7,0,0
+oval,250,3,standstill,1,0,0,0
+oval,250,3,density build-up,0,0,0,0
+oval,250,3,stop and go,0,0,0,0
+oval,250,3,sudden acceleration,0,0,0,0
+oval,250,3,panic-like running,0,0,0,0
+oval,250,5,congestion,1,1,1,1
+oval,250,5,opposing flow,7,7,0,1
+oval,250,5,standstill,1,0,0,0
+oval,250,5,density build-up,0,0,0,0
+oval,250,5,stop and go,0,0,0,0
+oval,250,5,sudden acceleration,0,0,0,0
+oval,250,5,panic-like running,0,0,0,0
+oval,250,10,congestion,1,1,1,1
+oval,250,10,opposing flow,6,6,1,1
+oval,250,10,standstill,1,0,0,0
+oval,250,10,density build-up,0,0,0,0
+oval,250,10,stop and go,0,0,0,0
+oval,250,10,sudden acceleration,0,0,0,0
+oval,250,10,panic-like running,0,0,0,0
+oval,252,3,congestion,62,62,62,62
+oval,252,3,opposing flow,1,1,0,0
+oval,252,3,standstill,291,193,8,27
+oval,252,3,density build-up,0,0,0,0
+oval,252,3,stop and go,0,0,0,0
+oval,252,3,sudden acceleration,0,0,0,0
+oval,252,3,panic-like running,0,0,0,0
+oval,252,5,congestion,39,39,39,39
+oval,252,5,opposing flow,1,1,0,0
+oval,252,5,standstill,249,167,14,20
+oval,252,5,density build-up,0,0,0,0
+oval,252,5,stop and go,0,0,0,0
+oval,252,5,sudden acceleration,0,0,0,0
+oval,252,5,panic-like running,0,0,0,0
+oval,252,10,congestion,35,35,35,35
+oval,252,10,opposing flow,1,1,0,0
+oval,252,10,standstill,181,124,4,13
+oval,252,10,density build-up,0,0,0,0
+oval,252,10,stop and go,0,0,0,0
+oval,252,10,sudden acceleration,0,0,0,0
+oval,252,10,panic-like running,0,0,0,0
+oval,254,3,congestion,143,143,143,141
+oval,254,3,opposing flow,0,0,0,0
+oval,254,3,standstill,108,58,15,37
+oval,254,3,density build-up,0,0,0,0
+oval,254,3,stop and go,0,0,0,0
+oval,254,3,sudden acceleration,0,0,0,0
+oval,254,3,panic-like running,0,0,0,0
+oval,254,5,congestion,97,97,97,96
+oval,254,5,opposing flow,0,0,0,0
+oval,254,5,standstill,50,22,9,15
+oval,254,5,density build-up,0,0,0,0
+oval,254,5,stop and go,0,0,0,0
+oval,254,5,sudden acceleration,0,0,0,0
+oval,254,5,panic-like running,0,0,0,0
+oval,254,10,congestion,52,52,52,51
+oval,254,10,opposing flow,0,0,0,0
+oval,254,10,standstill,16,3,0,0
+oval,254,10,density build-up,0,0,0,0
+oval,254,10,stop and go,0,0,0,0
+oval,254,10,sudden acceleration,0,0,0,0
+oval,254,10,panic-like running,0,0,0,0
+oval,256,3,congestion,86,86,86,86
+oval,256,3,opposing flow,0,0,0,0
+oval,256,3,standstill,105,75,7,15
+oval,256,3,density build-up,0,0,0,0
+oval,256,3,stop and go,0,0,0,0
+oval,256,3,sudden acceleration,0,0,0,0
+oval,256,3,panic-like running,0,0,0,0
+oval,256,5,congestion,62,62,62,62
+oval,256,5,opposing flow,0,0,0,0
+oval,256,5,standstill,47,28,1,6
+oval,256,5,density build-up,0,0,0,0
+oval,256,5,stop and go,0,0,0,0
+oval,256,5,sudden acceleration,0,0,0,0
+oval,256,5,panic-like running,0,0,0,0
+oval,256,10,congestion,22,22,22,22
+oval,256,10,opposing flow,0,0,0,0
+oval,256,10,standstill,12,5,1,1
+oval,256,10,density build-up,0,0,0,0
+oval,256,10,stop and go,0,0,0,0
+oval,256,10,sudden acceleration,0,0,0,0
+oval,256,10,panic-like running,0,0,0,0
+oval,258,3,congestion,0,0,0,0
+oval,258,3,opposing flow,0,0,0,0
+oval,258,3,standstill,0,0,0,0
+oval,258,3,density build-up,0,0,0,0
+oval,258,3,stop and go,0,0,0,0
+oval,258,3,sudden acceleration,0,0,0,0
+oval,258,3,panic-like running,0,0,0,0
+oval,258,5,congestion,0,0,0,0
+oval,258,5,opposing flow,0,0,0,0
+oval,258,5,standstill,0,0,0,0
+oval,258,5,density build-up,0,0,0,0
+oval,258,5,stop and go,0,0,0,0
+oval,258,5,sudden acceleration,0,0,0,0
+oval,258,5,panic-like running,0,0,0,0
+oval,258,10,congestion,0,0,0,0
+oval,258,10,opposing flow,0,0,0,0
+oval,258,10,standstill,0,0,0,0
+oval,258,10,density build-up,0,0,0,0
+oval,258,10,stop and go,0,0,0,0
+oval,258,10,sudden acceleration,0,0,0,0
+oval,258,10,panic-like running,0,0,0,0
+oval,260,3,congestion,0,0,0,0
+oval,260,3,opposing flow,1,1,1,1
+oval,260,3,standstill,0,0,0,0
+oval,260,3,density build-up,0,0,0,0
+oval,260,3,stop and go,0,0,0,0
+oval,260,3,sudden acceleration,0,0,0,0
+oval,260,3,panic-like running,0,0,0,0
+oval,260,5,congestion,0,0,0,0
+oval,260,5,opposing flow,1,1,1,1
+oval,260,5,standstill,0,0,0,0
+oval,260,5,density build-up,0,0,0,0
+oval,260,5,stop and go,0,0,0,0
+oval,260,5,sudden acceleration,0,0,0,0
+oval,260,5,panic-like running,0,0,0,0
+oval,260,10,congestion,0,0,0,0
+oval,260,10,opposing flow,1,1,1,1
+oval,260,10,standstill,0,0,0,0
+oval,260,10,density build-up,0,0,0,0
+oval,260,10,stop and go,0,0,0,0
+oval,260,10,sudden acceleration,0,0,0,0
+oval,260,10,panic-like running,0,0,0,0
+oval,262,3,congestion,122,122,122,122
+oval,262,3,opposing flow,1,1,0,0
+oval,262,3,standstill,224,174,22,60
+oval,262,3,density build-up,0,0,0,0
+oval,262,3,stop and go,0,0,0,0
+oval,262,3,sudden acceleration,0,0,0,0
+oval,262,3,panic-like running,0,0,0,0
+oval,262,5,congestion,82,82,82,82
+oval,262,5,opposing flow,1,1,0,0
+oval,262,5,standstill,107,82,18,27
+oval,262,5,density build-up,0,0,0,0
+oval,262,5,stop and go,0,0,0,0
+oval,262,5,sudden acceleration,0,0,0,0
+oval,262,5,panic-like running,0,0,0,0
+oval,262,10,congestion,53,53,53,53
+oval,262,10,opposing flow,1,1,0,0
+oval,262,10,standstill,34,25,1,4
+oval,262,10,density build-up,0,0,0,0
+oval,262,10,stop and go,0,0,0,0
+oval,262,10,sudden acceleration,0,0,0,0
+oval,262,10,panic-like running,0,0,0,0
+oval,264,3,congestion,124,124,124,122
+oval,264,3,opposing flow,0,0,0,0
+oval,264,3,standstill,334,255,33,78
+oval,264,3,density build-up,0,0,0,0
+oval,264,3,stop and go,0,0,0,0
+oval,264,3,sudden acceleration,0,0,0,0
+oval,264,3,panic-like running,0,0,0,0
+oval,264,5,congestion,94,94,94,91
+oval,264,5,opposing flow,0,0,0,0
+oval,264,5,standstill,198,144,16,45
+oval,264,5,density build-up,0,0,0,0
+oval,264,5,stop and go,0,0,0,0
+oval,264,5,sudden acceleration,0,0,0,0
+oval,264,5,panic-like running,0,0,0,0
+oval,264,10,congestion,68,68,68,67
+oval,264,10,opposing flow,0,0,0,0
+oval,264,10,standstill,78,57,7,19
+oval,264,10,density build-up,0,0,0,0
+oval,264,10,stop and go,0,0,0,0
+oval,264,10,sudden acceleration,0,0,0,0
+oval,264,10,panic-like running,0,0,0,0
+oval,266,3,congestion,31,31,31,31
+oval,266,3,opposing flow,2,2,0,0
+oval,266,3,standstill,335,233,0,3
+oval,266,3,density build-up,0,0,0,0
+oval,266,3,stop and go,0,0,0,0
+oval,266,3,sudden acceleration,0,0,0,0
+oval,266,3,panic-like running,0,0,0,0
+oval,266,5,congestion,27,27,27,27
+oval,266,5,opposing flow,2,2,0,0
+oval,266,5,standstill,284,198,1,6
+oval,266,5,density build-up,0,0,0,0
+oval,266,5,stop and go,0,0,0,0
+oval,266,5,sudden acceleration,0,0,0,0
+oval,266,5,panic-like running,0,0,0,0
+oval,266,10,congestion,23,23,23,23
+oval,266,10,opposing flow,2,2,0,0
+oval,266,10,standstill,207,154,2,4
+oval,266,10,density build-up,0,0,0,0
+oval,266,10,stop and go,0,0,0,0
+oval,266,10,sudden acceleration,0,0,0,0
+oval,266,10,panic-like running,0,0,0,0
+oval,268,3,congestion,3,3,3,3
+oval,268,3,opposing flow,2,2,1,0
+oval,268,3,standstill,0,0,0,0
+oval,268,3,density build-up,0,0,0,0
+oval,268,3,stop and go,0,0,0,0
+oval,268,3,sudden acceleration,0,0,0,0
+oval,268,3,panic-like running,0,0,0,0
+oval,268,5,congestion,3,3,3,3
+oval,268,5,opposing flow,2,2,1,2
+oval,268,5,standstill,0,0,0,0
+oval,268,5,density build-up,0,0,0,0
+oval,268,5,stop and go,0,0,0,0
+oval,268,5,sudden acceleration,0,0,0,0
+oval,268,5,panic-like running,0,0,0,0
+oval,268,10,congestion,3,3,3,2
+oval,268,10,opposing flow,2,2,1,2
+oval,268,10,standstill,38,16,0,0
+oval,268,10,density build-up,0,0,0,0
+oval,268,10,stop and go,0,0,0,0
+oval,268,10,sudden acceleration,0,0,0,0
+oval,268,10,panic-like running,0,0,0,0
+oval,270,3,congestion,0,0,0,0
+oval,270,3,opposing flow,0,0,0,0
+oval,270,3,standstill,0,0,0,0
+oval,270,3,density build-up,0,0,0,0
+oval,270,3,stop and go,0,0,0,0
+oval,270,3,sudden acceleration,0,0,0,0
+oval,270,3,panic-like running,0,0,0,0
+oval,270,5,congestion,0,0,0,0
+oval,270,5,opposing flow,0,0,0,0
+oval,270,5,standstill,0,0,0,0
+oval,270,5,density build-up,0,0,0,0
+oval,270,5,stop and go,0,0,0,0
+oval,270,5,sudden acceleration,0,0,0,0
+oval,270,5,panic-like running,0,0,0,0
+oval,270,10,congestion,0,0,0,0
+oval,270,10,opposing flow,0,0,0,0
+oval,270,10,standstill,34,10,0,0
+oval,270,10,density build-up,0,0,0,0
+oval,270,10,stop and go,0,0,0,0
+oval,270,10,sudden acceleration,0,0,0,0
+oval,270,10,panic-like running,0,0,0,0
+oval,272,3,congestion,0,0,0,0
+oval,272,3,opposing flow,2,2,2,2
+oval,272,3,standstill,1,0,0,0
+oval,272,3,density build-up,0,0,0,0
+oval,272,3,stop and go,0,0,0,0
+oval,272,3,sudden acceleration,0,0,0,0
+oval,272,3,panic-like running,0,0,0,0
+oval,272,5,congestion,0,0,0,0
+oval,272,5,opposing flow,2,2,2,2
+oval,272,5,standstill,1,0,0,0
+oval,272,5,density build-up,0,0,0,0
+oval,272,5,stop and go,0,0,0,0
+oval,272,5,sudden acceleration,0,0,0,0
+oval,272,5,panic-like running,0,0,0,0
+oval,272,10,congestion,0,0,0,0
+oval,272,10,opposing flow,2,2,1,2
+oval,272,10,standstill,37,4,0,0
+oval,272,10,density build-up,0,0,0,0
+oval,272,10,stop and go,0,0,0,0
+oval,272,10,sudden acceleration,0,0,0,0
+oval,272,10,panic-like running,0,0,0,0
+oval,274,3,congestion,0,0,0,0
+oval,274,3,opposing flow,0,0,0,0
+oval,274,3,standstill,0,0,0,0
+oval,274,3,density build-up,0,0,0,0
+oval,274,3,stop and go,0,0,0,0
+oval,274,3,sudden acceleration,0,0,0,0
+oval,274,3,panic-like running,0,0,0,0
+oval,274,5,congestion,0,0,0,0
+oval,274,5,opposing flow,0,0,0,0
+oval,274,5,standstill,0,0,0,0
+oval,274,5,density build-up,0,0,0,0
+oval,274,5,stop and go,0,0,0,0
+oval,274,5,sudden acceleration,0,0,0,0
+oval,274,5,panic-like running,0,0,0,0
+oval,274,10,congestion,0,0,0,0
+oval,274,10,opposing flow,0,0,0,0
+oval,274,10,standstill,14,0,0,0
+oval,274,10,density build-up,0,0,0,0
+oval,274,10,stop and go,0,0,0,0
+oval,274,10,sudden acceleration,0,0,0,0
+oval,274,10,panic-like running,0,0,0,0
+oval,276,3,congestion,2,2,2,2
+oval,276,3,opposing flow,16,16,0,0
+oval,276,3,standstill,0,0,0,0
+oval,276,3,density build-up,0,0,0,0
+oval,276,3,stop and go,0,0,0,0
+oval,276,3,sudden acceleration,0,0,0,0
+oval,276,3,panic-like running,0,0,0,0
+oval,276,5,congestion,2,2,2,2
+oval,276,5,opposing flow,15,15,0,0
+oval,276,5,standstill,0,0,0,0
+oval,276,5,density build-up,0,0,0,0
+oval,276,5,stop and go,0,0,0,0
+oval,276,5,sudden acceleration,0,0,0,0
+oval,276,5,panic-like running,0,0,0,0
+oval,276,10,congestion,2,2,2,2
+oval,276,10,opposing flow,13,13,0,1
+oval,276,10,standstill,19,7,0,0
+oval,276,10,density build-up,0,0,0,0
+oval,276,10,stop and go,0,0,0,0
+oval,276,10,sudden acceleration,0,0,0,0
+oval,276,10,panic-like running,0,0,0,0
+oval,278,3,congestion,1,1,1,1
+oval,278,3,opposing flow,6,6,0,0
+oval,278,3,standstill,0,0,0,0
+oval,278,3,density build-up,0,0,0,0
+oval,278,3,stop and go,0,0,0,0
+oval,278,3,sudden acceleration,0,0,0,0
+oval,278,3,panic-like running,0,0,0,0
+oval,278,5,congestion,1,1,1,1
+oval,278,5,opposing flow,5,5,0,0
+oval,278,5,standstill,0,0,0,0
+oval,278,5,density build-up,0,0,0,0
+oval,278,5,stop and go,0,0,0,0
+oval,278,5,sudden acceleration,0,0,0,0
+oval,278,5,panic-like running,0,0,0,0
+oval,278,10,congestion,0,0,0,0
+oval,278,10,opposing flow,7,6,0,1
+oval,278,10,standstill,14,5,0,0
+oval,278,10,density build-up,0,0,0,0
+oval,278,10,stop and go,0,0,0,0
+oval,278,10,sudden acceleration,0,0,0,0
+oval,278,10,panic-like running,0,0,0,0
+oval,280,3,congestion,46,46,46,44
+oval,280,3,opposing flow,0,0,0,0
+oval,280,3,standstill,290,198,38,82
+oval,280,3,density build-up,0,0,0,0
+oval,280,3,stop and go,0,0,0,0
+oval,280,3,sudden acceleration,0,0,0,0
+oval,280,3,panic-like running,0,0,0,0
+oval,280,5,congestion,37,37,37,37
+oval,280,5,opposing flow,0,0,0,0
+oval,280,5,standstill,162,103,23,46
+oval,280,5,density build-up,0,0,0,0
+oval,280,5,stop and go,0,0,0,0
+oval,280,5,sudden acceleration,0,0,0,0
+oval,280,5,panic-like running,0,0,0,0
+oval,280,10,congestion,30,30,30,30
+oval,280,10,opposing flow,0,0,0,0
+oval,280,10,standstill,67,37,6,19
+oval,280,10,density build-up,0,0,0,0
+oval,280,10,stop and go,0,0,0,0
+oval,280,10,sudden acceleration,0,0,0,0
+oval,280,10,panic-like running,0,0,0,0
+oval,282,3,congestion,118,118,118,118
+oval,282,3,opposing flow,0,0,0,0
+oval,282,3,standstill,154,98,32,66
+oval,282,3,density build-up,1,1,0,0
+oval,282,3,stop and go,0,0,0,0
+oval,282,3,sudden acceleration,0,0,0,0
+oval,282,3,panic-like running,0,0,0,0
+oval,282,5,congestion,92,92,92,92
+oval,282,5,opposing flow,0,0,0,0
+oval,282,5,standstill,100,65,24,49
+oval,282,5,density build-up,1,1,0,0
+oval,282,5,stop and go,0,0,0,0
+oval,282,5,sudden acceleration,0,0,0,0
+oval,282,5,panic-like running,0,0,0,0
+oval,282,10,congestion,60,60,60,60
+oval,282,10,opposing flow,0,0,0,0
+oval,282,10,standstill,34,17,3,16
+oval,282,10,density build-up,1,1,0,0
+oval,282,10,stop and go,0,0,0,0
+oval,282,10,sudden acceleration,0,0,0,0
+oval,282,10,panic-like running,0,0,0,0
+oval,284,3,congestion,103,103,103,103
+oval,284,3,opposing flow,0,0,0,0
+oval,284,3,standstill,225,187,38,85
+oval,284,3,density build-up,0,0,0,0
+oval,284,3,stop and go,0,0,0,0
+oval,284,3,sudden acceleration,0,0,0,0
+oval,284,3,panic-like running,0,0,0,0
+oval,284,5,congestion,64,64,64,64
+oval,284,5,opposing flow,0,0,0,0
+oval,284,5,standstill,135,109,18,54
+oval,284,5,density build-up,0,0,0,0
+oval,284,5,stop and go,0,0,0,0
+oval,284,5,sudden acceleration,0,0,0,0
+oval,284,5,panic-like running,0,0,0,0
+oval,284,10,congestion,37,37,37,37
+oval,284,10,opposing flow,0,0,0,0
+oval,284,10,standstill,60,49,8,20
+oval,284,10,density build-up,0,0,0,0
+oval,284,10,stop and go,0,0,0,0
+oval,284,10,sudden acceleration,0,0,0,0
+oval,284,10,panic-like running,0,0,0,0
+oval,286,3,congestion,0,0,0,0
+oval,286,3,opposing flow,0,0,0,0
+oval,286,3,standstill,0,0,0,0
+oval,286,3,density build-up,0,0,0,0
+oval,286,3,stop and go,0,0,0,0
+oval,286,3,sudden acceleration,0,0,0,0
+oval,286,3,panic-like running,0,0,0,0
+oval,286,5,congestion,0,0,0,0
+oval,286,5,opposing flow,0,0,0,0
+oval,286,5,standstill,0,0,0,0
+oval,286,5,density build-up,0,0,0,0
+oval,286,5,stop and go,0,0,0,0
+oval,286,5,sudden acceleration,0,0,0,0
+oval,286,5,panic-like running,0,0,0,0
+oval,286,10,congestion,0,0,0,0
+oval,286,10,opposing flow,0,0,0,0
+oval,286,10,standstill,0,0,0,0
+oval,286,10,density build-up,0,0,0,0
+oval,286,10,stop and go,0,0,0,0
+oval,286,10,sudden acceleration,0,0,0,0
+oval,286,10,panic-like running,0,0,0,0
+oval,288,3,congestion,0,0,0,0
+oval,288,3,opposing flow,0,0,0,0
+oval,288,3,standstill,0,0,0,0
+oval,288,3,density build-up,0,0,0,0
+oval,288,3,stop and go,0,0,0,0
+oval,288,3,sudden acceleration,0,0,0,0
+oval,288,3,panic-like running,0,0,0,0
+oval,288,5,congestion,0,0,0,0
+oval,288,5,opposing flow,0,0,0,0
+oval,288,5,standstill,0,0,0,0
+oval,288,5,density build-up,0,0,0,0
+oval,288,5,stop and go,0,0,0,0
+oval,288,5,sudden acceleration,0,0,0,0
+oval,288,5,panic-like running,0,0,0,0
+oval,288,10,congestion,0,0,0,0
+oval,288,10,opposing flow,0,0,0,0
+oval,288,10,standstill,0,0,0,0
+oval,288,10,density build-up,0,0,0,0
+oval,288,10,stop and go,0,0,0,0
+oval,288,10,sudden acceleration,0,0,0,0
+oval,288,10,panic-like running,0,0,0,0
+oval,290,3,congestion,0,0,0,0
+oval,290,3,opposing flow,0,0,0,0
+oval,290,3,standstill,0,0,0,0
+oval,290,3,density build-up,0,0,0,0
+oval,290,3,stop and go,0,0,0,0
+oval,290,3,sudden acceleration,0,0,0,0
+oval,290,3,panic-like running,0,0,0,0
+oval,290,5,congestion,0,0,0,0
+oval,290,5,opposing flow,0,0,0,0
+oval,290,5,standstill,0,0,0,0
+oval,290,5,density build-up,0,0,0,0
+oval,290,5,stop and go,0,0,0,0
+oval,290,5,sudden acceleration,0,0,0,0
+oval,290,5,panic-like running,0,0,0,0
+oval,290,10,congestion,0,0,0,0
+oval,290,10,opposing flow,0,0,0,0
+oval,290,10,standstill,0,0,0,0
+oval,290,10,density build-up,0,0,0,0
+oval,290,10,stop and go,0,0,0,0
+oval,290,10,sudden acceleration,0,0,0,0
+oval,290,10,panic-like running,0,0,0,0
+oval,292,3,congestion,0,0,0,0
+oval,292,3,opposing flow,0,0,0,0
+oval,292,3,standstill,0,0,0,0
+oval,292,3,density build-up,0,0,0,0
+oval,292,3,stop and go,0,0,0,0
+oval,292,3,sudden acceleration,0,0,0,0
+oval,292,3,panic-like running,0,0,0,0
+oval,292,5,congestion,0,0,0,0
+oval,292,5,opposing flow,0,0,0,0
+oval,292,5,standstill,0,0,0,0
+oval,292,5,density build-up,0,0,0,0
+oval,292,5,stop and go,0,0,0,0
+oval,292,5,sudden acceleration,0,0,0,0
+oval,292,5,panic-like running,0,0,0,0
+oval,292,10,congestion,0,0,0,0
+oval,292,10,opposing flow,0,0,0,0
+oval,292,10,standstill,0,0,0,0
+oval,292,10,density build-up,0,0,0,0
+oval,292,10,stop and go,0,0,0,0
+oval,292,10,sudden acceleration,0,0,0,0
+oval,292,10,panic-like running,0,0,0,0
+oval,294,3,congestion,0,0,0,0
+oval,294,3,opposing flow,0,0,0,0
+oval,294,3,standstill,0,0,0,0
+oval,294,3,density build-up,0,0,0,0
+oval,294,3,stop and go,0,0,0,0
+oval,294,3,sudden acceleration,0,0,0,0
+oval,294,3,panic-like running,0,0,0,0
+oval,294,5,congestion,0,0,0,0
+oval,294,5,opposing flow,0,0,0,0
+oval,294,5,standstill,0,0,0,0
+oval,294,5,density build-up,0,0,0,0
+oval,294,5,stop and go,0,0,0,0
+oval,294,5,sudden acceleration,0,0,0,0
+oval,294,5,panic-like running,0,0,0,0
+oval,294,10,congestion,0,0,0,0
+oval,294,10,opposing flow,0,0,0,0
+oval,294,10,standstill,0,0,0,0
+oval,294,10,density build-up,0,0,0,0
+oval,294,10,stop and go,0,0,0,0
+oval,294,10,sudden acceleration,0,0,0,0
+oval,294,10,panic-like running,0,0,0,0
+oval,296,3,congestion,120,120,120,120
+oval,296,3,opposing flow,5,5,0,0
+oval,296,3,standstill,300,219,76,129
+oval,296,3,density build-up,0,0,0,0
+oval,296,3,stop and go,0,0,0,0
+oval,296,3,sudden acceleration,0,0,0,0
+oval,296,3,panic-like running,0,0,0,0
+oval,296,5,congestion,87,87,87,87
+oval,296,5,opposing flow,5,5,0,0
+oval,296,5,standstill,194,141,43,87
+oval,296,5,density build-up,0,0,0,0
+oval,296,5,stop and go,0,0,0,0
+oval,296,5,sudden acceleration,0,0,0,0
+oval,296,5,panic-like running,0,0,0,0
+oval,296,10,congestion,49,49,49,47
+oval,296,10,opposing flow,5,5,0,0
+oval,296,10,standstill,76,51,9,33
+oval,296,10,density build-up,0,0,0,0
+oval,296,10,stop and go,0,0,0,0
+oval,296,10,sudden acceleration,0,0,0,0
+oval,296,10,panic-like running,0,0,0,0
+oval,298,3,congestion,61,61,61,61
+oval,298,3,opposing flow,6,6,0,0
+oval,298,3,standstill,216,161,9,10
+oval,298,3,density build-up,0,0,0,0
+oval,298,3,stop and go,0,0,0,0
+oval,298,3,sudden acceleration,0,0,0,0
+oval,298,3,panic-like running,0,0,0,0
+oval,298,5,congestion,44,44,44,43
+oval,298,5,opposing flow,6,6,0,0
+oval,298,5,standstill,191,138,6,10
+oval,298,5,density build-up,0,0,0,0
+oval,298,5,stop and go,0,0,0,0
+oval,298,5,sudden acceleration,0,0,0,0
+oval,298,5,panic-like running,0,0,0,0
+oval,298,10,congestion,33,33,33,33
+oval,298,10,opposing flow,6,6,0,0
+oval,298,10,standstill,145,102,1,0
+oval,298,10,density build-up,0,0,0,0
+oval,298,10,stop and go,0,0,0,0
+oval,298,10,sudden acceleration,0,0,0,0
+oval,298,10,panic-like running,0,0,0,0
+oval,300,3,congestion,20,20,20,20
+oval,300,3,opposing flow,15,15,0,0
+oval,300,3,standstill,13,1,0,0
+oval,300,3,density build-up,0,0,0,0
+oval,300,3,stop and go,0,0,0,0
+oval,300,3,sudden acceleration,0,0,0,0
+oval,300,3,panic-like running,0,0,0,0
+oval,300,5,congestion,17,17,17,17
+oval,300,5,opposing flow,13,13,0,0
+oval,300,5,standstill,13,0,0,0
+oval,300,5,density build-up,0,0,0,0
+oval,300,5,stop and go,0,0,0,0
+oval,300,5,sudden acceleration,0,0,0,0
+oval,300,5,panic-like running,0,0,0,0
+oval,300,10,congestion,16,16,16,15
+oval,300,10,opposing flow,12,12,0,0
+oval,300,10,standstill,52,23,0,0
+oval,300,10,density build-up,0,0,0,0
+oval,300,10,stop and go,0,0,0,0
+oval,300,10,sudden acceleration,0,0,0,0
+oval,300,10,panic-like running,0,0,0,0
+oval,302,3,congestion,0,0,0,0
+oval,302,3,opposing flow,0,0,0,0
+oval,302,3,standstill,0,0,0,0
+oval,302,3,density build-up,0,0,0,0
+oval,302,3,stop and go,0,0,0,0
+oval,302,3,sudden acceleration,0,0,0,0
+oval,302,3,panic-like running,0,0,0,0
+oval,302,5,congestion,0,0,0,0
+oval,302,5,opposing flow,0,0,0,0
+oval,302,5,standstill,0,0,0,0
+oval,302,5,density build-up,0,0,0,0
+oval,302,5,stop and go,0,0,0,0
+oval,302,5,sudden acceleration,0,0,0,0
+oval,302,5,panic-like running,0,0,0,0
+oval,302,10,congestion,0,0,0,0
+oval,302,10,opposing flow,0,0,0,0
+oval,302,10,standstill,26,4,0,0
+oval,302,10,density build-up,0,0,0,0
+oval,302,10,stop and go,0,0,0,0
+oval,302,10,sudden acceleration,0,0,0,0
+oval,302,10,panic-like running,0,0,0,0
+oval,304,3,congestion,0,0,0,0
+oval,304,3,opposing flow,0,0,0,0
+oval,304,3,standstill,0,0,0,0
+oval,304,3,density build-up,0,0,0,0
+oval,304,3,stop and go,0,0,0,0
+oval,304,3,sudden acceleration,0,0,0,0
+oval,304,3,panic-like running,0,0,0,0
+oval,304,5,congestion,0,0,0,0
+oval,304,5,opposing flow,0,0,0,0
+oval,304,5,standstill,0,0,0,0
+oval,304,5,density build-up,0,0,0,0
+oval,304,5,stop and go,0,0,0,0
+oval,304,5,sudden acceleration,0,0,0,0
+oval,304,5,panic-like running,0,0,0,0
+oval,304,10,congestion,0,0,0,0
+oval,304,10,opposing flow,0,0,0,0
+oval,304,10,standstill,24,1,0,0
+oval,304,10,density build-up,0,0,0,0
+oval,304,10,stop and go,0,0,0,0
+oval,304,10,sudden acceleration,0,0,0,0
+oval,304,10,panic-like running,0,0,0,0
+oval,306,3,congestion,0,0,0,0
+oval,306,3,opposing flow,0,0,0,0
+oval,306,3,standstill,0,0,0,0
+oval,306,3,density build-up,0,0,0,0
+oval,306,3,stop and go,0,0,0,0
+oval,306,3,sudden acceleration,0,0,0,0
+oval,306,3,panic-like running,0,0,0,0
+oval,306,5,congestion,0,0,0,0
+oval,306,5,opposing flow,0,0,0,0
+oval,306,5,standstill,0,0,0,0
+oval,306,5,density build-up,0,0,0,0
+oval,306,5,stop and go,0,0,0,0
+oval,306,5,sudden acceleration,0,0,0,0
+oval,306,5,panic-like running,0,0,0,0
+oval,306,10,congestion,0,0,0,0
+oval,306,10,opposing flow,0,0,0,0
+oval,306,10,standstill,0,0,0,0
+oval,306,10,density build-up,0,0,0,0
+oval,306,10,stop and go,0,0,0,0
+oval,306,10,sudden acceleration,0,0,0,0
+oval,306,10,panic-like running,0,0,0,0
+oval,308,3,congestion,0,0,0,0
+oval,308,3,opposing flow,0,0,0,0
+oval,308,3,standstill,0,0,0,0
+oval,308,3,density build-up,0,0,0,0
+oval,308,3,stop and go,0,0,0,0
+oval,308,3,sudden acceleration,0,0,0,0
+oval,308,3,panic-like running,0,0,0,0
+oval,308,5,congestion,0,0,0,0
+oval,308,5,opposing flow,0,0,0,0
+oval,308,5,standstill,0,0,0,0
+oval,308,5,density build-up,0,0,0,0
+oval,308,5,stop and go,0,0,0,0
+oval,308,5,sudden acceleration,0,0,0,0
+oval,308,5,panic-like running,0,0,0,0
+oval,308,10,congestion,0,0,0,0
+oval,308,10,opposing flow,0,0,0,0
+oval,308,10,standstill,0,0,0,0
+oval,308,10,density build-up,0,0,0,0
+oval,308,10,stop and go,0,0,0,0
+oval,308,10,sudden acceleration,0,0,0,0
+oval,308,10,panic-like running,0,0,0,0
+oval,310,3,congestion,0,0,0,0
+oval,310,3,opposing flow,0,0,0,0
+oval,310,3,standstill,0,0,0,0
+oval,310,3,density build-up,0,0,0,0
+oval,310,3,stop and go,0,0,0,0
+oval,310,3,sudden acceleration,0,0,0,0
+oval,310,3,panic-like running,0,0,0,0
+oval,310,5,congestion,0,0,0,0
+oval,310,5,opposing flow,0,0,0,0
+oval,310,5,standstill,0,0,0,0
+oval,310,5,density build-up,0,0,0,0
+oval,310,5,stop and go,0,0,0,0
+oval,310,5,sudden acceleration,0,0,0,0
+oval,310,5,panic-like running,0,0,0,0
+oval,310,10,congestion,0,0,0,0
+oval,310,10,opposing flow,0,0,0,0
+oval,310,10,standstill,0,0,0,0
+oval,310,10,density build-up,0,0,0,0
+oval,310,10,stop and go,0,0,0,0
+oval,310,10,sudden acceleration,0,0,0,0
+oval,310,10,panic-like running,0,0,0,0
+oval,312,3,congestion,0,0,0,0
+oval,312,3,opposing flow,4,4,0,2
+oval,312,3,standstill,0,0,0,0
+oval,312,3,density build-up,0,0,0,0
+oval,312,3,stop and go,0,0,0,0
+oval,312,3,sudden acceleration,0,0,0,0
+oval,312,3,panic-like running,0,0,0,0
+oval,312,5,congestion,0,0,0,0
+oval,312,5,opposing flow,4,4,2,2
+oval,312,5,standstill,0,0,0,0
+oval,312,5,density build-up,0,0,0,0
+oval,312,5,stop and go,0,0,0,0
+oval,312,5,sudden acceleration,0,0,0,0
+oval,312,5,panic-like running,0,0,0,0
+oval,312,10,congestion,0,0,0,0
+oval,312,10,opposing flow,3,2,1,2
+oval,312,10,standstill,0,0,0,0
+oval,312,10,density build-up,0,0,0,0
+oval,312,10,stop and go,0,0,0,0
+oval,312,10,sudden acceleration,0,0,0,0
+oval,312,10,panic-like running,0,0,0,0

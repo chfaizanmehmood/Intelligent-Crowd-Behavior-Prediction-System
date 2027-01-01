@@ -1,0 +1,8 @@
+Starting crossing
+crossing 19 5402 Kaggle checks 30 max difference 0.006782292199637219
+Starting entrance
+entrance 30 2094 Kaggle checks 18 max difference 0.006181444660479096
+Starting drills
+drills 32 1381 Kaggle checks 24 max difference 0.002060904337127023
+Starting oval
+oval 38 9455 Kaggle checks 18 max difference 0.0009710443860406759

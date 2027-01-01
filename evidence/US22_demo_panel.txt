@@ -1,0 +1,4 @@
+MOT17-03 84 regular 60
+3 s raw changes 0 stable changes 0 [[8,0]]
+5 s raw changes 0 stable changes 0 [[8,0]]
+10 s raw changes 0 stable changes 0 [[8,0]]
