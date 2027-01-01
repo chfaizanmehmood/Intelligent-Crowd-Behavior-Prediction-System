@@ -21,6 +21,12 @@ def happening(frame, behaviour, steps=4):
     return bh.labels(bh.block_numbers([frame] * steps))[:, behaviour, 3, 6].all()
 
 
+@pytest.fixture(autouse=True)
+def three_behaviours(monkeypatch):
+    """simulated_training.py uses the same code with 7 behaviours; these tests are about the version with 3."""
+    monkeypatch.setattr(bf, "KINDS", 3)
+
+
 def test_congestion_needs_many_people_and_slow_walking():
     assert happening(crowd(20, .2), 0)
     assert not happening(crowd(20, 1.3), 0)      # many but walking freely

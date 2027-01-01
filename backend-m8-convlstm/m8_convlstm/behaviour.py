@@ -101,3 +101,64 @@ def labels(num: dict) -> np.ndarray:
     opposing = (num["moving"] >= OPP_PEOPLE) & (num["share"] >= OPP_SHARE)
     still = (num["people"] >= STILL_PEOPLE) & (num["speed"] <= STILL)
     return np.stack([held(congestion), held(opposing), held(still)], 1)
+
+
+# --- the other behaviours of the website, measured from positions in the same way (own definitions again) ---
+ALL = BEHAVIOURS + ("density build-up", "stop and go", "sudden acceleration", "panic-like running")
+GROW_PEOPLE, GROW = 8.0, 1.5        # density build-up: 8 or more people, and 1.5 x the number of 3 to 5 s ago (as in M6) ...
+GROW_MORE = 3.0                     # ... and at least 3 people more
+WAVE, GO, SWITCHES = 8, 0.5, 3      # stop and go: 3 changes between standing (STILL) and walking (GO, m/s) inside the last 8 s (M6: 4 s)
+JUMP, JUMP_MORE = 1.5, 0.5          # sudden acceleration: 1.5 x the speed of 1 to 3 s ago (as in M6) and 0.5 m/s faster
+RUN = 2.0                           # panic-like running: 3 or more people at 2 m/s or more on average (running, not walking)
+
+
+def mean_before(a: np.ndarray, far: int, near: int) -> np.ndarray:
+    """Mean of steps k-far .. k-near for every step k; NaN where the recording is too young."""
+    out = np.full(a.shape, np.nan, np.float32)
+    for k in range(far, len(a)): out[k] = a[k - far:k - near + 1].mean(0)
+    return out
+
+
+def more_labels(num: dict) -> np.ndarray:
+    """-> (steps, 4, 7, 14): density build-up, stop and go, sudden acceleration, panic-like running."""
+    n, s = num["people"], num["speed"]; some = n >= STILL_PEOPLE
+    with np.errstate(invalid="ignore"):
+        was, before = mean_before(n, 5 * RATE, 3 * RATE), mean_before(s, 3 * RATE, RATE); there = mean_before((n >= 1).astype(np.float32), 3 * RATE, RATE) == 1     # people were there all that time
+        grow = (n >= GROW_PEOPLE) & (n >= GROW * was) & (n >= was + GROW_MORE)
+        jump = some & there & (s >= JUMP * before) & (s >= before + JUMP_MORE)
+    state = np.zeros(n.shape, np.int8); change = np.zeros(n.shape, np.int16)        # state: -1 standing, 1 walking, 0 not known
+    for k in range(len(n)):
+        new = np.where(~some[k], 0, np.where(s[k] <= STILL, -1, np.where(s[k] >= GO, 1, state[k - 1] if k else 0)))
+        if k: old = state[k - 1]; change[k] = (new * old == -1)
+        state[k] = new
+    wave = np.stack([change[max(0, k - WAVE * RATE + 1):k + 1].sum(0) for k in range(len(n))]) >= SWITCHES
+    return np.stack([held(grow), held(wave & some), held(jump), held(some & (s >= RUN))], 1)
+
+
+def all_labels(num: dict) -> np.ndarray:
+    return np.concatenate([labels(num), more_labels(num)], 1)
+
+
+# --- the same people seen by another camera: most real cameras look at the crowd from the side, not from straight above ---
+def tilted_camera(rng: np.random.Generator):
+    """A random camera. -> function: floor positions (n, 2) in metres -> places in the picture (0..16, 0..9), NaN if behind the camera"""
+    look = np.array([rng.uniform(6, 10), rng.uniform(3.5, 5.5), 0.]); tilt, turn = np.radians(rng.uniform(30, 68)), rng.uniform(0, 2 * np.pi)     # tilt: 0 = straight down
+    far, wide = rng.uniform(12, 28), rng.uniform(9, 18)                     # metres to the middle of the picture; metres of floor across it there
+    side = np.array([np.cos(turn), np.sin(turn), 0.]); eye = look + far * np.array([*(-np.sin(tilt) * side[:2]), np.cos(tilt)]); ahead = (look - eye) / far
+    right = np.array([side[1], -side[0], 0.]); down = np.cross(ahead, right)
+    if down[2] > 0: down = -down                                           # nearer people are lower in the picture
+
+    def see(xy):
+        q = np.c_[xy, np.zeros(len(xy))] - eye; depth = q @ ahead; depth = np.where(depth > 1, depth, np.nan); f = far / wide * VIEW[0]
+        return np.c_[VIEW[0] / 2 + f * (q @ right) / depth, VIEW[1] / 2 + f * (q @ down) / depth]
+    return see
+
+
+def views(rows: np.ndarray, see=None) -> tuple[list, list]:
+    """Like moments(), for what one camera shows: places and movement in the PICTURE for the input, real speed in m/s for the label."""
+    spot = rows[:, 2:] if see is None else see(rows[:, 2:]); ok = (spot[:, 0] >= 0) & (spot[:, 0] < VIEW[0]) & (spot[:, 1] >= 0) & (spot[:, 1] < VIEW[1])
+    r, spot = rows[ok].copy(), spot[ok]
+    if not len(r): return [], []
+    new = np.r_[True, (np.diff(r[:, 0]) != 0) | (np.diff(r[:, 1]) > .5)]; r[:, 0] = np.cumsum(new)          # who leaves the picture and comes back is a new person
+    image = r.copy(); image[:, 2:] = spot; past, place = moments(image); _, floor = moments(r)
+    return past, [np.c_[a[:, :2], b[:, 2:]] for a, b in zip(place, floor)]

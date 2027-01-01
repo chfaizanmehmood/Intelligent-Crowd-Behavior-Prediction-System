@@ -12,3 +12,4 @@ output/
 data/
 tmp/
 backend-pipeline/.env
+kaggle_upload/

@@ -1,0 +1,13 @@
+M8 training with simulated crowds: deliberate faults, each must make a test fail. 2027-01-01
+(speed from the picture first slipped through; the test was made stricter and the fault run again, result below)
+the tested place is also learned from -> FAILED tests/test_simulated_training.py::test_the_tested_place_is_never_learned_from[real-0] FAILED tests/test_simulated_training.py::test_the_tested_place_is_never_learned_from[real-1] 
+centimetres read as metres -> FAILED tests/test_simulated_training.py::test_read_plain_turns_centimetres_into_metres 1 failed, 30 passed in 8.54s 
+windows run into the next recording -> FAILED tests/test_simulated_training.py::test_a_window_never_mixes_two_runs 1 failed, 30 passed in 8.59s 
+test scenes are also learned from -> FAILED tests/test_simulated_training.py::test_simulated_mode_sees_no_real_person_and_keeps_scenes_for_testing 1 failed, 30 passed in 8.77s 
+walking into an empty area counts as acceleration -> FAILED tests/test_more_behaviours.py::test_people_who_walk_into_an_empty_area_are_no_acceleration 1 failed, 30 passed in 9.84s 
+camera picture upside down -> FAILED tests/test_camera_views.py::test_near_people_are_lower_and_bigger_apart_than_far_people 1 failed, 30 passed in 9.88s 
+areas already on are scored too -> FAILED tests/test_simulated_training.py::test_judge_ignores_areas_where_it_is_already_on 1 failed, 30 passed in 9.84s 
+coming back into the picture makes a false jump -> FAILED tests/test_camera_views.py::test_coming_back_into_the_picture_gives_no_false_jump 1 failed, 30 passed in 6.59s 
+one stop counts as stop and go -> FAILED tests/test_more_behaviours.py::test_stop_and_go_needs_three_changes_in_eight_seconds 1 failed, 30 passed in 6.57s 
+no check runs kept aside on Kaggle -> FAILED tests/test_simulated_training.py::test_check_runs_are_kept_out_of_learning_with_both_their_cameras 1 failed, 30 passed in 6.60s 
+label speed taken from the picture, not metres -> FAILED tests/test_camera_views.py::test_label_speed_stays_in_metres_per_second 1 failed, 30 passed in 4.41s 

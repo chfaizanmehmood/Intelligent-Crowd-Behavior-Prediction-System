@@ -59,13 +59,13 @@ def cut(maps, y, e):
     return np.stack([maps[i - MEMORY + 1:i + 1] for i in e]), np.stack([y[e + h * bh.RATE] for h in HORIZONS], 1).astype(np.float32)
 
 
-def make_net():
+def make_net(hidden=16):
     import torch
     from torch import nn
     from m8_convlstm.model import ConvLSTMCell
 
     class Net(nn.Module):
-        def __init__(self, hidden=16):
+        def __init__(self, hidden):
             super().__init__(); self.a, self.b = ConvLSTMCell(3, hidden), ConvLSTMCell(hidden, hidden)
             self.out = nn.Sequential(nn.Conv2d(hidden + 3, 32, 3), nn.ReLU(), nn.Dropout2d(.1), nn.Conv2d(32, KINDS * len(HORIZONS), 1))   # 9x16 -> 7x14 blocks
 
@@ -75,7 +75,7 @@ def make_net():
             x = torch.cat([x[:, :, :1], x[:, :, 1:] * FLOW], 2); z = x.new_zeros(len(x), self.a.hidden, *x.shape[-2:]); s, q = (z, z), (z, z)
             for t in range(x.shape[1]): s = self.a(x[:, t], s); q = self.b(s[0], q)
             return self.out(torch.cat([q[0], x[:, -1]], 1)).view(len(x), len(HORIZONS), KINDS, 7, 14) + simple
-    return Net()
+    return Net(hidden)
 
 
 def predict(net, x, line):
@@ -117,7 +117,13 @@ def simple_numbers(x):
 def fit_simple(names, maps, y, fold):
     """Logistic regression on the numbers above, one per horizon and behaviour (trained on the same runs)."""
     import torch
-    torch.manual_seed(0); f = fold_of(names); p = [cut(maps[i], y[i], ends(len(maps[i]))[::3]) for i in range(len(names)) if f[i] != fold]; x, t = (np.concatenate(q) for q in zip(*p))
+    f = fold_of(names); p = [cut(maps[i], y[i], ends(len(maps[i]))[::3]) for i in range(len(names)) if f[i] != fold]
+    return fit_line(*(np.concatenate(q) for q in zip(*p)))
+
+
+def fit_line(x, t):
+    import torch
+    torch.manual_seed(0)
     a = simple_numbers(x).reshape(-1, 12); m, s = a.mean(0), a.std(0) + 1e-6; a = torch.from_numpy((a - m) / s).float(); t = torch.from_numpy(t.transpose(0, 3, 4, 1, 2).reshape(-1, KINDS * len(HORIZONS)))
     line = torch.nn.Linear(12, KINDS * len(HORIZONS)); opt = torch.optim.LBFGS(line.parameters(), max_iter=80)
     def step(): opt.zero_grad(); l = torch.nn.functional.binary_cross_entropy_with_logits(line(a), t); l.backward(); return l
