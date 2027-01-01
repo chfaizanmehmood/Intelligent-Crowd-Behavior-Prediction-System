@@ -1,0 +1,18 @@
+cb85b73c5c8146c694b175ad90dc1be2 convlstm_h32-32_s0.pt {
+  warning_threshold: 0.3,
+  danger_threshold: 0.6,
+  rise_steps: 3,
+  fall_steps: 5
+}
+8 18 [ 0.08953, 0.01165, 0.31443, 0.00342 ]
+8.6 18.6 [ 0.0999, 0.01486, 0.35218, 0.00344 ]
+{ n: 57, miss: 29, low: 24, raw: 6, legacy: 28 }
+3fc3b0ba443f4059b0a7bf7d7bcfd603 convlstm_h32-32_s0.pt {
+  warning_threshold: 0.3,
+  danger_threshold: 0.6,
+  rise_steps: 3,
+  fall_steps: 5
+}
+72 82 [ 0.06425, 0.00311, 0.14033, 0.00231 ]
+72.6 82.6 [ 0.0578, 0.00427, 0.07472, 0.00148 ]
+{ n: 9, miss: 8, low: 8, raw: 0, legacy: 0 }

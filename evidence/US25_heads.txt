@@ -1,0 +1,2 @@
+scale 1.0 frames 40 marked mean 30.2 head estimates mean 10.825 MAE 19.375
+scale 0.5 frames 40 marked mean 30.2 head estimates mean 11.7 MAE 18.5

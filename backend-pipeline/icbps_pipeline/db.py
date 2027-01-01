@@ -81,6 +81,13 @@ class Prediction(Base):
     level_now: Mapped[str] = mapped_column(String(10))       # Safe | Warning | Dangerous
 
 
+class BehaviourForecast(Base):
+    """Latest completed behaviour forecast, kept separate from current panic scores."""
+    __tablename__ = "behaviour_forecasts"
+    video_id: Mapped[str] = mapped_column(ForeignKey("videos.video_id", ondelete="CASCADE"), primary_key=True)
+    payload: Mapped[str] = mapped_column(Text)
+
+
 class Alert(Base):
     __tablename__ = "alerts"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -249,7 +256,17 @@ def ensure_video(db: Session, video_id: str, filename: str, username: str | None
 def save_analysis(db: Session, video_id: str, filename: str, result: dict, only_if_missing: bool = False) -> bool:
     """Store a finished live analysis: CrowdMetrics, Prediction and Alert rows (replaces an earlier run)."""
     video = ensure_video(db, video_id, filename)
+    forecast = result.get("forecast")
+    existing = db.get(BehaviourForecast, video_id)
+    if forecast and forecast.get("rows") and not forecast.get("error"):
+        if existing is None:
+            db.add(BehaviourForecast(video_id=video_id, payload=json.dumps(forecast, allow_nan=False)))
+        elif not only_if_missing:
+            existing.payload = json.dumps(forecast, allow_nan=False)
+    elif existing is not None and not only_if_missing:
+        db.delete(existing)
     if only_if_missing and db.scalar(select(func.count(CrowdMetric.id)).where(CrowdMetric.video_id == video_id)):
+        db.commit()
         return False
     for table in (CrowdMetric, Prediction, Alert, BehaviourEvent):
         db.execute(delete(table).where(table.video_id == video_id))
@@ -273,7 +290,7 @@ def save_analysis(db: Session, video_id: str, filename: str, result: dict, only_
 def delete_video_rows(db: Session, video_id: str, filename: str) -> None:
     """Remove a video and everything stored about it (the caller commits). The activity log keeps its lines; they get
     the file name in place of the id, which would mean nothing once the video is gone."""
-    for table in (CrowdMetric, Prediction, Alert, AlertResponse, PhoneMessage, BehaviourEvent):
+    for table in (CrowdMetric, Prediction, Alert, AlertResponse, PhoneMessage, BehaviourEvent, BehaviourForecast):
         db.execute(delete(table).where(table.video_id == video_id))
     db.execute(delete(Video).where(Video.video_id == video_id))
     db.execute(update(ActivityLog).where(ActivityLog.detail == video_id).values(detail=filename[:500]))

@@ -1,5 +1,7 @@
 """Behaviour forecasts for recorded video. The original M9/M10 alert stream stays independent."""
 import logging
+import json
+from icbps_pipeline import db as dbm
 from threading import Lock
 
 from fastapi import APIRouter, HTTPException
@@ -43,7 +45,7 @@ class ForecastSession:
         return {**info, "error": self.error, "rows": self.rows.copy()}
 
 
-def create_forecast_router(settings):
+def create_forecast_router(settings, session_factory=None):
     """Recompute from validated saved M4-M6 inputs without modifying prior analysis files."""
     router = APIRouter(prefix="/api", tags=["Behaviour forecast"])
     busy = Lock()
@@ -67,7 +69,13 @@ def create_forecast_router(settings):
                     raise HTTPException(503, detail={"error": "forecast_unavailable", "message": session.error})
                 if row:
                     session.rows.append(row)
-            return {"videoId": video_id, **session.result()}
+            result = session.result()
+            if session_factory and result["rows"]:
+                with session_factory() as db:
+                    if db.get(dbm.Video, video_id):
+                        db.merge(dbm.BehaviourForecast(video_id=video_id, payload=json.dumps(result, allow_nan=False)))
+                        db.commit()
+            return {"videoId": video_id, **result}
         except (builder.FeatureError, KeyError, TypeError, ValueError) as err:
             raise HTTPException(409, detail={"error": "analysis_required",
                                              "message": "Run video analysis before forecasting."}) from err

@@ -111,6 +111,11 @@ def create_live_router(settings: Settings, detector=None, model_path: Path | Non
         data = saved_result(video_path)
         if data is None:
             raise HTTPException(404, detail={"error": "not_started", "message": "start the analysis first"})
+        if session_factory and not (data.get("forecast") or {}).get("rows"):
+            with session_factory() as db:
+                saved = db.get(dbm.BehaviourForecast, video_id)
+                if saved:
+                    data["forecast"] = json.loads(saved.payload)
         data["steps"], data["from"] = data["steps"][since:], since
         return data
 
