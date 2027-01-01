@@ -8,6 +8,8 @@ from typing import Protocol
 
 import numpy as np
 
+from .config import DetectionSettings
+
 PERSON_CLASS_ID = 0
 
 
@@ -58,7 +60,7 @@ def boxes_to_detections(xyxy, confidences, class_ids, width: int, height: int,
 class YoloPersonDetector:
     """Ultralytics YOLOv8 wrapper. The model loads lazily on the first detect() call."""
 
-    def __init__(self, weights: Path | str, confidence: float = 0.25, iou: float = 0.45,
+    def __init__(self, weights: Path | str, confidence: float = DetectionSettings.confidence, iou: float = 0.45,
                  imgsz: int = 640, device: str = "cpu", max_detections: int = 1000) -> None:
         if not 0.0 <= confidence <= 1.0:
             raise ValueError("confidence must be between 0 and 1")

@@ -1,6 +1,6 @@
 # ICBPS M3: YOLOv8 person detection
 
-Detects people (COCO class 0) in an uploaded video using YOLOv8n on CPU, with a 0.25
+Detects people (COCO class 0) in an uploaded video using YOLOv8n on CPU, with a 0.15
 confidence threshold. Reuses the M1/M2 backend (`../icbps-backend-m1-m2`) for video lookup
 (`find_video`), validation (`read_video_info`) and frame sampling (`iter_frames`).
 It is served by the same FastAPI app.

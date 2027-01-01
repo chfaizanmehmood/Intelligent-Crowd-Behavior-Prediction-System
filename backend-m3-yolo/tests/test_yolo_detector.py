@@ -7,11 +7,11 @@ from m3_yolo.config import DetectionSettings
 from m3_yolo.detector import DetectorUnavailableError, YoloPersonDetector, boxes_to_detections
 
 
-def test_defaults_are_yolov8n_on_cpu_at_025():
+def test_defaults_are_yolov8n_on_cpu_at_015():
     s = DetectionSettings()
     assert s.weights.name == "yolov8n.pt"
     assert s.device == "cpu"
-    assert s.confidence == 0.25
+    assert s.confidence == 0.15
 
 
 def test_boxes_to_detections_keeps_only_confident_people():
@@ -38,7 +38,7 @@ def test_yolo_wrapper_with_mocked_inference(mock_ultralytics, tmp_path):
     assert mock_ultralytics["init"] == [str(weights)]  # model loaded once, lazily
     kwargs = mock_ultralytics["predict"][0]
     assert kwargs["classes"] == [0]
-    assert kwargs["conf"] == 0.25
+    assert kwargs["conf"] == 0.15
     assert kwargs["device"] == "cpu"
     assert kwargs["source"] is image
     assert not weights.exists()  # nothing downloaded
@@ -59,3 +59,11 @@ def test_missing_ultralytics_raises_clear_error(monkeypatch, tmp_path):
 def test_invalid_thresholds_rejected(kwargs, tmp_path):
     with pytest.raises(ValueError):
         YoloPersonDetector(tmp_path / "w.pt", **kwargs)
+
+def test_new_threshold_and_explicit_override(tmp_path):
+    weights = tmp_path / 'weights.pt'
+    assert YoloPersonDetector(weights).confidence == DetectionSettings().confidence
+    assert YoloPersonDetector(weights, confidence=.25).confidence == .25
+    boxes = [[1, 1, 8, 8]] * 3
+    result = boxes_to_detections(boxes, [.14, .15, .16], [0, 0, 0], 10, 10, DetectionSettings().confidence)
+    assert [d.confidence for d in result] == [.15, .16]

@@ -11,7 +11,7 @@ M3_ROOT = Path(__file__).resolve().parent.parent  # backend-m3-yolo/
 class DetectionSettings:
     # YOLOv8 nano weights. Downloaded here by Ultralytics on first real use only.
     weights: Path = M3_ROOT / "models" / "yolov8n.pt"
-    confidence: float = 0.25
+    confidence: float = 0.15
     iou: float = 0.45
     imgsz: int = 640
     device: str = "cpu"

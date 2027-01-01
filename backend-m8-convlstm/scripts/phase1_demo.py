@@ -24,7 +24,7 @@ def main():
     clip = sys.argv[1] if len(sys.argv) > 1 else 'MOT17-03'
     (ROOT / 'tmp/phase1').mkdir(exist_ok=True)
     video = ROOT / 'data/phase1_demo' / (clip + '.mp4')
-    detector = YoloPersonDetector(ROOT / 'backend-m3-yolo/models/yolov8n.pt')
+    detector = YoloPersonDetector(ROOT / 'backend-m3-yolo/models/yolov8n.pt', confidence=.25)  # Phase 1 baseline
     # Disable the independent panic model by keeping its window beyond this clip.
     session = ForecastOnly('demo', video, 0, detector, (None, None, None), '', window=sys.maxsize)
     session._run()
