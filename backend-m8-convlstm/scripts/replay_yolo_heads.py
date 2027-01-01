@@ -6,9 +6,9 @@ from phase1_demo import ForecastOnly, ROOT, YoloPersonDetector
 
 
 def main():
-    if len(sys.argv) != 3:
-        raise SystemExit('Usage: replay_yolo_heads.py CHECKPOINT VIDEO')
-    weights, video = map(Path, sys.argv[1:])
+    if len(sys.argv) not in (3, 4):
+        raise SystemExit('Usage: replay_yolo_heads.py CHECKPOINT VIDEO [OUTPUT_JSON]')
+    weights, video = map(Path, sys.argv[1:3])
     if not weights.is_file() or not video.is_file():
         raise SystemExit('Provide existing checkpoint and video files')
     torch.set_num_threads(2)
@@ -24,7 +24,8 @@ def main():
     rows = result['rows']
     print('Forecasts',len(rows),'regular',sum(bool(r['peaks']) and not r['provisional'] for r in rows))
     import json
-    with (ROOT/'tmp/us26_head_forecast.json').open('x') as f:
+    output = Path(sys.argv[3]) if len(sys.argv) == 4 else ROOT/'tmp/us26_head_forecast.json'
+    with output.open('x') as f:
         json.dump(result,f)
 
 

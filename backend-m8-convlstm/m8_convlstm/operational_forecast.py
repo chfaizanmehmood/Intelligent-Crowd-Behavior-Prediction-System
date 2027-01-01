@@ -46,7 +46,14 @@ class Predictor:
 
 @lru_cache(maxsize=2)
 def load_forecast(path=DEFAULT_BUNDLE):
-    return Predictor(torch.load(path, map_location="cpu", weights_only=True))
+    model = Predictor(torch.load(path, map_location="cpu", weights_only=True))
+    readout = Path(path).with_suffix(".current.pt")
+    model.current = None
+    if readout.is_file():
+        model.current = torch.nn.Linear(len(HORIZONS) * len(ALL), len(SUPPORTED))
+        model.current.load_state_dict(torch.load(readout, map_location="cpu", weights_only=True))
+        model.current.eval()
+    return model
 
 
 def peaks(scores, counts, minimum=None):
@@ -102,6 +109,13 @@ class Stream:
         if len(self.window) < self.model.memory:
             return None
         scores, counts = self.model.predict(np.stack(self.window)[None])
+        current = getattr(self.model, "current", None)
+        if current is not None:
+            with torch.inference_mode():
+                inputs = scores[0].transpose(2, 3, 0, 1).reshape(*scores.shape[-2:], -1)
+                now = current(torch.from_numpy(inputs)).sigmoid().numpy().transpose(2, 0, 1)
+            now = np.pad(now, ((0, len(ALL)-len(SUPPORTED)), (0, 0), (0, 0)))
+            scores = np.concatenate([scores, now[None, None]], axis=1)
         maximum = float(counts[0].max())
         minimum = MIN_COUNT if maximum >= MIN_COUNT else PREVIEW_COUNT
         return {"timeS": round(float(seconds), 3), "peaks": peaks(scores[0], counts[0], minimum),
@@ -109,6 +123,6 @@ class Stream:
 
     def describe(self):
         return {"model": self.model.name, "historyS": self.model.memory / RATE,
-                "horizonsS": list(HORIZONS), "labels": list(SUPPORTED),
+                "horizonsS": list(HORIZONS) + ([0] if getattr(self.model, "current", None) is not None else []), "labels": list(SUPPORTED),
                 "grid": {"width": GRID[1] // POOL, "height": GRID[0] // POOL, "block": BLOCK},
                 "minimumPeople": MIN_COUNT, "previewMinimum": PREVIEW_COUNT, "experimental": True}

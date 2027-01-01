@@ -1,0 +1,5 @@
+15 4161 211438
+congestion 0.955 0.955
+opposing flow 0.835 0.827
+standstill 0.972 0.458
+density build-up 0.78 0.279

@@ -1,5 +1,4 @@
 import { display } from '../display';
-import { operatorForecast } from '../operatorForecast';
 import { useState } from 'react';
 import { forecastSaved, type Forecast } from '../api';
 import { lastAtOrBefore } from '../crowd';
@@ -9,7 +8,7 @@ import { stableForecast } from '../forecastLevel';
 import { Choice } from './form';
 
 /** Follow playback, including seeks. Never show the next forecast before its source frame. */
-export function ForecastPanel({ videoId, live, at, current }: { videoId: string; live: Live; at: number; current: number | null }) {
+export function ForecastPanel({ videoId, live, at }: { videoId: string; live: Live; at: number }) {
   const [saved, setSaved] = useState<Forecast>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -25,9 +24,11 @@ export function ForecastPanel({ videoId, live, at, current }: { videoId: string;
   const row = info?.rows[lastAtOrBefore(info.rows.map(r => r.timeS), at)];
   const h = info?.horizonsS.indexOf(Number(ahead)) ?? -1;
   const fresh = row && at - row.timeS <= 1;
-  const limits = live.risk?.riskConfig;
-  const result = info && fresh ? stableForecast(info.rows, at, h, limits, info.labels) : null;
-  const prediction = operatorForecast(result?.level, current, !!row?.provisional);
+  const limits = live.risk?.riskConfig ?? { warning_threshold: 0.30, danger_threshold: 0.60 };
+  const now = info?.horizonsS.indexOf(0) ?? -1;
+  const result = info && fresh ? stableForecast(info.rows, at, h, limits, info.labels, true) : null;
+  const current = info && fresh ? stableForecast(info.rows, at, now, limits, info.labels, true) : null;
+  const visible = (level: number | null | undefined) => row?.provisional && level === 0 ? null : level ?? null;
   const end = live.steps[live.steps.length - 1]?.timeS ?? 0;
   const history = info?.historyS ?? 8;
   const badge = (label: string, level: number | null, waiting: string) => (
@@ -38,14 +39,14 @@ export function ForecastPanel({ videoId, live, at, current }: { videoId: string;
   );
   return <Card>
     <div className="space-y-3">
-      {badge('Current status', current, live.status === 'done' && !live.risk ? 'Unavailable' : 'Observing movement…')}
+      {badge('Current status', visible(current?.level), at < history ? 'Watching movement…' : 'Not enough information')}
       <Choice label="Forecast horizon" value={ahead} onChange={setAhead}
-        options={(info?.horizonsS ?? [3, 5, 10]).map(s => ({ value: String(s), label: '+' + s + ' s' }))} />
-      {badge('In ' + ahead + ' seconds', prediction.level,
-        prediction.message || (result?.rising ? 'Checking movement…' : !info ? error || 'Prediction unavailable' :
+        options={(info?.horizonsS ?? [3, 5, 10]).filter(s => s > 0).map(s => ({ value: String(s), label: '+' + s + ' s' }))} />
+      {badge('In ' + ahead + ' seconds', visible(result?.level),
+        (result?.rising ? 'Checking movement…' : !info ? error || 'Prediction unavailable' :
         live.status === 'done' && end < history ? 'Recording too short' :
         at < history ? 'Watching movement…' : 'Not enough information'))}
-      {(!info || !info.previewMinimum) && live.status === 'done' && <button type="button" disabled={busy} onClick={load}
+      {(!info || now < 0) && live.status === 'done' && <button type="button" disabled={busy} onClick={load}
         className="w-full rounded-xl bg-accent px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">
         {busy ? 'Calculating…' : info ? 'Refresh forecasts' : 'Calculate forecasts'}
       </button>}

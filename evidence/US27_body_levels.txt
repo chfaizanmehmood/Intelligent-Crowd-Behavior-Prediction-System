@@ -1,0 +1,4 @@
+tmp/us27_body_forecast.json 0 Safe/Warning/Dangerous/Unavailable [ 48, 0, 0, 159 ]
+tmp/us27_body_forecast.json 3 Safe/Warning/Dangerous/Unavailable [ 42, 12, 0, 153 ]
+tmp/us27_body_forecast.json 5 Safe/Warning/Dangerous/Unavailable [ 19, 82, 0, 106 ]
+tmp/us27_body_forecast.json 10 Safe/Warning/Dangerous/Unavailable [ 16, 99, 0, 92 ]

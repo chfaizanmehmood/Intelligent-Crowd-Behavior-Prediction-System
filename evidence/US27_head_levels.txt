@@ -1,0 +1,4 @@
+tmp/us27_head_forecast.json 0 Safe/Warning/Dangerous/Unavailable [ 12, 178, 0, 17 ]
+tmp/us27_head_forecast.json 3 Safe/Warning/Dangerous/Unavailable [ 2, 198, 0, 7 ]
+tmp/us27_head_forecast.json 5 Safe/Warning/Dangerous/Unavailable [ 1, 200, 0, 6 ]
+tmp/us27_head_forecast.json 10 Safe/Warning/Dangerous/Unavailable [ 2, 200, 0, 5 ]

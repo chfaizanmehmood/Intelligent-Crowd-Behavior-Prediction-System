@@ -18,7 +18,7 @@ npm.cmd ci
 npm.cmd run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open http://127.0.0.1:5173 and sign in with a local account created by the setup script. The first detector run may require internet access for Ultralytics to retrieve YOLOv8n. Bring your demo recording separately. The evaluation branch includes the two ICBPS ConvLSTM checkpoints. It uses a new local PostgreSQL database and local credentials.
+Open http://127.0.0.1:5173 and sign in with a local account created by the setup script. The first detector run may require internet access for Ultralytics to retrieve YOLOv8n. Bring your demo recording separately. The evaluation branch includes the ICBPS ConvLSTM checkpoints and current-time readout. It uses a new local PostgreSQL database and local credentials.
 
-The current meter and the future behaviour forecast use different trained targets. Use the demo to show the pipeline and the prediction interface. Forecasts are experimental.
+The prediction panel uses the same behaviour criteria for Current status and the three future horizons. Recalculate forecasts for recordings saved before the current-time readout was added. The separate panic alert history uses its original model. The new levels are experimental and do not issue automatic alerts.
 

@@ -93,3 +93,18 @@ def test_coverage_fallback(maximum, preview, shown):
     assert row["provisional"] == preview and bool(row["peaks"]) == shown
     if shown:
         assert row["peaks"][0][2]["score"] == .42
+
+def test_optional_current_readout_preserves_future_channels():
+    class WithCurrent(Probe):
+        current = torch.nn.Linear(21, 4)
+        def predict(self, x):
+            return np.full((1, 3, 7, 7, 14), .2, np.float32), np.full((1, 7, 14), 6, np.float32)
+
+    stream = op.Stream(WithCurrent())
+    step = np.zeros((3, 18, 32), dtype=np.float32)
+    row = None
+    for i in range(1, 17):
+        row = stream.push(i / 2, step)
+    assert stream.describe()["horizonsS"] == [3, 5, 10, 0]
+    assert row["peaks"][0][0]["score"] == .2
+    assert len(row["peaks"][0]) == 4

@@ -27,3 +27,14 @@ assert.equal(run([.7,.7,.7],2.1),null);
 assert.deepEqual(run([.1,.7,.7,.7],0),run([.1]));
 assert.equal(stableForecast([...rows([.7,.7,.7]),{...rows([.1])[0],timeS:4}],4,0,limits,labels).level,0);
 console.log('Passed standstill, escalation, sustained release, hysteresis, missing data, gaps and seek tests');
+
+const sharedLabels = ['congestion','opposing flow','standstill','density build-up'];
+const sharedRow = (timeS, otherX, otherScore) => ({
+  timeS, peaks: [[{score:.95,x:1,y:0}], [{score:otherScore,x:otherX,y:0}],
+                 [{score:.99,x:1,y:0}], [{score:.1,x:1,y:0}]]
+});
+for (const [x,s,expected] of [[1,.2,1],[8,.8,1],[2,.8,2]]) {
+  const trace = [0,.5,1].map(t => sharedRow(t,x,s));
+  assert.equal(stableForecast(trace,1,0,limits,sharedLabels,true).level,expected);
+}
+console.log('Passed isolated congestion and overlapping risk evidence checks');

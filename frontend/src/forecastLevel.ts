@@ -21,7 +21,7 @@ export function forecastLevel(peaks: Peak[][] | undefined, horizon: number, limi
 // Independent thresholds let Warning confirm even if scores straddle Dangerous.
 // Replay in video time so seeking and playback speed cannot change a decision.
 export function stableForecast(rows: { timeS: number; peaks: Peak[][] }[], at: number,
-    horizon: number, limits: Limits | undefined, labels: string[]) {
+    horizon: number, limits: Limits | undefined, labels: string[], shared = false) {
   if (!limits) return null;
   const gates = [limits.warning_threshold, limits.danger_threshold].map(threshold => ({
     threshold, active: false, since: null as number | null,
@@ -36,8 +36,25 @@ export function stableForecast(rows: { timeS: number; peaks: Peak[][] }[], at: n
     }
     previous = row.timeS;
     if (!raw) continue;
-    for (const gate of gates) {
-      const changing = gate.active ? raw.peak.score < 0.8 * gate.threshold : raw.peak.score >= gate.threshold;
+    let dangerScore = raw.peak.score;
+    if (shared) {
+      // Require corroborating signals in overlapping neighbourhoods.
+      const points = labels.flatMap((label, i) =>
+        ['congestion', 'opposing flow', 'density build-up'].includes(label) ? [row.peaks[i][horizon]] : []);
+      dangerScore = 0;
+      for (let i = 0; i < points.length; i++) {
+        for (const other of points.slice(i + 1)) {
+          const point = points[i];
+          if (Math.abs(point.x - other.x) < 3 && Math.abs(point.y - other.y) < 3) {
+            dangerScore = Math.max(dangerScore, Math.min(point.score, other.score));
+          }
+        }
+      }
+      if (dangerScore < limits.danger_threshold && raw.level === 2) raw.level = 1;
+    }
+    for (const [i, gate] of gates.entries()) {
+      const score = i === 1 ? dangerScore : raw.peak.score;
+      const changing = gate.active ? score < 0.8 * gate.threshold : score >= gate.threshold;
       if (!changing) { gate.since = null; continue; }
       gate.since ??= previous;
       if (previous - gate.since >= (gate.active ? 5 : 1) - 1e-6) {

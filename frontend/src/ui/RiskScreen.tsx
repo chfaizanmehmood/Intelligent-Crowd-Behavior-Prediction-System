@@ -42,10 +42,10 @@ export function RiskScreen({ videoId, live, watch, goUpload }: { videoId: string
     <Page title={TITLE} subtitle={watch.video ? `${shortName(watch.video.originalFilename, 60)} · ${seconds(watch.video.durationSeconds)}` : 'How dangerous it is and what to do'}>
       <FewPeople live={live} average={live.steps.reduce((a, s) => a + s.count, 0) / live.steps.length} />
       <div className="grid items-start gap-6 xl:grid-cols-[1fr_330px]">
-        <Player videoId={videoId} live={live} step={m.step} at={m.k} setAt={watch.setAt} playing={watch.playing} setPlaying={watch.setPlaying} risk={{ level: m.now, alerts }} />
+        <Player videoId={videoId} live={live} step={m.step} at={m.k} setAt={watch.setAt} playing={watch.playing} setPlaying={watch.setPlaying} risk={{ level: null, alerts }} />
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-1">
-          <ForecastPanel key={videoId} videoId={videoId} live={live} at={m.step.timeS} current={m.now} />
-          <Card title="What to do">
+          <ForecastPanel key={videoId} videoId={videoId} live={live} at={m.step.timeS} />
+          <Card title="Panic alert guidance">
             <ul className="space-y-3 text-sm">{(m.now === null ? ["Observing movement before assessing risk."] : adviceFor(m.now, m.now, m.busiest)).map(a => <li key={a} className="flex gap-3"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{a}</li>)}</ul>
             {danger && (phone.enabled || phone.sentAt(danger)) && <div className="mt-5"><PhoneButton alert={danger} phone={phone} wide /></div>}
             <p className="mt-4 border-t border-line pt-3 text-xs text-muted">General steps. Your site's own safety plan comes first.</p>
@@ -75,7 +75,7 @@ export function RiskScreen({ videoId, live, watch, goUpload }: { videoId: string
             lines={[{ name: 'Level at that moment', color: '#0ea5e9', values: risk.score.map(s => s[0]) }, { name: 'Panic outlook · 1–5 s', color: '#8291ad', dashed: true, values: risk.score.map(nextScore) }]} />
         </Card>
         <div className="grid gap-6 lg:grid-cols-2">
-          <Card title="Time at each level">
+          <Card title="Time at each panic alert level">
             <div className="flex h-4 overflow-hidden rounded-full">{at.map((n, k) => n > 0 && <span key={k} style={{ flex: n, background: LEVEL_COLOR[k] }} />)}</div>
             <ul className="mt-5 space-y-3 text-sm">{LEVELS.map((l, k) => <li key={l} className="flex items-center gap-3"><LevelBadge level={k} /><span className="ml-auto tabular-nums text-muted">{seconds(at[k] * stepS)}</span><span className="w-12 text-right font-semibold tabular-nums">{Math.round(at[k] / Math.max(now.length, 1) * 100)}%</span></li>)}</ul>
           </Card>
