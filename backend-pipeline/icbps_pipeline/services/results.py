@@ -15,11 +15,7 @@ from m7_features.services.builder import MANIFEST_NAME
 from icbps_pipeline.services.orchestrator import MISSING, Stage
 from icbps_pipeline.services.stages import read_json
 
-NOT_YET_IMPLEMENTED = {
-    "prediction": "not yet implemented (M8, ConvLSTM)",
-    "risk_classification": "not yet implemented (M9)",
-    "alerts": "not yet implemented (M10)",
-}
+# Keep the legacy response key for existing clients. Risk and forecasts have dedicated routes.
 
 
 def _try(path: Path, extract):
@@ -65,8 +61,8 @@ def build_results(video_path: Path, video_id: str, stages: list[Stage], processi
         "video": video,
         "detection": detection,
         "personCounts": per_frame,
-        "personCountNote": "YOLOv8 detection counts; accuracy not measured.",
+        "personCountNote": "YOLOv8 estimates can miss people in dense crowds.",
         "behaviour": behaviour,
         "features": features,
-        "notYetImplemented": NOT_YET_IMPLEMENTED,
+        "notYetImplemented": {},
     }

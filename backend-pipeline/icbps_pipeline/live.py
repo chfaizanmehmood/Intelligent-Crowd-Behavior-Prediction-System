@@ -27,6 +27,7 @@ import cv2
 import numpy as np
 
 from app.services.frame_extraction import iter_frames
+from icbps_pipeline.forecast_api import ForecastSession
 from icbps_pipeline.risk_api import NOTES, RISK_NAME, risk_dir
 from icbps_pipeline.services.orchestrator import CURRENT
 from icbps_pipeline.services.stages import build_stages, read_json
@@ -80,6 +81,7 @@ class LiveAnalysis:
         self.detector, self.model, self.model_name, self.window = detector, model, model_name, window
         self.provider, self.on_done = config_provider, on_done
         self.behaviour: dict | None = None
+        self.forecast = ForecastSession()
         self.lock = threading.Lock()
         self.status, self.error = "starting", None
         self.steps: list[dict] = []          # per step: frameIndex, timeS, count, boxes, density
@@ -140,8 +142,12 @@ class LiveAnalysis:
                 self.features.append(step)
                 if len(self.features) >= self.window:
                     _, p = predict_probabilities(net, np.stack(self.features[-self.window:]), mean, std, self.window)
-                    self.probs.append(p[0])
+                forecast = self.forecast.push(row["timeS"], step)
                 with self.lock:
+                    if forecast:
+                        self.forecast.rows.append(forecast)
+                    if len(self.features) >= self.window:
+                        self.probs.append(p[0])
                     self.frame_size = {"width": int(w), "height": int(h)}
                     self.steps.append(row)
                     self.status = "running"
@@ -193,10 +199,12 @@ class LiveAnalysis:
 
     def snapshot(self, since: int = 0) -> dict:
         risk = self.risk_so_far()
+        grid = AnalysisConfig()
         with self.lock:
             return {"videoId": self.video_id, "status": self.status, "error": self.error,
                     "processedSteps": len(self.steps), "totalSteps": self.total_steps, "from": since,
-                    "frameSize": self.frame_size, "grid": {"width": 32, "height": 18},
+                    "frameSize": self.frame_size, "grid": {"width": grid.grid_width, "height": grid.grid_height},
+                    "forecast": self.forecast.result(),
                     "processingSeconds": self.finished_after_s, "steps": self.steps[since:], "risk": risk,
                     "behaviour": self.behaviour}
 

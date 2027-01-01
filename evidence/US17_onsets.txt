@@ -1,0 +1,18 @@
+Checkpoint large_8s_real_corridor.pt threshold 0.5 horizon 5 seconds
+Staged overhead video maps from the specialised head detector. No YOLO or ordinary CCTV.
+bi_corr_400_a_01 windows 171
+bi_corr_400_a_02 windows 270
+bi_corr_400_a_04 windows 312
+bi_corr_400_b_01 windows 138
+bi_corr_400_b_02 windows 172
+bi_corr_400_b_03 windows 245
+bi_corr_400_b_04 windows 365
+bi_corr_400_b_05 windows 331
+bi_corr_400_b_06 windows 483
+bi_corr_400_b_07 windows 311
+bi_corr_400_b_08 windows 446
+bi_corr_400_b_10 windows 401
+congestion onsets 12 warned 7 missed 5 median lead (s) 3.0 false episodes 20 per evaluated minute 0.681
+opposing flow onsets 3 warned 3 missed 0 median lead (s) 0.5 false episodes 2 per evaluated minute 0.068
+standstill onsets 53 warned 25 missed 28 median lead (s) 1.5 false episodes 47 per evaluated minute 1.6
+density build-up onsets 176 warned 1 missed 175 median lead (s) 1.0 false episodes 0 per evaluated minute 0.0

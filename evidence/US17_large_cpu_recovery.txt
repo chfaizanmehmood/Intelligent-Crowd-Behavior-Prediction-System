@@ -1,0 +1,6 @@
+Recovering large, 8 s | real | corridor
+Logistic fit seconds 25.34
+Unseen windows 4167 seconds 234.56
+5 s AUC (CPU, Kaggle) 0.8252994677392338 0.8258204875750634 max absolute gap (AUC, AP) [0.00481089 0.00200599]
+Check AUC (CPU, Kaggle) 0.8901359599242238 0.8901557653459831 max absolute gap (AUC, AP) [0.00260818 0.00186252]
+Saved verified fold large_8s_real_corridor

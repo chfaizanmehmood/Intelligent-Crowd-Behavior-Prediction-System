@@ -107,8 +107,7 @@ def test_combined_results_shape(client, video_id):
     assert body["behaviour"]["summary"]["flow_steps"] == 14
     assert body["features"]["shapes"]["features"] == [14, 3, 18, 32]
     assert body["features"]["windows"] == 7
-    assert set(body["notYetImplemented"]) == {"prediction", "risk_classification", "alerts"}
-    assert all("not yet implemented" in v for v in body["notYetImplemented"].values())
+    assert body["notYetImplemented"] == {}
     # No risk level or prediction is reported anywhere else.
     rest = json.dumps({k: v for k, v in body.items() if k != "notYetImplemented"}).lower()
     for word in ("warning", "dangerous", '"safe"', "predict", "risk_level"):

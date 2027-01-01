@@ -56,6 +56,7 @@ for _name in ("backend-m8-convlstm", "backend-m9-risk", "backend-m10-alerts"):
 from icbps_pipeline.risk_api import create_risk_router  # noqa: E402
 from icbps_pipeline.playback_api import create_playback_router  # noqa: E402
 from icbps_pipeline.live_api import create_live_router  # noqa: E402
+from icbps_pipeline.forecast_api import create_forecast_router  # noqa: E402
 from app.services.video_storage import store_video
 from app.services.video_validation import (
     EmptyFileError,
@@ -149,6 +150,7 @@ def create_app(settings: Settings | None = None, detector=None, accounts=None) -
         app.include_router(create_phone_router(settings, session_factory, live_jobs))
     app.include_router(create_risk_router(settings, config_provider=provider))
     app.include_router(create_playback_router(settings))
+    app.include_router(create_forecast_router(settings))
     app.include_router(create_live_router(settings, detector, config_provider=provider,
                                           session_factory=accounts[0] if accounts else None, jobs=live_jobs))
 

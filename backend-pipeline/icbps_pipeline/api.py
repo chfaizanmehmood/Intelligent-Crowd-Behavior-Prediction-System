@@ -16,7 +16,7 @@ from m4_density.shared_config import AnalysisConfig, FeatureConfig, FlowConfig
 from m6_abnormal.config import BehaviourConfig
 from icbps_pipeline.services.orchestrator import (AlreadyRunningError, Stage, StageFailedError,
                                                   is_running, run_stages, video_lock)
-from icbps_pipeline.services.results import NOT_YET_IMPLEMENTED, build_results
+from icbps_pipeline.services.results import build_results
 from icbps_pipeline.services.stages import build_stages
 
 
@@ -54,7 +54,7 @@ def create_pipeline_router(
                              "finishes.\n\nErrors: `404 video_not_found`, `409 already_running`, "
                              "`422`/`503`/`500 stage_failed` (the body has `failedStage`, "
                              "`causeCode` and the step list; earlier results stay saved).\n\n"
-                             "No prediction or Safe/Warning/Dangerous result exists yet.")
+                             "Use POST /api/predict-risk/{video_id} or /api/forecast/{video_id} next.")
     def analyze_video(video_id: str,
                       force: bool = Query(False, description="Recompute every stage")) -> dict:
         video_path = _video_or_404(video_id)
@@ -71,13 +71,13 @@ def create_pipeline_router(
                 "causeCode": err.cause_code, "stages": err.steps})
         return {"videoId": video_id, "status": "completed", "force": force,
                 "totalSeconds": round(time.perf_counter() - started, 3), "stages": steps,
-                "resultsUrl": f"/api/results/{video_id}", "notYetImplemented": NOT_YET_IMPLEMENTED}
+                "resultsUrl": f"/api/results/{video_id}", "notYetImplemented": {}}
 
     @router.get("/results/{video_id}", summary="All saved results for a video, combined",
                 description="Reads the saved outputs only. Sections that do not exist are `null`; "
                             "`stages` says which exist and whether each is current or stale. "
-                            "Prediction, risk classification and alerts are **not yet "
-                            "implemented**.\n\nErrors: `404 video_not_found`.")
+                            "Risk and alerts are available at /api/risk/{video_id}. "
+                            "Use POST /api/forecast/{video_id} for behaviour forecasts.\n\nErrors: `404 video_not_found`.")
     def get_results(video_id: str) -> dict:
         video_path = _video_or_404(video_id)
         return build_results(video_path, video_id, factory(video_path, video_id),
