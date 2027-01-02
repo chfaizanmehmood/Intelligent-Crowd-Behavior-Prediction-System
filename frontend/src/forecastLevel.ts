@@ -21,21 +21,24 @@ export function forecastLevel(peaks: Peak[][] | undefined, horizon: number, limi
 // Independent thresholds let Warning confirm even if scores straddle Dangerous.
 // Replay in video time so seeking and playback speed cannot change a decision.
 export function stableForecast(rows: { timeS: number; peaks: Peak[][] }[], at: number,
-    horizon: number, limits: Limits | undefined, labels: string[], shared = false) {
+    horizon: number, limits: Limits | undefined, labels: string[], shared = false, congestionAdvisory = shared) {
   if (!limits) return null;
   const gates = [limits.warning_threshold, limits.danger_threshold].map(threshold => ({
     threshold, active: false, since: null as number | null,
   }));
+  const congestion = { active: false, since: null as number | null };
+  const congestionIndex = labels.indexOf('congestion');
   let previous = -Infinity;
   let raw: ReturnType<typeof forecastLevel> = null;
   for (const row of rows) {
     if (row.timeS > at) break;
     raw = forecastLevel(row.peaks, horizon, limits, labels);
     if (!raw || row.timeS - previous > 1) {
-      for (const gate of gates) { gate.active = false; gate.since = null; }
+      for (const gate of [...gates, congestion]) { gate.active = false; gate.since = null; }
     }
     previous = row.timeS;
     if (!raw) continue;
+    let warningScore = raw.peak.score;
     let dangerScore = raw.peak.score;
     if (shared) {
       // Require corroborating signals in overlapping neighbourhoods.
@@ -50,21 +53,36 @@ export function stableForecast(rows: { timeS: number; peaks: Peak[][] }[], at: n
           }
         }
       }
-      if (dangerScore < limits.danger_threshold && raw.level === 2) raw.level = 1;
+      if (congestionAdvisory) {
+        // A congestion score estimates crowded slow movement. Keep it visible as
+        // an advisory unless the model also predicts a separate risk behaviour.
+        warningScore = Math.max(0, ...labels.flatMap((label, i) =>
+          ['opposing flow', 'density build-up'].includes(label) ? [row.peaks[i][horizon].score] : []));
+        const score = row.peaks[congestionIndex]?.[horizon].score ?? 0;
+        update(congestion, score, limits.warning_threshold, previous);
+      }
+      raw.level = dangerScore >= limits.danger_threshold ? 2 : warningScore >= limits.warning_threshold ? 1 : 0;
     }
     for (const [i, gate] of gates.entries()) {
-      const score = i === 1 ? dangerScore : raw.peak.score;
-      const changing = gate.active ? score < 0.8 * gate.threshold : score >= gate.threshold;
-      if (!changing) { gate.since = null; continue; }
-      gate.since ??= previous;
-      if (previous - gate.since >= (gate.active ? 5 : 1) - 1e-6) {
-        gate.active = !gate.active;
-        gate.since = null;
-      }
+      update(gate, i === 1 ? dangerScore : warningScore, gate.threshold, previous);
     }
   }
   if (!raw || at - previous > 1) return null;
   const confirmed = gates[1].active ? 2 : gates[0].active ? 1 : 0;
   const rising = raw.level > confirmed;
-  return { ...raw, level: rising && !confirmed ? null : confirmed, rising, holding: raw.level < confirmed };
+  return { ...raw, level: rising && !confirmed ? null : confirmed, rising, congestion: congestion.active, holding: raw.level < confirmed };
+}
+
+
+function update(gate: {active: boolean; since: number | null}, score: number, threshold: number, time: number) {
+  const changing = gate.active ? score < 0.8 * threshold : score >= threshold;
+  if (!changing) {
+    gate.since = null;
+    return;
+  }
+  gate.since ??= time;
+  if (time - gate.since >= (gate.active ? 5 : 1) - 1e-6) {
+    gate.active = !gate.active;
+    gate.since = null;
+  }
 }

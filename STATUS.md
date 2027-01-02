@@ -73,3 +73,10 @@ US-20: Stream.push keeps the original 5-person region filter when possible. If a
 - The prediction panel applies a common rule and smoothing to 0, 3, 5 and 10 seconds. One eligible risk signal can raise Warning. Dangerous requires two strong signals in overlapping areas. Standstill does not raise risk by itself. Legacy panic alerts remain separate.
 - Exact walkway replay with head YOLO yielded 0 Dangerous and 200 Warning samples at +10 s, compared to 174 Dangerous under the old rule. With default body YOLO, +10 s yielded 16 Safe, 99 Warning and 92 unavailable. This is output behaviour on one clip without emergency labels.
 - Evidence US27 includes the fit, held-out check, replay, model/API tests and mutation test. The original future ConvLSTM weights were preserved. The added current-time readout is in large_8s_real_corridor.current.pt.
+
+## Walkway warning replay
+- At +10 s, congestion alone exceeded 0.30 in 160 head-detector samples. Five-second release increased the prior Warning count to 200 of 207.
+- Congestion by itself now stays visible as Crowding / keep watch. Opposing flow and density build-up still feed Warning with the previous timing. Dangerous retains exactly the same evidence and timing. Both policies consume identical saved ConvLSTM outputs.
+- Head replay Warning counts at 3/5/10 s changed from 198/200/200 to 0/0/0. Crowding advisories were 194/196/197. Default detector Warning counts changed from 12/82/99 to 0/11/0. See evidence/US28_walkway.txt.
+- Replayed 4,161 issue times across 15 held-out corridor runs. Every prior Dangerous sample was preserved and positive future-behaviour coverage remained 4052/4080, 4025/4054, 3892/3920. The trajectory targets describe behaviours rather than verified emergencies. The walkway does not have emergency labels.
+- Node policy tests and Vite build passed. Re-enabling isolated-congestion warnings deliberately caused a test to fail.

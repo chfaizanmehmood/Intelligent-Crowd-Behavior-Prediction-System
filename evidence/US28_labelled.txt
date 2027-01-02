@@ -1,0 +1,3 @@
+tmp/us28_labelled.json 3 {"oldWarnings":2391,"oldDanger":1740,"safe":0,"advisory":0,"warning":2391,"dangerous":1740,"unavailable":30,"eligible":4080,"oldHits":4052,"newHits":4052,"visibleHits":4052}
+tmp/us28_labelled.json 5 {"oldWarnings":2382,"oldDanger":1749,"safe":0,"advisory":0,"warning":2382,"dangerous":1749,"unavailable":30,"eligible":4054,"oldHits":4025,"newHits":4025,"visibleHits":4025}
+tmp/us28_labelled.json 10 {"oldWarnings":2015,"oldDanger":2116,"safe":0,"advisory":0,"warning":2015,"dangerous":2116,"unavailable":30,"eligible":3920,"oldHits":3892,"newHits":3892,"visibleHits":3892}

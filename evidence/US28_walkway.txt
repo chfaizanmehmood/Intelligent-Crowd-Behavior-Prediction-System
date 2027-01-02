@@ -1,0 +1,6 @@
+tmp/us27_head_forecast.json 3 {"oldWarnings":198,"oldDanger":0,"safe":2,"advisory":194,"warning":0,"dangerous":0,"unavailable":11}
+tmp/us27_head_forecast.json 5 {"oldWarnings":200,"oldDanger":0,"safe":2,"advisory":196,"warning":0,"dangerous":0,"unavailable":9}
+tmp/us27_head_forecast.json 10 {"oldWarnings":200,"oldDanger":0,"safe":2,"advisory":197,"warning":0,"dangerous":0,"unavailable":8}
+tmp/us27_body_forecast.json 3 {"oldWarnings":12,"oldDanger":0,"safe":45,"advisory":12,"warning":0,"dangerous":0,"unavailable":150}
+tmp/us27_body_forecast.json 5 {"oldWarnings":82,"oldDanger":0,"safe":19,"advisory":69,"warning":11,"dangerous":0,"unavailable":108}
+tmp/us27_body_forecast.json 10 {"oldWarnings":99,"oldDanger":0,"safe":19,"advisory":71,"warning":0,"dangerous":0,"unavailable":117}

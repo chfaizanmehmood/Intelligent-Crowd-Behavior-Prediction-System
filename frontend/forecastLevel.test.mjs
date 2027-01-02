@@ -33,8 +33,11 @@ const sharedRow = (timeS, otherX, otherScore) => ({
   timeS, peaks: [[{score:.95,x:1,y:0}], [{score:otherScore,x:otherX,y:0}],
                  [{score:.99,x:1,y:0}], [{score:.1,x:1,y:0}]]
 });
-for (const [x,s,expected] of [[1,.2,1],[8,.8,1],[2,.8,2]]) {
+for (const [x,s,expected] of [[1,.2,0],[8,.8,1],[2,.8,2]]) {
   const trace = [0,.5,1].map(t => sharedRow(t,x,s));
-  assert.equal(stableForecast(trace,1,0,limits,sharedLabels,true).level,expected);
+  const result = stableForecast(trace,1,0,limits,sharedLabels,true);
+  assert.equal(result.level,expected);
+  assert.equal(result.congestion,true);
+  assert.equal(result.level === 2, stableForecast(trace,1,0,limits,sharedLabels,true,false).level === 2);
 }
 console.log('Passed isolated congestion and overlapping risk evidence checks');
